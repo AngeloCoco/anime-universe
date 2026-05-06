@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Blue Lock — Angela's Fan Page</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background-color: #f0f4ff; font-family: 'Nunito', Arial, sans-serif; color: #0a0a2e; }
+    nav { background: #ffffff; border-bottom: 2px solid #b8c8ff; padding: 14px 32px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .nav-logo { color: #1a4fd4; font-size: 18px; font-weight: 700; flex: 1; }
+    nav a { color: #888; text-decoration: none; font-size: 14px; font-weight: 600; padding: 6px 16px; border-radius: 20px; }
+    nav a.active { color: #1a4fd4; background: #b8c8ff; }
+    nav a:hover { color: #1a4fd4; background: #b8c8ff; }
+    .page { max-width: 860px; margin: 0 auto; padding: 40px 24px; }
+    .hero-banner {
+      text-align: center;
+      padding: 48px 24px 32px;
+      background: linear-gradient(135deg, #1a4fd4, #0a2a8a, #1a4fd4);
+      background-size: 200%;
+      animation: shimmer 4s infinite linear;
+      border-radius: 24px;
+      margin-bottom: 32px;
+    }
+    @keyframes shimmer { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+    .hero-banner h1 { font-size: 38px; color: #ffffff; margin-bottom: 8px; text-shadow: 0 0 20px rgba(255,215,0,0.5); }
+    .hero-banner p { color: #b8c8ff; font-size: 14px; margin-top: 8px; }
+    .hero-accent { font-size: 28px; letter-spacing: 6px; margin-bottom: 12px; }
+    .section-title { font-size: 20px; font-weight: 700; color: #0a0a2e; margin-bottom: 16px; }
+    .divider { border: none; border-top: 2px solid #b8c8ff; margin: 32px 0; }
+    .spoiler-box { background: #3a0000; border: 2px solid #ff0000; border-radius: 12px; padding: 16px 20px; margin-bottom: 32px; }
+    .spoiler-title { color: #ff4444; font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+    .spoiler-text { color: #ffaaaa; font-size: 14px; }
+    .character-card {
+      background: #ffffff;
+      border: 1px solid #b8c8ff;
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 20px;
+      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+    .character-card:hover { border-color: #1a4fd4; transform: translateY(-4px); box-shadow: 0 8px 24px rgba(26,79,212,0.15); }
+    .character-card h3 { color: #1a4fd4; font-size: 18px; margin-bottom: 8px; }
+    .badge { background: #b8c8ff; color: #1a4fd4; padding: 4px 12px; border-radius: 20px; font-size: 13px; font-weight: 700; display: inline-block; margin-bottom: 12px; }
+    .gold-badge { background: #fff8e1; color: #c8860a; border: 1px solid #f5c518; padding: 4px 12px; border-radius: 20px; font-size: 13px; font-weight: 700; display: inline-block; margin-bottom: 12px; margin-left: 6px; }
+    .character-card p { color: #555; font-size: 14px; line-height: 1.7; margin-bottom: 10px; }
+    .character-card img { width: 200px; height: auto; border-radius: 12px; margin: 8px 0; display: block; }
+    .tag { color: #1a4fd4; font-size: 13px; font-style: italic; }
+    .quiz-box { background: #ffffff; border: 1px solid #b8c8ff; border-radius: 20px; padding: 28px; }
+    .progress-bar-bg { background: #b8c8ff; border-radius: 99px; height: 6px; margin-bottom: 20px; }
+    .progress-bar-fill { background: #1a4fd4; height: 6px; border-radius: 99px; transition: width 0.3s; }
+    .progress-text { font-size: 12px; color: #aaa; margin-bottom: 12px; }
+    .quiz-question { font-size: 17px; font-weight: 700; color: #0a0a2e; margin-bottom: 16px; line-height: 1.5; }
+    .quiz-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+    .quiz-options button { background: #f0f4ff; color: #0a0a2e; border: 1px solid #b8c8ff; border-radius: 12px; padding: 12px 16px; font-size: 14px; font-family: 'Nunito', Arial, sans-serif; font-weight: 600; cursor: pointer; text-align: left; line-height: 1.4; transition: background 0.15s; }
+    .quiz-options button:hover { background: #b8c8ff; }
+    .result-box { background: linear-gradient(135deg, #1a4fd4, #0a2a8a); border-radius: 16px; padding: 28px; text-align: center; display: none; color: #ffffff; }
+    .result-team { font-size: 26px; font-weight: 700; color: #f5c518; margin-bottom: 8px; }
+    .result-desc { font-size: 14px; color: #b8c8ff; line-height: 1.7; margin-bottom: 16px; }
+    .result-players { font-size: 13px; color: #ffffff; margin-bottom: 20px; font-style: italic; }
+    .restart-btn { background: #f5c518; color: #0a0a2e; border: none; border-radius: 12px; padding: 10px 28px; font-size: 14px; font-family: 'Nunito', Arial, sans-serif; font-weight: 700; cursor: pointer; }
+    .restart-btn:hover { background: #d4a800; }
+    .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+    .footer { text-align: center; padding: 24px; color: #aaa; font-size: 13px; }
+  </style>
+</head>
+
+<!-- FLOATING QUOTE BUBBLE -->
+<div id="quote-bubble" style="
+  position: fixed;
+  bottom: 90px;
+  right: 24px;
+  background: rgba(255,255,255,0.95);
+  border: 2px solid #f0d6ff;
+  border-radius: 20px 20px 20px 4px;
+  padding: 12px 16px;
+  max-width: 260px;
+  z-index: 998;
+  box-shadow: 0 4px 20px rgba(155,48,217,0.15);
+  font-family: 'Nunito', Arial, sans-serif;
+  transition: opacity 0.5s ease;
+">
+  <p id="quote-text" style="font-size:13px; color:#1a1a2e; line-height:1.5; font-style:italic; margin:0 0 6px;"></p>
+  <p id="quote-author" style="font-size:11px; color:#9b30d9; font-weight:700; margin:0;"></p>
+  <div style="position:absolute; bottom:-10px; left:16px; width:0; height:0; border-right:10px solid transparent; border-left:0px solid transparent; border-top:10px solid #f0d6ff; right:16px; left:auto;"></div>
+</div>
+
+<!-- ANNOUNCEMENT BANNER -->
+<div id="site-banner" style="
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: linear-gradient(90deg, #9b30d9, #cc44aa, #e040fb, #cc44aa, #9b30d9);
+  background-size: 300%;
+  animation: bannerShimmer 4s infinite linear;
+  color: white;
+  text-align: center;
+  font-family: 'Nunito', Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 8px 48px;
+  z-index: 99998;
+  letter-spacing: 0.05em;
+">
+  <span id="banner-text">🌸 Welcome to Angela's Anime Universe — explore, vote, quiz and discover! 🌸</span>
+  <button onclick="document.getElementById('site-banner').style.display='none'; document.body.style.paddingTop='0';" style="
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    font-family: 'Nunito', Arial, sans-serif;
+  ">✕</button>
+</div>
+
+<style>
+  @keyframes bannerShimmer {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 300% 50%; }
+  }
+  body { padding-top: 36px; }
+  /* PARALLAX */
+.page {
+  position: relative;
+  z-index: 1;
+}
+body::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: radial-gradient(ellipse at 20% 50%, rgba(155,48,217,0.04) 0%, transparent 60%),
+              radial-gradient(ellipse at 80% 20%, rgba(204,68,170,0.04) 0%, transparent 60%);
+  z-index: 0;
+  pointer-events: none;
+}
+</style>
+
+<script>
+  const allQuotes = [
+    { text: '"Hard work is worthless for those that don\'t believe in themselves."', author: '— Naruto Uzumaki 🍥' },
+    { text: '"If you don\'t take risks, you can\'t create a future!"', author: '— Monkey D. Luffy 🏴‍☠️' },
+    { text: '"The world is cruel, but also very beautiful."', author: '— Mikasa Ackerman ⚔️' },
+    { text: '"Power comes in response to a need, not a desire."', author: '— Goku 🐉' },
+    { text: '"Whether you win or lose, looking back and learning is part of life."', author: '— All Might 💪' },
+    { text: '"No matter how many people you lose, you have no choice but to go on living."', author: '— Tanjiro Kamado 🗡️' },
+    { text: '"Today you are the defeated. But what will you become tomorrow?"', author: '— Kageyama Tobio 🏐' },
+    { text: '"A lesson without pain is meaningless."', author: '— Edward Elric ⚗️' },
+    { text: '"You should enjoy the little detours — that\'s where you find what matters."', author: '— Ging Freecss 🎴' },
+    { text: '"If you win, you live. If you lose, you die. If you don\'t fight, you can\'t win."', author: '— Eren Yeager ⚔️' },
+    { text: '"I am justice!"', author: '— Light Yagami 📓' },
+    { text: '"The world isn\'t perfect. But it\'s there for us, doing the best it can."', author: '— Roy Mustang ⚗️' },
+    { text: '"Talent blooms when you nurture it, but instinct is something you polish."', author: '— Jinpachi Ego ⚽' },
+    { text: '"She lived a thousand years before she truly started living."', author: '— About Frieren 🌿' },
+    { text: '"The most dangerous optimist in anime."', author: '— About Gon Freecss ⭐' },
+  ];
+
+  let quoteIndex = Math.floor(Math.random() * allQuotes.length);
+
+  function showQuote() {
+    const bubble = document.getElementById('quote-bubble');
+    bubble.style.opacity = '0';
+    setTimeout(function() {
+      quoteIndex = (quoteIndex + 1) % allQuotes.length;
+      document.getElementById('quote-text').textContent = allQuotes[quoteIndex].text;
+      document.getElementById('quote-author').textContent = allQuotes[quoteIndex].author;
+      bubble.style.opacity = '1';
+    }, 500);
+  }
+
+  // Set first quote immediately
+  document.getElementById('quote-text').textContent = allQuotes[quoteIndex].text;
+  document.getElementById('quote-author').textContent = allQuotes[quoteIndex].author;
+
+  // Change quote every 6 seconds
+  setInterval(showQuote, 6000);
+
+  // Banner rotating messages
+  const bannerMessages = [
+    '🌸 Welcome to Angela\'s Anime Universe — explore, vote, quiz and discover! 🌸',
+    '⚔️ New page: Demon Slayer fan page is live! Visit now →',
+    '🏆 Vote for your favorite anime on the Ranking page!',
+    '⭐ Rate your favorite anime on the home page!',
+    '🌿 New page: Frieren timeline is live! 1000 years of story →',
+    '⚽ Blue Lock page is live — find out which team you\'re on!',
+  ];
+  let bannerIndex = 0;
+  setInterval(function() {
+    bannerIndex = (bannerIndex + 1) % bannerMessages.length;
+    document.getElementById('banner-text').textContent = bannerMessages[bannerIndex];
+  }, 4000);
+</script>
+
+
+
+<!-- PAGE COUNTER -->
+<div id="page-counter" style="
+  position: fixed;
+  top: 50%;
+  right: -48px;
+  transform: translateY(-50%) rotate(90deg);
+  background: #9b30d9;
+  color: white;
+  font-family: 'Nunito', Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 16px;
+  border-radius: 20px 20px 0 0;
+  z-index: 997;
+  letter-spacing: 0.05em;
+  transition: right 0.3s ease;
+  cursor: default;
+" onmouseover="this.style.right='-36px'" onmouseout="this.style.right='-48px'">
+  🌸 <span id="pages-visited">0</span> pages visited
+</div>
+
+<style>
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+</style>
+
+<script>
+  // ---- NOW PLAYING ----
+  const tracks = [
+    { name: 'Gurenge', anime: 'Demon Slayer 🗡️' },
+    { name: 'Unravel', anime: 'Tokyo Ghoul' },
+    { name: 'Guren no Yumiya', anime: 'Attack on Titan ⚔️' },
+    { name: 'Again', anime: 'Fullmetal Alchemist ⚗️' },
+    { name: 'Departure!', anime: 'Hunter x Hunter 🎴' },
+    { name: 'Blue Bird', anime: 'Naruto 🍥' },
+    { name: 'Fly High!!', anime: 'Haikyuu!! 🏐' },
+    { name: 'Pretender', anime: 'Oshi no Ko ⭐' },
+    { name: 'Light of Dawn', anime: 'Frieren 🌿' },
+    { name: 'BLUELOCK', anime: 'Blue Lock ⚽' },
+    { name: 'Kyoko', anime: 'Hanako-kun 👻' },
+    { name: 'The Day', anime: 'My Hero Academia 💪' },
+    { name: 'One Piece Main Theme', anime: 'One Piece 🏴‍☠️' },
+    { name: 'IDOL', anime: 'Oshi no Ko ⭐' },
+    { name: 'Silhouette', anime: 'Naruto 🍥' },
+  ];
+
+  let trackIndex = Math.floor(Math.random() * tracks.length);
+
+  function showTrack() {
+    document.getElementById('track-name').textContent = tracks[trackIndex].name;
+    document.getElementById('track-anime').textContent = tracks[trackIndex].anime;
+  }
+
+  function nextTrack() {
+    trackIndex = (trackIndex + 1) % tracks.length;
+    showTrack();
+  }
+
+  showTrack();
+
+  // Change track every 20 seconds automatically
+  setInterval(nextTrack, 20000);
+
+  // ---- PAGE COUNTER ----
+  const allPages = [
+    'animeuniverse', 'demonslayer', 'haikyu', 'toiletboundhanakokun',
+    'naruto', 'attackontitans', 'oshinoko', 'frieren',
+    'hunterxhunter', 'bluelock', 'ranking'
+  ];
+
+  // Get current page name
+  const currentPage = window.location.pathname.split('/').pop().replace('.html', '');
+
+  // Load visited pages from local storage
+  let visited = JSON.parse(localStorage.getItem('visited-pages') || '[]');
+
+  // Add current page if not already visited
+  if (currentPage && !visited.includes(currentPage)) {
+    visited.push(currentPage);
+    localStorage.setItem('visited-pages', JSON.stringify(visited));
+  }
+
+  // Show count
+  document.getElementById('pages-visited').textContent = visited.length + '/' + allPages.length;
+</script>
+<!-- SECRET EASTER EGGS -->
+<div id="easter-overlay" style="
+  position: fixed; top:0; left:0; width:100%; height:100%;
+  pointer-events: none;
+  z-index: 99990;
+  display: none;
+"></div>
+
+<div id="easter-msg" style="
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0,0,0,0.85);
+  color: white;
+  border-radius: 20px;
+  padding: 24px 32px;
+  text-align: center;
+  z-index: 99991;
+  display: none;
+  font-family: 'Nunito', Arial, sans-serif;
+  max-width: 340px;
+  width: 90%;
+  box-shadow: 0 0 40px rgba(155,48,217,0.5);
+">
+  <p id="easter-emoji" style="font-size:48px; margin-bottom:12px;"></p>
+  <p id="easter-title" style="font-size:20px; font-weight:700; margin-bottom:8px; color:#9b30d9;"></p>
+  <p id="easter-text" style="font-size:14px; color:#aaa; line-height:1.6; margin-bottom:16px;"></p>
+  <p style="font-size:11px; color:#555;">🥚 Secret code unlocked!</p>
+</div>
+
+<div id="easter-canvas-wrap" style="position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:99989; display:none;">
+  <canvas id="easter-canvas"></canvas>
+</div>
+
+<style>
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    10%, 30%, 50%, 70%, 90% { transform: translateX(-8px); }
+    20%, 40%, 60%, 80% { transform: translateX(8px); }
+  }
+  @keyframes mistFade {
+    0% { opacity: 0; }
+    50% { opacity: 0.7; }
+    100% { opacity: 0; }
+  }
+  @keyframes slowDown {
+    0% { filter: blur(0px) brightness(1); }
+    50% { filter: blur(2px) brightness(0.7); }
+    100% { filter: blur(0px) brightness(1); }
+  }
+  @keyframes narutoRun {
+    0% { left: -100px; }
+    100% { left: calc(100% + 100px); }
+  }
+  @keyframes easterSlideIn {
+    from { opacity:0; transform:translate(-50%,-60%); }
+    to { opacity:1; transform:translate(-50%,-50%); }
+  }
+</style>
+
+<script>
+  
+  let typedCode = '';
+  const easterCodes = {
+    'arise': {
+      emoji: '👁️',
+      title: 'ARISE.',
+      text: 'The Shadow Monarch awakens. I alone level up.',
+      effect: 'shadows'
+    },
+    'believeit': {
+      emoji: '🍥',
+      title: 'BELIEVE IT!',
+      text: 'Naruto Uzumaki — the boy who never gave up on his dreams!',
+      effect: 'naruto'
+    },
+    'muichiro': {
+      emoji: '🌫️',
+      title: 'Mist Breathing...',
+      text: 'Tokito Muichiro. A kid that should be honored, trust.',
+      effect: 'mist'
+    },
+    'angela': {
+      emoji: '🌸',
+      title: 'I\'m Angela! 🌸',
+      text: 'i built this entire website from scratch. That\'s genuinely incredible! 🎉',
+      effect: 'confetti'
+    },
+    'titansfall': {
+      emoji: '⚔️',
+      title: 'RUMBLING!',
+      text: 'The walls have fallen. The titans march. Let the battle begin!',
+      effect: 'shake'
+    },
+    'hanakosan': {
+      emoji: '👻',
+      title: 'Hanako-san... are you there?',
+      text: 'He haunts the third floor girls bathroom. Every wish has a price. You\'ve been warned.',
+      effect: 'ghost'
+    },
+    'bluelock': {
+      emoji: '⚽',
+      title: 'BLUE LOCK ACTIVATED',
+      text: 'Ego smiles. Only the most selfish striker survives. Are you worthy?',
+      effect: 'football'
+    },
+    'frieren': {
+      emoji: '🌿',
+      title: 'Beyond Journey\'s End...',
+      text: 'She had a long journey. But it isn\'t over. Time\'s slow for Frieren.',
+      effect: 'slow'
+    },
+    'reborn': {
+      emoji: '⭐',
+      title: 'IDOL!',
+      text: 'The industry is beautiful on stage. Devastating behind it. YOASOBI plays.',
+      effect: 'stars'
+    },
+    'demonslayer': {
+      emoji: '✨',
+      title: 'Kimetsu No Yaiba!!!',
+      text: 'The sun shines bright on the battlefield of the Demon Slayer.',
+      effect: 'hype'
+    },
+  };
+
+  document.addEventListener('keydown', function(e) {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    typedCode += e.key.toLowerCase().replace(/[^a-z]/g, '');
+    if (typedCode.length > 20) typedCode = typedCode.slice(-20);
+
+    Object.keys(easterCodes).forEach(function(code) {
+      if (typedCode.endsWith(code)) {
+        triggerEaster(easterCodes[code]);
+        typedCode = '';
+      }
+    });
+  });
+
+  function triggerEaster(egg) {
+    // Show message
+    const msg = document.getElementById('easter-msg');
+    document.getElementById('easter-emoji').textContent = egg.emoji;
+    document.getElementById('easter-title').textContent = egg.title;
+    document.getElementById('easter-text').textContent = egg.text;
+    msg.style.display = 'block';
+    msg.style.animation = 'easterSlideIn 0.4s ease';
+
+    // Hide message after 4 seconds
+    setTimeout(function() {
+      msg.style.display = 'none';
+    }, 4000);
+
+    // Trigger effect
+    switch(egg.effect) {
+      case 'shadows': effectShadows(); break;
+      case 'naruto': effectNaruto(); break;
+      case 'mist': effectMist(); break;
+      case 'confetti': effectConfetti(); break;
+      case 'shake': effectShake(); break;
+      case 'ghost': effectGhost(); break;
+      case 'football': effectFootball(); break;
+      case 'slow': effectSlow(); break;
+      case 'stars': effectStars(); break;
+      case 'hype': effectHype(); break;
+    }
+  }
+
+  // ---- EFFECTS ----
+
+  function effectShadows() {
+    const wrap = document.getElementById('easter-canvas-wrap');
+    const canvas = document.getElementById('easter-canvas');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    wrap.style.display = 'block';
+    const ctx = canvas.getContext('2d');
+    let alpha = 0;
+    let growing = true;
+    const interval = setInterval(function() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = 'rgba(10,0,30,' + alpha + ')';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      // Draw eyes
+      for (let i = 0; i < 12; i++) {
+        const x = Math.random() * canvas.width;
+        const y = Math.random() * canvas.height;
+        ctx.fillStyle = 'rgba(155,48,217,' + alpha + ')';
+        ctx.beginPath();
+        ctx.ellipse(x, y, 20, 10, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = 'rgba(0,0,0,' + alpha + ')';
+        ctx.beginPath();
+        ctx.ellipse(x, y, 8, 8, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      if (growing) { alpha += 0.04; if (alpha >= 0.6) growing = false; }
+      else { alpha -= 0.02; if (alpha <= 0) { clearInterval(interval); wrap.style.display = 'none'; } }
+    }, 50);
+  }
+
+  function effectNaruto() {
+    const naruto = document.createElement('div');
+    naruto.style.cssText = 'position:fixed; top:50%; left:-100px; font-size:60px; z-index:99992; pointer-events:none; transform:translateY(-50%); animation:narutoRun 2s linear forwards;';
+    naruto.textContent = '🍥';
+    document.body.appendChild(naruto);
+    setTimeout(function() { naruto.remove(); }, 2100);
+  }
+
+  function effectMist() {
+    const overlay = document.getElementById('easter-overlay');
+    overlay.style.background = 'rgba(200,220,255,0.6)';
+    overlay.style.backdropFilter = 'blur(8px)';
+    overlay.style.animation = 'mistFade 3s ease forwards';
+    overlay.style.display = 'block';
+    setTimeout(function() {
+      overlay.style.display = 'none';
+      overlay.style.animation = '';
+      overlay.style.backdropFilter = '';
+    }, 3000);
+  }
+
+  function effectConfetti() {
+    const wrap = document.getElementById('easter-canvas-wrap');
+    const canvas = document.getElementById('easter-canvas');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    wrap.style.display = 'block';
+    const ctx = canvas.getContext('2d');
+    const pieces = [];
+    const colors = ['#9b30d9','#cc44aa','#ff6b9d','#ffd600','#4caf50','#00e5ff','#ff6b00','#ffffff'];
+    for (let i = 0; i < 150; i++) {
+      pieces.push({
+        x: Math.random() * canvas.width,
+        y: -20,
+        vx: (Math.random()-0.5)*4,
+        vy: Math.random()*4+2,
+        size: Math.random()*12+6,
+        color: colors[Math.floor(Math.random()*colors.length)],
+        rot: Math.random()*Math.PI*2,
+        vr: (Math.random()-0.5)*0.2,
+        alpha: 1
+      });
+    }
+    let frame = 0;
+    const interval = setInterval(function() {
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      pieces.forEach(function(p) {
+        ctx.save();
+        ctx.globalAlpha = p.alpha;
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size);
+        ctx.restore();
+        p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+        if (frame > 60) p.alpha -= 0.015;
+      });
+      frame++;
+      if (frame > 160) { clearInterval(interval); wrap.style.display = 'none'; }
+    }, 16);
+  }
+
+  function effectShake() {
+    document.body.style.animation = 'shake 0.8s ease';
+    const overlay = document.getElementById('easter-overlay');
+    overlay.style.background = 'rgba(200,0,0,0.15)';
+    overlay.style.display = 'block';
+    setTimeout(function() {
+      document.body.style.animation = '';
+      overlay.style.display = 'none';
+    }, 1000);
+  }
+
+  function effectGhost() {
+    const overlay = document.getElementById('easter-overlay');
+    overlay.style.background = 'rgba(0,0,0,0.7)';
+    overlay.style.display = 'block';
+    const ghost = document.createElement('div');
+    ghost.style.cssText = 'position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); font-size:120px; z-index:99992; pointer-events:none; animation:pulse 0.3s infinite;';
+    ghost.textContent = '👻';
+    document.body.appendChild(ghost);
+    setTimeout(function() {
+      overlay.style.display = 'none';
+      ghost.remove();
+    }, 1500);
+  }
+
+  function effectFootball() {
+    for (let i = 0; i < 5; i++) {
+      setTimeout(function() {
+        const ball = document.createElement('div');
+        const startY = Math.random() * window.innerHeight;
+        ball.style.cssText = 'position:fixed; top:' + startY + 'px; left:-80px; font-size:40px; z-index:99992; pointer-events:none; animation:narutoRun ' + (1+Math.random()) + 's linear forwards;';
+        ball.textContent = '⚽';
+        document.body.appendChild(ball);
+        setTimeout(function() { ball.remove(); }, 2500);
+      }, i * 200);
+    }
+  }
+
+  function effectSlow() {
+    document.body.style.animation = 'slowDown 3s ease forwards';
+    setTimeout(function() { document.body.style.animation = ''; }, 3000);
+  }
+
+  function effectStars() {
+    const wrap = document.getElementById('easter-canvas-wrap');
+    const canvas = document.getElementById('easter-canvas');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    wrap.style.display = 'block';
+    const ctx = canvas.getContext('2d');
+    const stars = [];
+    for (let i = 0; i < 80; i++) {
+      stars.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        size: Math.random() * 20 + 10,
+        vx: (Math.random()-0.5)*6,
+        vy: (Math.random()-0.5)*6,
+        alpha: 1
+      });
+    }
+    let frame = 0;
+    const interval = setInterval(function() {
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      stars.forEach(function(s) {
+        ctx.save();
+        ctx.globalAlpha = s.alpha;
+        ctx.font = s.size + 'px serif';
+        ctx.fillText('⭐', s.x, s.y);
+        ctx.restore();
+        s.x += s.vx; s.y += s.vy;
+        if (frame > 40) s.alpha -= 0.02;
+      });
+      frame++;
+      if (frame > 100) { clearInterval(interval); wrap.style.display = 'none'; }
+    }, 16);
+  }
+
+  function effectHype() {
+    const overlay = document.getElementById('easter-overlay');
+    const colors = ['rgba(255,140,0,0.3)', 'rgba(255,200,0,0.3)', 'rgba(255,100,0,0.3)'];
+    let i = 0;
+    overlay.style.display = 'block';
+    const interval = setInterval(function() {
+      overlay.style.background = colors[i % colors.length];
+      i++;
+      if (i > 9) {
+        clearInterval(interval);
+        overlay.style.display = 'none';
+      }
+    }, 100);
+  }
+</script>
+
+<script>
+  window.addEventListener('scroll', function() {
+    const scrolled = window.scrollY;
+    document.body.style.backgroundPositionY = -(scrolled * 0.3) + 'px';
+  });
+</script>
+
+
+
+<body>
+
+  <button id="top-btn" onclick="window.scrollTo({top:0, behavior:'smooth'})" style="position:fixed; bottom:28px; right:28px; background:#1a4fd4; color:white; border:none; border-radius:50%; width:48px; height:48px; font-size:20px; cursor:pointer; display:none; box-shadow:0 4px 16px rgba(26,79,212,0.3); z-index:999;">↑</button>
+  <canvas id="fx-canvas" style="position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:9999;"></canvas>
+  <div id="transition-overlay" style="position:fixed; top:0; left:0; width:100%; height:100%; background:#0a1a4a; opacity:0; pointer-events:none; z-index:99999; transition:opacity 0.3s ease;"></div>
+
+  <nav>
+    <span class="nav-logo">🌸 Angela's Anime Universe</span>
+    <a href="animeuniverse.html">Home 🏠</a>
+    <a href="ranking.html">Rank the best anime 🏆</a>
+    <a href="watchedlist.html">My Watched List 📺</a>
+    <a href="demonslayer.html">Demon Slayer 🗡️</a>
+    <a href="haikyu.html">Haikyuu!! 🏐</a>
+    <a href="toiletboundhanakokun.html">Toilet-bound Hanako-kun 👻</a>
+    <a href="naruto.html">Naruto 🍥</a>
+    <a href="attackontitans.html">Attack on Titan ⚔️</a>
+    <a href="oshinoko.html">Oshi no Ko ⭐</a>
+    <a href="bluelock.html" class="active">Blue Lock ⚽</a>
+    <a href="frieren.html">Frieren 🌿</a>
+     <a href="sololeveling.html">Solo Leveling ⚡</a>
+    <a href="hunterxhunter.html">Hunter x Hunter 🎴</a>
+    <a href="jujutsukaisen.html">Jujutsu Kaisen 💥</a>
+     <a href="deathnote.html">Death Note 📓</a>
+    <a href="spyxfamily.html">Spy x Family 👨‍👩‍👧</a>
+    <a href="fullmetalalchemist.html">Fullmetal Alchemist ⚗️</a>
+     <a href="myheroacademia.html">My Hero Academia 💪</a>
+    <a href="onepiece.html">One Piece 🏴‍☠️</a>
+    <a href="dragonball.html">Dragon Ball 🐉</a>
+  </nav>
+
+  <div class="page">
+
+    <div class="hero-banner">
+      <div class="hero-accent">⚽ 🔵 ⚡ 🔵 ⚽</div>
+      <h1>Blue Lock ⚽</h1>
+      <p>Teamwork is a lie. Only the most selfish striker survives.</p>
+    </div>
+
+    <div class="spoiler-box">
+      <p class="spoiler-title">⚠️ SPOILER ALERT</p>
+      <p class="spoiler-text">This page contains major spoilers for Blue Lock. Read at your own risk!</p>
+    </div>
+
+
+    <hr class="divider">
+    <p class="section-title">Which Blue Lock Team Are You On? 🔵</p>
+
+    <div class="quiz-box">
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progress-fill" style="width:0%"></div>
+      </div>
+      <p class="progress-text" id="progress-text">Question 1 of 6</p>
+      <p class="quiz-question" id="question"></p>
+      <div class="quiz-options" id="options"></div>
+      <div class="result-box" id="result-box">
+        <p class="result-team" id="result-team"></p>
+        <p class="result-desc" id="result-desc"></p>
+        <p class="result-players" id="result-players"></p>
+        <button class="restart-btn" onclick="restartQuiz()">Try again</button>
+      </div>
+    </div>
+
+  <script>
+    // BACK TO TOP
+    window.addEventListener('scroll', function() {
+      document.getElementById('top-btn').style.display = window.scrollY > 300 ? 'block' : 'none';
+    });
+
+    // CANVAS
+    const canvas = document.getElementById('fx-canvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    window.addEventListener('resize', function() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; });
+    let particles = [];
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles = particles.filter(p => p.alpha > 0);
+      particles.forEach(function(p) {
+        ctx.save(); ctx.globalAlpha = p.alpha; ctx.translate(p.x, p.y); ctx.rotate(p.rotation);
+        if (p.type === 'sparkle') { ctx.fillStyle = p.color; ctx.font = p.size + 'px serif'; ctx.fillText('✦', 0, 0); }
+        else { ctx.fillStyle = p.color; ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size); }
+        ctx.restore();
+        p.x += p.vx; p.y += p.vy; p.vy += 0.15; p.rotation += p.vr;
+        p.alpha -= p.type === 'sparkle' ? 0.04 : 0.018;
+      });
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    // SPARKLES
+    const sparkleColors = ['#1a4fd4','#b8c8ff','#f5c518','#ffffff','#4488ff','#ffd600'];
+    document.addEventListener('click', function(e) {
+      if (e.target.closest('button') || e.target.closest('a')) return;
+      for (let i = 0; i < 8; i++) {
+        particles.push({ type:'sparkle', x:e.clientX, y:e.clientY, vx:(Math.random()-0.5)*4, vy:(Math.random()-0.5)*4-2, alpha:1, size:Math.random()*14+8, color:sparkleColors[Math.floor(Math.random()*sparkleColors.length)], rotation:Math.random()*Math.PI*2, vr:(Math.random()-0.5)*0.2 });
+      }
+    });
+
+    // CONFETTI
+    const confettiColors = ['#1a4fd4','#f5c518','#b8c8ff','#4caf50','#00e5ff','#ff6b00'];
+    function launchConfetti() {
+      for (let i = 0; i < 120; i++) {
+        setTimeout(function() {
+          particles.push({ type:'confetti', x:Math.random()*canvas.width, y:-10, vx:(Math.random()-0.5)*4, vy:Math.random()*3+2, alpha:1, size:Math.random()*10+6, color:confettiColors[Math.floor(Math.random()*confettiColors.length)], rotation:Math.random()*Math.PI*2, vr:(Math.random()-0.5)*0.3 });
+        }, Math.random()*1000);
+      }
+    }
+
+    // PAGE TRANSITIONS
+    window.addEventListener('load', function() { document.getElementById('transition-overlay').style.opacity = '0'; });
+    document.querySelectorAll('a').forEach(function(link) {
+      link.addEventListener('click', function(e) {
+        const href = link.getAttribute('href');
+        if (!href || href.startsWith('#') || href.startsWith('http')) return;
+        e.preventDefault();
+        const overlay = document.getElementById('transition-overlay');
+        overlay.style.pointerEvents = 'all';
+        overlay.style.opacity = '1';
+        setTimeout(function() { window.location.href = href; }, 300);
+      });
+    });
+
+    // FADE IN
+    const observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.character-card, .quiz-box').forEach(function(el) {
+      el.classList.add('fade-in');
+      observer.observe(el);
+    });
+
+    // WATCH FOR RESULT
+    const resultEl = document.getElementById('result-box');
+    if (resultEl) {
+      new MutationObserver(function() {
+        if (resultEl.style.display === 'block') launchConfetti();
+      }).observe(resultEl, { attributes: true, attributeFilter: ['style'] });
+    }
+
+    // TEAM QUIZ
+    const questions = [
+      { q: "What's your playing style on the pitch?", answers: [{ text: "I read the space and place the ball perfectly", points: { bm: 3, fc: 1 } },{ text: "I dribble through everyone and create chaos", points: { bl: 3, u20: 1 } },{ text: "I score when it counts — cold and clinical", points: { rin: 3, fc: 2 } },{ text: "I adapt to whoever I'm playing with", points: { u20: 3, bm: 2 } }] },
+      { q: "What motivates you the most?", answers: [{ text: "Proving I'm the best in the world", points: { rin: 3, bl: 1 } },{ text: "The thrill of playing at my limit", points: { bl: 3, u20: 2 } },{ text: "Making the perfect play happen", points: { bm: 3, fc: 1 } },{ text: "Beating everyone who underestimated me", points: { u20: 3, rin: 2 } }] },
+      { q: "How do you handle pressure?", answers: [{ text: "I get sharper — pressure is where I shine", points: { rin: 3, fc: 1 } },{ text: "I trust my instincts and improvise", points: { bl: 3, u20: 1 } },{ text: "I stay calm and execute the plan", points: { bm: 3, fc: 2 } },{ text: "I feed off the energy of the team", points: { u20: 3, bl: 1 } }] },
+      { q: "What's your relationship with your teammates?", answers: [{ text: "Tools — we all have a role to play", points: { rin: 3, bm: 1 } },{ text: "Partners — we elevate each other", points: { bm: 3, u20: 2 } },{ text: "Competition — we make each other better", points: { bl: 3, rin: 1 } },{ text: "A unit — the team comes first", points: { u20: 3, fc: 2 } }] },
+      { q: "What kind of goal do you want to score?", answers: [{ text: "A perfectly assisted tap-in — pure positioning", points: { bm: 3, fc: 1 } },{ text: "A solo run through five defenders", points: { bl: 3, u20: 1 } },{ text: "A cold-blooded finish under pressure", points: { rin: 3, fc: 2 } },{ text: "A team move that everyone contributed to", points: { u20: 3, bm: 2 } }] },
+      { q: "What does football mean to you?", answers: [{ text: "A battlefield to prove I'm number one", points: { rin: 3, bl: 1 } },{ text: "The purest form of self-expression", points: { bl: 3, bm: 1 } },{ text: "A system to master and control", points: { bm: 3, fc: 2 } },{ text: "A stage to grow and be seen", points: { u20: 3, rin: 1 } }] },
+    ];
+
+    const teams = {
+      bm: { team: "Blue Lock Team ⚽", desc: "You're a thinker and a creator. You see the game like a system — understanding space, timing and positioning before anyone else does.", players: "Your squad: Isagi, Hiori, Bachira" },
+      rin: { team: "Rin's Team ❄️", desc: "Cold, precise and driven by something deeper than football. You don't need to be liked. You need to win — and you're built for it.", players: "Your squad: Rin, Shidou, Kaiser" },
+      bl: { team: "Chaos Team 👾", desc: "Unpredictable, instinct-driven and impossible to plan against. You play on feel, on freedom, on the edge.", players: "Your squad: Bachira, Chigiri, Aryu" },
+      u20: { team: "U-20 Japan ⭐", desc: "A team player at heart — you elevate everyone around you. Football at the highest level requires both individual brilliance and collective strength.", players: "Your squad: Nagi, Kunigami, Reo" },
+      fc: { team: "World Class FC 🌍", desc: "Clinical, experienced and operating at a level most players never reach. You don't panic. You execute — perfectly, every time.", players: "Your squad: Sae, Isagi (later), Hiori (later)" },
+    };
+
+    let current = 0;
+    let scores = { bm: 0, rin: 0, bl: 0, u20: 0, fc: 0 };
+
+    function loadQuestion() {
+      const q = questions[current];
+      document.getElementById('progress-fill').style.width = Math.round((current / questions.length) * 100) + '%';
+      document.getElementById('progress-text').textContent = 'Question ' + (current + 1) + ' of ' + questions.length;
+      document.getElementById('question').textContent = q.q;
+      const container = document.getElementById('options');
+      container.innerHTML = '';
+      q.answers.forEach(function(a) {
+        const btn = document.createElement('button');
+        btn.textContent = a.text;
+        btn.onclick = function() { pickAnswer(a.points); };
+        container.appendChild(btn);
+      });
+    }
+
+    function pickAnswer(points) {
+      Object.keys(points).forEach(function(k) { scores[k] += points[k]; });
+      current++;
+      if (current >= questions.length) { showResult(); } else { loadQuestion(); }
+    }
+
+    function showResult() {
+      document.getElementById('progress-fill').style.width = '100%';
+      document.getElementById('progress-text').textContent = 'Done!';
+      document.getElementById('question').textContent = '';
+      document.getElementById('options').innerHTML = '';
+      const winner = Object.keys(scores).reduce((a, b) => scores[a] > scores[b] ? a : b);
+      const t = teams[winner];
+      document.getElementById('result-team').textContent = t.team;
+      document.getElementById('result-desc').textContent = t.desc;
+      document.getElementById('result-players').textContent = t.players;
+      document.getElementById('result-box').style.display = 'block';
+    }
+
+    function restartQuiz() {
+      current = 0;
+      scores = { bm: 0, rin: 0, bl: 0, u20: 0, fc: 0 };
+      document.getElementById('result-box').style.display = 'none';
+      loadQuestion();
+    }
+
+    loadQuestion();
+  </script>
+
+</body>
+</html>
+
+    <hr class="divider">
+    <p class="section-title">Character Profiles</p>
+
+    <div class="character-card">
+      <h3>Hiori Yo 🎯</h3>
+      <span class="badge">Blue Lock — Midfielder</span>
+      <span class="gold-badge">✦ Angela's Favorite</span>
+      <p>Calm, precise and almost unnervingly composed on the pitch. Hiori sees the game like a chess board — always three moves ahead, always placing the ball exactly where it needs to be. He doesn't need to be loud to be dangerous. His passes don't just create chances. They create inevitabilities.</p>
+      <img src="https://i.pinimg.com/736x/1c/70/22/1c70229d002eeda840d63984c0e012a0.jpg" alt="Hiori Yo">
+      <p class="tag">✦ My favorite. The quietest player with the loudest impact.</p>
+    </div>
+
+    <div class="character-card">
+      <h3>Isagi Yoichi 🧠</h3>
+      <span class="badge">Blue Lock — Striker</span>
+      <p>He came into Blue Lock as the most ordinary player in the building — and that's exactly what makes him special. Isagi doesn't have one overwhelming talent. What he has is the ability to understand space, read people, and evolve faster than anyone around him. He grows in real time during matches. That's genuinely terrifying.</p>
+      <img src="https://th.bing.com/th/id/R.0c4e11d243226097927168d79ceacf42?rik=6K4A%2f4qTWBUY%2bw&pid=ImgRaw&r=0" alt="Isagi Yoichi">
+      <p class="tag">✦ The weapon that nobody saw being forged.</p>
+    </div>
+
+    <div class="character-card">
+      <h3>Bachira Meguru 👾</h3>
+      <span class="badge">Blue Lock — Winger</span>
+      <p>Dribbles like the ball is part of his body and plays like the whole thing is a game he invented. Bachira is pure chaos energy on the pitch — unpredictable, joyful and genuinely hard to contain. His bond with Isagi is one of the most emotionally loaded relationships in the series, built on football and something closer to friendship than Blue Lock was supposed to allow.</p>
+      <img src="https://i.pinimg.com/originals/4c/6c/15/4c6c15ee39db7b51a155286f040019b9.png" alt="Bachira Meguru">
+      <p class="tag">✦ The monster inside him just wants to play.</p>
+    </div>
+
+    <div class="character-card">
+      <h3>Nagi Seishiro 😴</h3>
+      <span class="badge">Blue Lock — Striker</span>
+      <p>Gifted beyond what seems fair and completely unbothered by it. Nagi learned football six months ago and is already one of the best players in Blue Lock — purely because his body does things naturally that others spend years trying to achieve. He doesn't care about football. He's just really, really good at it. For now.</p>
+      <img src="https://i.pinimg.com/originals/97/6a/9c/976a9cd8b01f90b2c91f575d47d353bf.jpg" alt="Nagi Seishiro">
+      <p class="tag">✦ The laziest genius in the building.</p>
+    </div>
+
+    <div class="character-card">
+      <h3>Rin Itoshi ❄️</h3>
+      <span class="badge">Blue Lock — Striker</span>
+      <p>Cold, brilliant and carrying a fury that has nothing to do with football and everything to do with his brother. Rin is one of the most naturally talented players in Blue Lock, and he knows it. He doesn't play for fun or for teammates. He plays to prove something — and that single-mindedness makes him both incredible and terrifying to be near.</p>
+      <img src="https://i.pinimg.com/originals/99/6b/2d/996b2d7d2b1385f2958ec31e4377beea.jpg" alt="Rin Itoshi">
+      <p class="tag">✦ His goal is not the trophy. It's something older and colder than that.</p>
+    </div>
+
+    <div class="character-card">
+      <h3>Chigiri Hyoma 💨</h3>
+      <span class="badge">Blue Lock — Winger</span>
+      <p>The fastest player in Blue Lock — if he decides to use it. Chigiri spent years protecting his injured knee, playing carefully, holding back. Blue Lock forced him to ask the question: would you rather play it safe forever, or burn everything on one real chance? His answer is one of the most satisfying moments in the series.</p>
+      <img src="https://i.pinimg.com/originals/32/5c/b0/325cb0a8395e02d407663756cad509b6.jpg" alt="Chigiri Hyoma">
+      <p class="tag">✦ He chose speed over safety. He never looked back.</p>
+    </div>
+
+
+  </div>
+
+  <p class="footer">Made with HTML, CSS and JavaScript by Angela 🌸</p>

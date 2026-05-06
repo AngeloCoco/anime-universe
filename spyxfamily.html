@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Spy x Family — Angela's Fan Page</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: #fff5f9;
+      font-family: 'Nunito', Arial, sans-serif;
+      color: #1a1a2e;
+    }
+
+    nav {
+      background: #ffffff;
+      border-bottom: 2px solid #ffd6e8;
+      padding: 14px 32px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .nav-logo { color: #cc4488; font-size: 18px; font-weight: 700; flex: 1; }
+    nav a { color: #888; text-decoration: none; font-size: 14px; font-weight: 600; padding: 6px 16px; border-radius: 20px; }
+    nav a.active { color: #cc4488; background: #ffd6e8; }
+    nav a:hover { color: #cc4488; background: #ffd6e8; }
+
+    .page { max-width: 860px; margin: 0 auto; padding: 40px 24px; }
+
+    .hero-banner {
+      text-align: center;
+      padding: 48px 24px 32px;
+      background: linear-gradient(135deg, #ffe0f0, #fff5f9, #e0f5e0);
+      background-size: 200%;
+      animation: shimmer 4s infinite linear;
+      border-radius: 24px;
+      margin-bottom: 32px;
+      border: 1px solid #ffd6e8;
+    }
+    @keyframes shimmer { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+    .hero-banner h1 {
+      font-size: 38px;
+      background: linear-gradient(90deg, #cc4488, #44aa66, #cc4488);
+      background-size: 200%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 3s infinite linear;
+      margin-bottom: 8px;
+    }
+    .hero-banner p { color: #aaa; font-size: 14px; margin-top: 8px; }
+    .hero-accent { font-size: 28px; letter-spacing: 6px; margin-bottom: 12px; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+    .section-title { font-size: 20px; font-weight: 700; color: #1a1a2e; margin-bottom: 16px; }
+    .divider { border: none; border-top: 2px solid #ffd6e8; margin: 32px 0; }
+
+    .spoiler-box { background: #1a3a00; border: 2px solid #44aa44; border-radius: 12px; padding: 16px 20px; margin-bottom: 32px; }
+    .spoiler-title { color: #88ff88; font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+    .spoiler-text { color: #aaffaa; font-size: 14px; }
+
+    .character-card {
+      background: #ffffff;
+      border: 1px solid #ffd6e8;
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 20px;
+      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+    .character-card:hover { border-color: #cc4488; transform: translateY(-4px); box-shadow: 0 8px 24px rgba(204,68,136,0.15); }
+    .character-card h3 { color: #cc4488; font-size: 18px; margin-bottom: 8px; }
+    .badge { background: #ffd6e8; color: #cc4488; padding: 4px 12px; border-radius: 20px; font-size: 13px; font-weight: 700; display: inline-block; margin-bottom: 12px; }
+    .spy-badge { background: #e0f5e0; color: #44aa66; border: 1px solid #44aa66; padding: 4px 12px; border-radius: 20px; font-size: 13px; font-weight: 700; display: inline-block; margin-bottom: 12px; margin-left: 6px; }
+    .gold-badge { background: #fff8e1; color: #c8860a; border: 1px solid #f5c518; padding: 4px 12px; border-radius: 20px; font-size: 13px; font-weight: 700; display: inline-block; margin-bottom: 12px; margin-left: 6px; }
+    .character-card p { color: #555; font-size: 14px; line-height: 1.7; margin-bottom: 10px; }
+    .character-card img { width: 200px; height: auto; border-radius: 12px; margin: 8px 0; display: block; }
+    .tag { color: #cc4488; font-size: 13px; font-style: italic; }
+
+    /* TELEPATHY CHALLENGE */
+    .challenge-box {
+      background: #ffffff;
+      border: 1px solid #ffd6e8;
+      border-radius: 20px;
+      padding: 28px;
+    }
+    .thought-bubble {
+      background: linear-gradient(135deg, #fff5f9, #f0fff4);
+      border: 2px solid #ffd6e8;
+      border-radius: 20px;
+      padding: 24px;
+      text-align: center;
+      margin-bottom: 20px;
+      position: relative;
+    }
+    .character-name { font-size: 13px; color: #aaa; font-weight: 700; letter-spacing: 0.08em; margin-bottom: 8px; }
+    .character-emoji { font-size: 48px; margin-bottom: 12px; }
+    .thought-text {
+      font-size: 16px;
+      font-weight: 700;
+      color: #1a1a2e;
+      line-height: 1.6;
+      font-style: italic;
+      background: #fff;
+      border-radius: 12px;
+      padding: 12px 16px;
+      border: 1px dashed #ffd6e8;
+      margin-bottom: 0;
+    }
+    .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+    .option-btn {
+      background: #fff5f9;
+      color: #1a1a2e;
+      border: 2px solid #ffd6e8;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 14px;
+      font-family: 'Nunito', Arial, sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      line-height: 1.4;
+      transition: background 0.15s;
+    }
+    .option-btn:hover { background: #ffd6e8; }
+    .option-btn.correct { background: #e6f9ee; border-color: #4caf50; color: #2e7d32; }
+    .option-btn.wrong { background: #fdecea; border-color: #e53935; color: #c62828; }
+    .option-btn:disabled { cursor: default; }
+    .feedback { font-size: 14px; font-weight: 700; min-height: 22px; margin-bottom: 8px; }
+    .progress-bar-bg { background: #ffd6e8; border-radius: 99px; height: 6px; margin-bottom: 12px; }
+    .progress-bar-fill { background: linear-gradient(90deg, #cc4488, #44aa66); height: 6px; border-radius: 99px; transition: width 0.3s; }
+    .progress-text { font-size: 12px; color: #aaa; margin-bottom: 16px; }
+    .next-btn {
+      background: #cc4488;
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 24px;
+      font-size: 14px;
+      font-family: 'Nunito', Arial, sans-serif;
+      font-weight: 700;
+      cursor: pointer;
+      display: none;
+    }
+    .next-btn:hover { background: #aa2266; }
+    .result-box { text-align: center; padding: 2rem; display: none; }
+    .result-score { font-size: 48px; font-weight: 700; color: #cc4488; margin-bottom: 8px; }
+    .result-title { font-size: 20px; font-weight: 700; color: #1a1a2e; margin-bottom: 8px; }
+    .result-desc { font-size: 14px; color: #666; line-height: 1.7; margin-bottom: 24px; }
+    .restart-btn {
+      background: #cc4488;
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 28px;
+      font-size: 14px;
+      font-family: 'Nunito', Arial, sans-serif;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .restart-btn:hover { background: #aa2266; }
+
+    .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+    .footer { text-align: center; padding: 24px; color: #ccc; font-size: 13px; }
+    /* PARALLAX */
+.page {
+  position: relative;
+  z-index: 1;
+}
+body::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: radial-gradient(ellipse at 20% 50%, rgba(155,48,217,0.04) 0%, transparent 60%),
+              radial-gradient(ellipse at 80% 20%, rgba(204,68,170,0.04) 0%, transparent 60%);
+  z-index: 0;
+  pointer-events: none;
+}
+  </style>
+</head>
+
+<script>
+  window.addEventListener('scroll', function() {
+    const scrolled = window.scrollY;
+    document.body.style.backgroundPositionY = -(scrolled * 0.3) + 'px';
+  });
+</script>
+
+<body>
+
+  <button id="top-btn" onclick="window.scrollTo({top:0, behavior:'smooth'})" style="position:fixed; bottom:28px; right:28px; background:#cc4488; color:white; border:none; border-radius:50%; width:48px; height:48px; font-size:20px; cursor:pointer; display:none; box-shadow:0 4px 16px rgba(204,68,136,0.3); z-index:999;">↑</button>
+  <canvas id="fx-canvas" style="position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:9999;"></canvas>
+  <div id="transition-overlay" style="position:fixed; top:0; left:0; width:100%; height:100%; background:#fff0f5; opacity:0; pointer-events:none; z-index:99999; transition:opacity 0.3s ease;"></div>
+
+  <nav>
+    <span class="nav-logo">🌸 Angela's Anime Universe</span>
+    <a href="animeuniverse.html">Home 🏠</a>
+    <a href="ranking.html">Rank the best anime 🏆</a>
+    <a href="watchedlist.html">My Watched List 📺</a>
+    <a href="demonslayer.html">Demon Slayer 🗡️</a>
+    <a href="haikyu.html">Haikyuu!! 🏐</a>
+    <a href="toiletboundhanakokun.html">Toilet-bound Hanako-kun 👻</a>
+    <a href="naruto.html">Naruto 🍥</a>
+    <a href="attackontitans.html">Attack on Titan ⚔️</a>
+    <a href="oshinoko.html">Oshi no Ko ⭐</a>
+    <a href="frieren.html">Frieren 🌿</a>
+    <a href="hunterxhunter.html">Hunter x Hunter 🎴</a>
+    <a href="bluelock.html">Blue Lock ⚽</a>
+    <a href="sololeveling.html">Solo Leveling ⚡</a>
+    <a href="jujutsukaisen.html">Jujutsu Kaisen 💥</a>
+    <a href="deathnote.html">Death Note 📓</a>
+    <a href="spyxfamily.html" class="active">Spy x Family 👨‍👩‍👧</a>
+    <a href="fullmetalalchemist.html">Fullmetal Alchemist ⚗️</a>
+     <a href="myheroacademia.html">My Hero Academia 💪</a>
+    <a href="onepiece.html">One Piece 🏴‍☠️</a>
+    <a href="dragonball.html">Dragon Ball 🐉</a>
+  </nav>
+
+  <div class="page">
+
+    <div class="hero-banner">
+      <div class="hero-accent">🌸 🔍 🌸</div>
+      <h1>Spy x Family 👨‍👩‍👧</h1>
+      <p>A spy. An assassin. A telepath. A dog. The most unlikely family — and the most real one.</p>
+    </div>
+
+    <div class="spoiler-box">
+      <p class="spoiler-title">⚠️ SPOILER ALERT</p>
+      <p class="spoiler-text">This page contains spoilers for Spy x Family. Read at your own risk!</p>
+    </div>
+
+    <hr class="divider">
+    <p class="section-title">Anya's Telepathy Challenge 🧠</p>
+    <p style="font-size:13px; color:#aaa; margin-bottom:20px;">Anya can read minds — can you? Read the thought bubble and guess what the character is really thinking! 🌸</p>
+
+    <div class="challenge-box">
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progress-fill" style="width:0%"></div>
+      </div>
+      <p class="progress-text" id="progress-text">Question 1 of 10</p>
+
+      <div class="thought-bubble">
+        <p class="character-name" id="char-name"></p>
+        <div class="character-emoji" id="char-emoji"></div>
+        <p class="thought-text" id="thought-text"></p>
+      </div>
+
+      <div class="options-grid" id="options"></div>
+      <p class="feedback" id="feedback"></p>
+      <button class="next-btn" id="next-btn" onclick="nextQuestion()">Next 🧠</button>
+
+      <div class="result-box" id="result-box">
+        <div class="result-score" id="result-score"></div>
+        <p class="result-title" id="result-title"></p>
+        <p class="result-desc" id="result-desc"></p>
+        <button class="restart-btn" onclick="restartChallenge()">Try again 🧠</button>
+      </div>
+    </div>
+
+    <hr class="divider">
+    <p class="section-title">Character Profiles</p>
+
+    <div class="character-card">
+      <h3>Anya Forger 🌸</h3>
+      <span class="badge">Telepath — Student</span>
+      <p>She reads minds and pretends she doesn't. Anya is the secret heart of the whole operation — a little girl who knows exactly what's going on and chooses to play along because she wants a family more than anything else in the world. She is genuinely one of the funniest and most emotionally devastating characters in anime. Every single face she makes is perfect.</p>
+      <img src="https://tse4.mm.bing.net/th/id/OIP.5yf1Prnf9Zafld7xm3xA1AHaNK?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Anya Forger">
+      <p class="tag">✦ She knows everything. She says nothing. She just wants a family.</p>
+    </div>
+
+    <div class="character-card">
+      <h3>Loid Forger 🕵️</h3>
+      <span class="badge">Spy — Codename Twilight</span>
+      <span class="spy-badge">🔍 WISE Agent</span>
+      <p>The world's greatest spy is pretending to be a father — and slowly, without noticing, becoming one for real. Loid is disciplined, brilliant and so used to wearing masks that he barely knows who he is underneath them. But every time he looks at Anya, something genuine breaks through. That's the whole show, right there.</p>
+      <img src="https://static1.cbrimages.com/wordpress/wp-content/uploads/2022/08/spy-x-family-loid-smiling.jpg" alt="Loid Forger">
+      <p class="tag">✦ He built a fake family. It became the realest thing he has.</p>
+    </div>
+
+    <div class="character-card">
+      <h3>Yor Forger 🌹</h3>
+      <span class="badge">Assassin — Codename Thorn Princess</span>
+      <span class="spy-badge">🌹 Garden Agent</span>
+      <p>She kills people for a living and somehow is also the most wholesome character in the show. Yor is deadly in combat and completely hopeless at everything domestic — but she tries so hard at both that it's impossible not to love her. Her love for Anya is completely genuine, which makes their relationship one of the most beautiful things in the series.</p>
+      <img src="https://i.pinimg.com/originals/13/aa/30/13aa30e386d062b982299c9c37108180.jpg" alt="Yor Forger">
+      <p class="tag">✦ The deadliest person in the room. Also the most awkward. Both are true.</p>
+    </div>
+
+    <div class="character-card">
+      <h3>Damian Desmond 😤</h3>
+      <span class="badge">Eden Academy Student</span>
+      <p>He is trying very hard to be his father's son and not quite managing to be his own person yet. Damian is proud, competitive and secretly delighted by Anya even when she's making his life difficult. Their dynamic is one of the funniest in the show — and underneath it is a boy who just wants to be seen by someone who matters.</p>
+      <img src="https://i.pinimg.com/originals/9a/ec/1a/9aec1ae0873d2bd967944259b7ce2c02.jpg" alt="Damian Desmond">
+      <p class="tag">✦ He pretends to hate her. He absolutely does not hate her.</p>
+    </div>
+
+    <div class="character-card">
+      <h3>Bond Forger 🐶</h3>
+      <span class="badge">Precognitive Dog</span>
+      <p>He can see the future and uses this power almost exclusively to find the best napping spots and figure out when someone is about to give him food. Bond is enormous, white, and completely devoted to Anya in a way that makes every single scene they share feel like a warm hug. He knows more than he lets on. He chooses comfort.</p>
+      <img src="https://tse2.mm.bing.net/th/id/OIP._QOprv8eM5T8iMnuI7YveAHaEK?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Bond Forger">
+      <p class="tag">✦ He sees the future. He uses it to protect his family. Good dog.</p>
+    </div>
+
+    <div class="character-card">
+      <h3>Franky Franklin 🕶️</h3>
+      <span class="badge">Informant — WISE Contact</span>
+      <p>Loid's informant and the closest thing he has to a friend. Franky is dramatic, unreliable in the best possible way, and deeply invested in the Forger family's happiness despite pretending otherwise. He supplies intel, disguises and emotional support — usually in that order.</p>
+      <img src="https://i.pinimg.com/originals/0b/c5/0f/0bc50ff0ae429de62c2825047a18d736.jpg" alt="Franky Franklin">
+      <p class="tag">✦ The informant who ended up caring too much. Classic.</p>
+    </div>
+
+  </div>
+
+  <p class="footer">Made with HTML, CSS and JavaScript by Angela 🌸</p>
+
+  <script>
+    // TELEPATHY CHALLENGE
+    const questions = [
+      {
+        character: 'Anya Forger',
+        emoji: '🌸',
+        thought: '"Heh. Papa is a spy. Mama is an assassin. And only I know. This is so exciting I might explode."',
+        options: ['She is excited about a secret only she knows', 'She is thinking about what to eat for dinner', 'She is worried about her homework', 'She wants a new toy'],
+        correct: 0
+      },
+      {
+        character: 'Loid Forger',
+        emoji: '🕵️',
+        thought: '"This child is completely unpredictable. Every mission plan falls apart within thirty seconds of involving her. She is my greatest tactical challenge."',
+        options: ['He is proud of Anya', 'He finds Anya impossible to plan around — and secretly loves it', 'He is thinking about his next mission briefing', 'He wants to go to sleep'],
+        correct: 1
+      },
+      {
+        character: 'Yor Forger',
+        emoji: '🌹',
+        thought: '"I stabbed the roast again. Why does food keep dying when I touch it. Maybe if I stab it more carefully."',
+        options: ['She is thinking about her assassin training', 'She is trying to understand why cooking keeps going wrong', 'She is planning a romantic dinner', 'She is worried about Anya\'s grades'],
+        correct: 1
+      },
+      {
+        character: 'Damian Desmond',
+        emoji: '😤',
+        thought: '"She punched me and now I keep thinking about it and that is absolutely not because I like her. It is because I am ANGRY. Very angry. Extremely angry."',
+        options: ['He is furious at Anya and nothing else', 'He is thinking about his father\'s expectations', 'He is in denial about having feelings for Anya', 'He is planning his revenge'],
+        correct: 2
+      },
+      {
+        character: 'Anya Forger',
+        emoji: '🌸',
+        thought: '"Papa looks sad when he thinks nobody is watching. I will get a Stella star so he smiles. I will do it for him even though the exam is very hard and the words are very long."',
+        options: ['She wants the star for herself', 'She is thinking about her telepathy powers', 'She wants to make Loid proud and happy', 'She is planning to cheat on the exam'],
+        correct: 2
+      },
+      {
+        character: 'Bond Forger',
+        emoji: '🐶',
+        thought: '"I saw the future. There is danger coming. I must protect Anya. Also I saw a future where there are three treats waiting for me on the kitchen counter."',
+        options: ['He is only thinking about food', 'He is balancing his duty to protect Anya with very important treat priorities', 'He is bored and wants to go for a walk', 'He is dreaming about other dogs'],
+        correct: 1
+      },
+      {
+        character: 'Loid Forger',
+        emoji: '🕵️',
+        thought: '"I do not have feelings. I am a professional. This is a mission. The fact that I bought her a stuffed animal that was not mission-critical is completely irrelevant."',
+        options: ['He is lying to himself about caring for Anya', 'He is calculating mission success rates', 'He is thinking about WISE headquarters', 'He genuinely feels nothing'],
+        correct: 0
+      },
+      {
+        character: 'Yor Forger',
+        emoji: '🌹',
+        thought: '"Is this what having a family feels like? It is warm. It is strange. I did not know things could feel like this. I think I want to protect it."',
+        options: ['She is thinking about her next assassination target', 'She is realizing she genuinely loves her fake family', 'She is worried about her brother Yuri', 'She is planning to leave the family'],
+        correct: 1
+      },
+      {
+        character: 'Anya Forger',
+        emoji: '🌸',
+        thought: '"Everyone here is hiding something enormous. Papa is a spy. Mama kills people. The dog sees the future. And they all think I am just a normal child. Heh."',
+        options: ['She is scared of her family\'s secrets', 'She is amused that she alone knows everyone\'s real identity', 'She wants to tell someone the truth', 'She is thinking about school'],
+        correct: 1
+      },
+      {
+        character: 'Franky Franklin',
+        emoji: '🕶️',
+        thought: '"I am just a professional informant doing a professional job. The fact that I care deeply about this entire fake family\'s happiness is purely incidental to my work."',
+        options: ['He is completely professional and detached', 'He is lying to himself about caring for the Forgers', 'He is planning to betray Loid', 'He is thinking about his next disguise'],
+        correct: 1
+      },
+    ];
+
+    let current = 0;
+    let score = 0;
+
+    function loadQuestion() {
+      const q = questions[current];
+      const pct = Math.round((current / questions.length) * 100);
+      document.getElementById('progress-fill').style.width = pct + '%';
+      document.getElementById('progress-text').textContent = 'Question ' + (current + 1) + ' of ' + questions.length;
+      document.getElementById('char-name').textContent = q.character;
+      document.getElementById('char-emoji').textContent = q.emoji;
+      document.getElementById('thought-text').textContent = q.thought;
+      document.getElementById('feedback').textContent = '';
+      document.getElementById('next-btn').style.display = 'none';
+
+      const container = document.getElementById('options');
+      container.innerHTML = '';
+      q.options.forEach(function(opt, i) {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.textContent = opt;
+        btn.onclick = function() { checkAnswer(i, q.correct); };
+        container.appendChild(btn);
+      });
+    }
+
+    function checkAnswer(chosen, correct) {
+      document.querySelectorAll('.option-btn').forEach(function(b, i) {
+        b.disabled = true;
+        if (i === correct) b.classList.add('correct');
+        if (i === chosen && chosen !== correct) b.classList.add('wrong');
+      });
+
+      const fb = document.getElementById('feedback');
+      if (chosen === correct) {
+        score++;
+        fb.textContent = 'Correct! Anya would be impressed. 🧠';
+        fb.style.color = '#2e7d32';
+      } else {
+        fb.textContent = 'Not quite — even Anya would raise an eyebrow.';
+        fb.style.color = '#c62828';
+      }
+
+      const btn = document.getElementById('next-btn');
+      btn.style.display = 'inline-block';
+      btn.textContent = current + 1 < questions.length ? 'Next question 🧠' : 'See results 🌸';
+    }
+
+    function nextQuestion() {
+      current++;
+      if (current >= questions.length) { showResult(); } else { loadQuestion(); }
+    }
+
+    function showResult() {
+      document.getElementById('progress-fill').style.width = '100%';
+      document.getElementById('progress-text').textContent = 'Done!';
+      document.querySelector('.thought-bubble').style.display = 'none';
+      document.getElementById('options').innerHTML = '';
+      document.getElementById('feedback').textContent = '';
+      document.getElementById('next-btn').style.display = 'none';
+
+      const pct = Math.round((score / questions.length) * 100);
+      let title, desc;
+      if (pct === 100) {
+        title = '🧠 You ARE Anya.';
+        desc = 'Perfect score. You read every mind correctly. You either have telepathy or you\'ve watched Spy x Family way too many times. Both are valid.';
+      } else if (pct >= 80) {
+        title = '🌸 Elite Telepath!';
+        desc = 'Almost perfect. You understand these characters almost as well as Anya does — and she literally reads their minds.';
+      } else if (pct >= 60) {
+        title = '🔍 Decent Spy';
+        desc = 'Not bad! You picked up on most of the clues. Loid would consider you mission-capable.';
+      } else if (pct >= 40) {
+        title = '😤 Damian Level';
+        desc = 'You\'re getting there — but you\'re still in denial about a few things, just like Damian.';
+      } else {
+        title = '🐶 Bond Level';
+        desc = 'You were mostly thinking about snacks, weren\'t you? No judgment. So was Bond.';
+      }
+
+      document.getElementById('result-score').textContent = score + '/' + questions.length;
+      document.getElementById('result-title').textContent = title;
+      document.getElementById('result-desc').textContent = desc;
+      document.getElementById('result-box').style.display = 'block';
+    }
+
+    function restartChallenge() {
+      current = 0;
+      score = 0;
+      document.getElementById('result-box').style.display = 'none';
+      document.querySelector('.thought-bubble').style.display = 'block';
+      loadQuestion();
+    }
+
+    // DECORATIONS
+    window.addEventListener('scroll', function() {
+      document.getElementById('top-btn').style.display = window.scrollY > 300 ? 'block' : 'none';
+    });
+
+    const canvas = document.getElementById('fx-canvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    window.addEventListener('resize', function() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; });
+    let particles = [];
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles = particles.filter(p => p.alpha > 0);
+      particles.forEach(function(p) {
+        ctx.save(); ctx.globalAlpha = p.alpha; ctx.translate(p.x, p.y); ctx.rotate(p.rotation);
+        if (p.type === 'sparkle') { ctx.fillStyle = p.color; ctx.font = p.size + 'px serif'; ctx.fillText('✦', 0, 0); }
+        else { ctx.fillStyle = p.color; ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size); }
+        ctx.restore();
+        p.x += p.vx; p.y += p.vy; p.vy += 0.15; p.rotation += p.vr;
+        p.alpha -= p.type === 'sparkle' ? 0.04 : 0.018;
+      });
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    const sparkleColors = ['#cc4488','#ffd6e8','#44aa66','#ffffff','#ff88bb','#aaffaa'];
+    document.addEventListener('click', function(e) {
+      if (e.target.closest('a')) return;
+      for (let i = 0; i < 8; i++) {
+        particles.push({ type:'sparkle', x:e.clientX, y:e.clientY, vx:(Math.random()-0.5)*4, vy:(Math.random()-0.5)*4-2, alpha:1, size:Math.random()*14+8, color:sparkleColors[Math.floor(Math.random()*sparkleColors.length)], rotation:Math.random()*Math.PI*2, vr:(Math.random()-0.5)*0.2 });
+      }
+    });
+
+    // CONFETTI ON FINISH
+    const resultEl = document.getElementById('result-box');
+    if (resultEl) {
+      new MutationObserver(function() {
+        if (resultEl.style.display === 'block') {
+          const colors = ['#cc4488','#ffd6e8','#44aa66','#f5c518','#ffffff'];
+          for (let i = 0; i < 120; i++) {
+            setTimeout(function() {
+              particles.push({ type:'confetti', x:Math.random()*canvas.width, y:-10, vx:(Math.random()-0.5)*4, vy:Math.random()*3+2, alpha:1, size:Math.random()*10+6, color:colors[Math.floor(Math.random()*colors.length)], rotation:Math.random()*Math.PI*2, vr:(Math.random()-0.5)*0.3 });
+            }, Math.random()*1000);
+          }
+        }
+      }).observe(resultEl, { attributes: true, attributeFilter: ['style'] });
+    }
+
+    window.addEventListener('load', function() { document.getElementById('transition-overlay').style.opacity = '0'; });
+    document.querySelectorAll('a').forEach(function(link) {
+      link.addEventListener('click', function(e) {
+        const href = link.getAttribute('href');
+        if (!href || href.startsWith('#') || href.startsWith('http')) return;
+        e.preventDefault();
+        const overlay = document.getElementById('transition-overlay');
+        overlay.style.pointerEvents = 'all';
+        overlay.style.opacity = '1';
+        setTimeout(function() { window.location.href = href; }, 300);
+      });
+    });
+
+    const observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.character-card, .challenge-box').forEach(function(el) {
+      el.classList.add('fade-in');
+      observer.observe(el);
+    });
+
+    loadQuestion();
+  </script>
+
+</body>
+</html>

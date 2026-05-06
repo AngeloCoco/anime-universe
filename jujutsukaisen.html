@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Jujutsu Kaisen — Angela's Fan Page</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: #f0f4ff;
+      font-family: 'Nunito', Arial, sans-serif;
+      color: #0a0a2e;
+    }
+
+    nav {
+      background: #ffffff;
+      border-bottom: 2px solid #b8c8ff;
+      padding: 14px 32px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .nav-logo { color: #1a4fd4; font-size: 18px; font-weight: 700; flex: 1; }
+    nav a { color: #888; text-decoration: none; font-size: 14px; font-weight: 600; padding: 6px 16px; border-radius: 20px; }
+    nav a.active { color: #1a4fd4; background: #b8c8ff; }
+    nav a:hover { color: #1a4fd4; background: #b8c8ff; }
+
+    .page { max-width: 860px; margin: 0 auto; padding: 40px 24px; }
+
+    .hero-banner {
+      text-align: center;
+      padding: 48px 24px 32px;
+      background: linear-gradient(135deg, #0a0a2e, #1a1a5e, #0a0a2e);
+      background-size: 200%;
+      animation: shimmer 4s infinite linear;
+      border-radius: 24px;
+      margin-bottom: 32px;
+      border: 1px solid #b8c8ff;
+      position: relative;
+      overflow: hidden;
+    }
+    @keyframes shimmer { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+    .hero-banner h1 {
+      font-size: 38px;
+      color: #ffffff;
+      margin-bottom: 8px;
+      text-shadow: 0 0 30px rgba(100,150,255,0.8);
+    }
+    .hero-banner p { color: #b8c8ff; font-size: 14px; margin-top: 8px; font-weight: 600; }
+    .hero-accent { font-size: 28px; letter-spacing: 6px; margin-bottom: 12px; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+    .section-title { font-size: 20px; font-weight: 700; color: #0a0a2e; margin-bottom: 16px; }
+    .divider { border: none; border-top: 2px solid #b8c8ff; margin: 32px 0; }
+
+    .spoiler-box { background: #1a0000; border: 2px solid #ff0000; border-radius: 12px; padding: 16px 20px; margin-bottom: 32px; }
+    .spoiler-title { color: #ff4444; font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+    .spoiler-text { color: #ffaaaa; font-size: 14px; }
+
+    .character-card {
+      background: #ffffff;
+      border: 1px solid #b8c8ff;
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 20px;
+      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+    .character-card:hover {
+      border-color: #1a4fd4;
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(26,79,212,0.15);
+    }
+    .character-card h3 { color: #1a4fd4; font-size: 18px; margin-bottom: 8px; }
+    .badge { background: #b8c8ff; color: #1a4fd4; padding: 4px 12px; border-radius: 20px; font-size: 13px; font-weight: 700; display: inline-block; margin-bottom: 12px; }
+    .gold-badge { background: #fff8e1; color: #c8860a; border: 1px solid #f5c518; padding: 4px 12px; border-radius: 20px; font-size: 13px; font-weight: 700; display: inline-block; margin-bottom: 12px; margin-left: 6px; }
+    .character-card p { color: #555; font-size: 14px; line-height: 1.7; margin-bottom: 10px; }
+    .character-card img { width: 200px; height: auto; border-radius: 12px; margin: 8px 0; display: block; }
+    .tag { color: #1a4fd4; font-size: 13px; font-style: italic; }
+
+    /* FINGER CHALLENGE */
+    .challenge-box {
+      background: #ffffff;
+      border: 1px solid #b8c8ff;
+      border-radius: 20px;
+      padding: 28px;
+      position: relative;
+      overflow: hidden;
+      min-height: 400px;
+    }
+    .challenge-title { font-size: 22px; font-weight: 700; color: #1a4fd4; margin-bottom: 8px; }
+    .challenge-desc { font-size: 14px; color: #888; margin-bottom: 24px; line-height: 1.6; }
+
+    .finger-area {
+      position: relative;
+      width: 100%;
+      height: 320px;
+      background: linear-gradient(135deg, #0a0a2e, #1a1a5e);
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: crosshair;
+      margin-bottom: 20px;
+      border: 2px solid #b8c8ff;
+    }
+    .finger-area p {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: #b8c8ff;
+      font-size: 14px;
+      font-weight: 600;
+      text-align: center;
+      pointer-events: none;
+      line-height: 1.6;
+    }
+
+    .finger {
+      position: absolute;
+      font-size: 28px;
+      cursor: pointer;
+      transition: transform 0.1s;
+      user-select: none;
+      animation: fingerFloat 3s infinite ease-in-out;
+    }
+    .finger:hover { transform: scale(1.3); }
+    @keyframes fingerFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .stats-row { display: flex; gap: 16px; justify-content: center; margin-bottom: 16px; flex-wrap: wrap; }
+    .stat-box { background: #f0f4ff; border: 1px solid #b8c8ff; border-radius: 12px; padding: 12px 20px; text-align: center; min-width: 80px; }
+    .stat-value { font-size: 28px; font-weight: 700; color: #1a4fd4; }
+    .stat-label { font-size: 11px; color: #aaa; font-weight: 600; letter-spacing: 0.05em; margin-top: 2px; }
+
+    .timer-bar-bg { background: #b8c8ff; border-radius: 99px; height: 8px; margin-bottom: 16px; overflow: hidden; }
+    .timer-bar-fill { background: linear-gradient(90deg, #1a4fd4, #4488ff); height: 8px; border-radius: 99px; transition: width 0.1s linear; }
+
+    .start-btn {
+      background: #1a4fd4;
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 32px;
+      font-size: 15px;
+      font-family: 'Nunito', Arial, sans-serif;
+      font-weight: 700;
+      cursor: pointer;
+      display: block;
+      margin: 0 auto 16px;
+      transition: background 0.15s;
+    }
+    .start-btn:hover { background: #0a3ab8; }
+
+    .result-panel { background: linear-gradient(135deg, #0a0a2e, #1a1a5e); border: 2px solid #1a4fd4; border-radius: 16px; padding: 24px; margin-top: 16px; text-align: center; display: none; }
+    .result-grade { font-size: 36px; font-weight: 700; color: #f5c518; margin-bottom: 8px; }
+    .result-msg { font-size: 14px; color: #b8c8ff; line-height: 1.7; margin-bottom: 16px; }
+    .play-again-btn { background: #1a4fd4; color: #fff; border: none; border-radius: 12px; padding: 10px 28px; font-size: 14px; font-family: 'Nunito', Arial, sans-serif; font-weight: 700; cursor: pointer; }
+    .play-again-btn:hover { background: #0a3ab8; }
+
+    .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+    .footer { text-align: center; padding: 24px; color: #aaa; font-size: 13px; }
+    /* PARALLAX */
+.page {
+  position: relative;
+  z-index: 1;
+}
+body::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: radial-gradient(ellipse at 20% 50%, rgba(155,48,217,0.04) 0%, transparent 60%),
+              radial-gradient(ellipse at 80% 20%, rgba(204,68,170,0.04) 0%, transparent 60%);
+  z-index: 0;
+  pointer-events: none;
+}
+  </style>
+</head>
+
+<script>
+  window.addEventListener('scroll', function() {
+    const scrolled = window.scrollY;
+    document.body.style.backgroundPositionY = -(scrolled * 0.3) + 'px';
+  });
+</script>
+
+
+
+<body>
+
+  <button id="top-btn" onclick="window.scrollTo({top:0, behavior:'smooth'})" style="position:fixed; bottom:28px; right:28px; background:#1a4fd4; color:white; border:none; border-radius:50%; width:48px; height:48px; font-size:20px; cursor:pointer; display:none; box-shadow:0 4px 16px rgba(26,79,212,0.3); z-index:999;">↑</button>
+  <canvas id="fx-canvas" style="position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:9999;"></canvas>
+  <div id="transition-overlay" style="position:fixed; top:0; left:0; width:100%; height:100%; background:#0a0a2e; opacity:0; pointer-events:none; z-index:99999; transition:opacity 0.3s ease;"></div>
+
+  <nav>
+    <span class="nav-logo">🌸 Angela's Anime Universe</span>
+    <a href="animeuniverse.html">Home 🏠</a>
+    <a href="ranking.html">Rank the best anime 🏆</a>
+    <a href="watchedlist.html">My Watched List 📺</a>
+    <a href="demonslayer.html">Demon Slayer 🗡️</a>
+    <a href="haikyu.html">Haikyuu!! 🏐</a>
+    <a href="toiletboundhanakokun.html">Toilet-bound Hanako-kun 👻</a>
+    <a href="naruto.html">Naruto 🍥</a>
+    <a href="attackontitans.html">Attack on Titan ⚔️</a>
+    <a href="oshinoko.html">Oshi no Ko ⭐</a>
+    <a href="frieren.html">Frieren 🌿</a>
+    <a href="hunterxhunter.html">Hunter x Hunter 🎴</a>
+    <a href="bluelock.html">Blue Lock ⚽</a>
+    <a href="sololeveling.html">Solo Leveling ⚡</a>
+    <a href="jujutsukaisen.html" class="active">Jujutsu Kaisen 💥</a>
+    <a href="deathnote.html">Death Note 📓</a>
+    <a href="spyxfamily.html">Spy x Family 👨‍👩‍👧</a>
+    <a href="fullmetalalchemist.html">Fullmetal Alchemist ⚗️</a>
+     <a href="myheroacademia.html">My Hero Academia 💪</a>
+    <a href="onepiece.html">One Piece 🏴‍☠️</a>
+    <a href="dragonball.html">Dragon Ball 🐉</a>
+  </nav>
+
+  <div class="page">
+
+    <div class="hero-banner">
+      <div class="hero-accent">💥 👁️ 💥</div>
+      <h1>Jujutsu Kaisen 💥</h1>
+      <p>Cursed energy. Cursed techniques. Cursed fate.</p>
+    </div>
+
+    <div class="spoiler-box">
+      <p class="spoiler-title">⚠️ SPOILER ALERT</p>
+      <p class="spoiler-text">This page contains major spoilers for Jujutsu Kaisen. Read at your own risk!</p>
+    </div>
+
+
+    <hr class="divider">
+    <p class="section-title">Sukuna's Cursed Finger Challenge 👺</p>
+    <p style="font-size:13px; color:#888; margin-bottom:24px;">Sukuna's 20 cursed fingers are hidden across the screen — find and click all of them before time runs out! Each game they appear in different spots. 👁️</p>
+
+    <div class="challenge-box">
+
+      <div class="stats-row">
+        <div class="stat-box">
+          <p class="stat-value" id="found-count">0</p>
+          <p class="stat-label">FOUND</p>
+        </div>
+        <div class="stat-box">
+          <p class="stat-value" id="total-count">20</p>
+          <p class="stat-label">TOTAL</p>
+        </div>
+        <div class="stat-box">
+          <p class="stat-value" id="timer-display">60</p>
+          <p class="stat-label">SECONDS</p>
+        </div>
+      </div>
+
+      <div class="timer-bar-bg">
+        <div class="timer-bar-fill" id="timer-bar" style="width:100%"></div>
+      </div>
+
+      <button class="start-btn" id="start-btn" onclick="startGame()">Start Challenge 👺</button>
+
+      <div class="finger-area" id="finger-area">
+        <p id="area-msg">Click Start to scatter Sukuna's fingers across the screen!<br>Find all 20 before time runs out. 👁️</p>
+      </div>
+
+      <div class="result-panel" id="result-panel">
+        <p class="result-grade" id="result-grade"></p>
+        <p class="result-msg" id="result-msg"></p>
+        <button class="play-again-btn" onclick="resetGame()">Try again 👺</button>
+      </div>
+
+    </div>
+
+  <script>
+    // FINGER CHALLENGE
+    const TOTAL_FINGERS = 20;
+    const GAME_TIME = 60;
+
+    let found = 0;
+    let timeLeft = GAME_TIME;
+    let gameActive = false;
+    let timerInterval = null;
+    let fingersPlaced = 0;
+
+    function startGame() {
+      found = 0;
+      timeLeft = GAME_TIME;
+      gameActive = true;
+      fingersPlaced = 0;
+
+      document.getElementById('found-count').textContent = '0';
+      document.getElementById('timer-display').textContent = GAME_TIME;
+      document.getElementById('timer-bar').style.width = '100%';
+      document.getElementById('timer-bar').style.background = 'linear-gradient(90deg, #1a4fd4, #4488ff)';
+      document.getElementById('result-panel').style.display = 'none';
+      document.getElementById('start-btn').style.display = 'none';
+      document.getElementById('area-msg').style.display = 'none';
+
+      // Clear existing fingers
+      const area = document.getElementById('finger-area');
+      area.querySelectorAll('.finger').forEach(function(f) { f.remove(); });
+
+      // Place fingers
+      placeFingers();
+
+      // Start timer
+      timerInterval = setInterval(function() {
+        timeLeft -= 0.1;
+        const pct = (timeLeft / GAME_TIME) * 100;
+        document.getElementById('timer-display').textContent = Math.ceil(timeLeft);
+        document.getElementById('timer-bar').style.width = pct + '%';
+
+        if (timeLeft <= 15) {
+          document.getElementById('timer-bar').style.background = 'linear-gradient(90deg, #e53935, #ff6b00)';
+        }
+
+        if (timeLeft <= 0) {
+          endGame(false);
+        }
+      }, 100);
+    }
+
+    function placeFingers() {
+      const area = document.getElementById('finger-area');
+      const areaW = area.offsetWidth;
+      const areaH = area.offsetHeight;
+
+      for (let i = 0; i < TOTAL_FINGERS; i++) {
+        const finger = document.createElement('div');
+        finger.className = 'finger';
+        finger.textContent = '🖐️';
+
+        // Random position — keep away from edges
+        const x = Math.random() * (areaW - 60) + 10;
+        const y = Math.random() * (areaH - 60) + 10;
+        finger.style.left = x + 'px';
+        finger.style.top = y + 'px';
+
+        // Random animation delay so they don't all pulse together
+        finger.style.animationDelay = (Math.random() * 2) + 's';
+
+        // Random size — some are harder to find
+        const size = Math.random() > 0.3 ? 28 : 18;
+        finger.style.fontSize = size + 'px';
+
+        // Random opacity — some are hidden
+        const opacity = Math.random() > 0.3 ? 1 : 0.4;
+        finger.style.opacity = opacity;
+
+        finger.onclick = function() {
+          if (!gameActive) return;
+          found++;
+          document.getElementById('found-count').textContent = found;
+          finger.style.transition = 'all 0.2s';
+          finger.style.transform = 'scale(2)';
+          finger.style.opacity = '0';
+          setTimeout(function() { finger.remove(); }, 200);
+
+          // Launch mini confetti
+          launchMiniConfetti();
+
+          if (found >= TOTAL_FINGERS) {
+            endGame(true);
+          }
+        };
+
+        area.appendChild(finger);
+      }
+    }
+
+    function endGame(allFound) {
+      clearInterval(timerInterval);
+      gameActive = false;
+
+      const timeUsed = GAME_TIME - timeLeft;
+      let grade, msg;
+
+      if (allFound) {
+        if (timeUsed < 20) { grade = '👑 Gojo Level'; msg = 'Unbelievable. You found all 20 fingers in ' + Math.floor(timeUsed) + ' seconds. The Six Eyes would be proud.'; }
+        else if (timeUsed < 35) { grade = '⚡ Special Grade'; msg = 'All 20 found in ' + Math.floor(timeUsed) + ' seconds. Special Grade material — Jujutsu High wants you.'; }
+        else { grade = '💪 Grade 1 Sorcerer'; msg = 'All 20 found! It took a while but you got there. Grade 1 certified.'; }
+      } else {
+        if (found >= 15) { grade = '🔵 Grade 2 Sorcerer'; msg = 'So close! You found ' + found + '/20 fingers. Grade 2 — keep training.'; }
+        else if (found >= 10) { grade = '🟡 Grade 3 Sorcerer'; msg = found + '/20 fingers found. Grade 3. Sukuna still has ' + (TOTAL_FINGERS - found) + ' fingers out there...'; }
+        else { grade = '⬜ Unranked'; msg = 'Only ' + found + '/20. You\'re not ready for Sukuna yet. Train harder.'; }
+      }
+
+      document.getElementById('result-grade').textContent = grade;
+      document.getElementById('result-msg').textContent = msg;
+      document.getElementById('result-panel').style.display = 'block';
+      document.getElementById('start-btn').style.display = 'block';
+      document.getElementById('start-btn').textContent = 'Play again 👺';
+
+      // Clear remaining fingers
+      document.getElementById('finger-area').querySelectorAll('.finger').forEach(function(f) { f.remove(); });
+      document.getElementById('area-msg').style.display = 'block';
+      document.getElementById('area-msg').textContent = allFound ? '🎉 All fingers found!' : '⏰ Time\'s up! ' + found + '/20 found.';
+    }
+
+    function resetGame() {
+      document.getElementById('result-panel').style.display = 'none';
+      document.getElementById('found-count').textContent = '0';
+      document.getElementById('timer-display').textContent = GAME_TIME;
+      document.getElementById('timer-bar').style.width = '100%';
+      document.getElementById('start-btn').style.display = 'block';
+      document.getElementById('start-btn').textContent = 'Start Challenge 👺';
+      document.getElementById('area-msg').style.display = 'block';
+      document.getElementById('area-msg').textContent = 'Click Start to scatter Sukuna\'s fingers across the screen!\nFind all 20 before time runs out. 👁️';
+    }
+
+    // MINI CONFETTI
+    function launchMiniConfetti() {
+      const colors = ['#1a4fd4','#b8c8ff','#f5c518','#4caf50','#ff6b9d'];
+      for (let i = 0; i < 10; i++) {
+        particles.push({
+          type: 'confetti',
+          x: Math.random() * canvas.width,
+          y: -10,
+          vx: (Math.random()-0.5)*4,
+          vy: Math.random()*3+2,
+          alpha: 1,
+          size: Math.random()*8+4,
+          color: colors[Math.floor(Math.random()*colors.length)],
+          rotation: Math.random()*Math.PI*2,
+          vr: (Math.random()-0.5)*0.3
+        });
+      }
+    }
+
+    // DECORATIONS
+    window.addEventListener('scroll', function() {
+      document.getElementById('top-btn').style.display = window.scrollY > 300 ? 'block' : 'none';
+    });
+
+    const canvas = document.getElementById('fx-canvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    window.addEventListener('resize', function() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; });
+    let particles = [];
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles = particles.filter(p => p.alpha > 0);
+      particles.forEach(function(p) {
+        ctx.save(); ctx.globalAlpha = p.alpha; ctx.translate(p.x, p.y); ctx.rotate(p.rotation);
+        if (p.type === 'sparkle') { ctx.fillStyle = p.color; ctx.font = p.size + 'px serif'; ctx.fillText('✦', 0, 0); }
+        else { ctx.fillStyle = p.color; ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size); }
+        ctx.restore();
+        p.x += p.vx; p.y += p.vy; p.vy += 0.15; p.rotation += p.vr;
+        p.alpha -= p.type === 'sparkle' ? 0.04 : 0.018;
+      });
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    const sparkleColors = ['#1a4fd4','#b8c8ff','#f5c518','#ffffff','#4488ff','#00e5ff'];
+    document.addEventListener('click', function(e) {
+      if (e.target.closest('a')) return;
+      for (let i = 0; i < 6; i++) {
+        particles.push({ type:'sparkle', x:e.clientX, y:e.clientY, vx:(Math.random()-0.5)*4, vy:(Math.random()-0.5)*4-2, alpha:1, size:Math.random()*14+8, color:sparkleColors[Math.floor(Math.random()*sparkleColors.length)], rotation:Math.random()*Math.PI*2, vr:(Math.random()-0.5)*0.2 });
+      }
+    });
+
+    window.addEventListener('load', function() { document.getElementById('transition-overlay').style.opacity = '0'; });
+    document.querySelectorAll('a').forEach(function(link) {
+      link.addEventListener('click', function(e) {
+        const href = link.getAttribute('href');
+        if (!href || href.startsWith('#') || href.startsWith('http')) return;
+        e.preventDefault();
+        const overlay = document.getElementById('transition-overlay');
+        overlay.style.pointerEvents = 'all';
+        overlay.style.opacity = '1';
+        setTimeout(function() { window.location.href = href; }, 300);
+      });
+    });
+
+    const observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.character-card, .challenge-box').forEach(function(el) {
+      el.classList.add('fade-in');
+      observer.observe(el);
+    });
+  </script>
+
+</body>
+</html>
+
+    <hr class="divider">
+    <p class="section-title">Character Profiles</p>
+
+    <div class="character-card">
+      <h3>Satoru Gojo 👁️</h3>
+      <span class="badge">Special Grade Sorcerer</span>
+      <span class="gold-badge">✦ Angela's Favorite</span>
+      <p>The strongest. Not almost the strongest — the strongest, and he knows it, and he will tell you about it. Gojo Satoru redefined what a sorcerer could be, carrying the weight of an entire generation on his shoulders with a smile that never quite reaches his eyes. His Infinity makes him untouchable. His absence makes everything worse.</p>
+      <img src="file:///C:/Users/chengjing/Downloads/satoru-gojo-8k-1920x1200-15315.jpg" alt="Satoru Gojo">
+      <p class="tag">✦ The strongest. He never let anyone forget it — and he was right.</p>
+    </div>
+
+    <div class="character-card">
+      <h3>Yuji Itadori 👊</h3>
+      <span class="badge">Grade 1 Sorcerer — Sukuna's Vessel</span>
+      <p>He swallowed a cursed finger to save his friends and became the most dangerous host alive. Yuji is warm, funny, and relentlessly kind — which makes everything that happens to him hit twice as hard. He didn't choose this life, but he carries it better than almost anyone could.</p>
+      <img src="https://static0.gamerantimages.com/wordpress/wp-content/uploads/2023/11/itadori-yuji.jpg" alt="Yuji Itadori">
+      <p class="tag">✦ He just wanted to save people. The universe had other plans.</p>
+    </div>
+
+    <div class="character-card">
+      <h3>Megumi Fushiguro 🐺</h3>
+      <span class="badge">Grade 1 Sorcerer — Ten Shadows</span>
+      <p>Quiet, calculating and operating by a moral code that's entirely his own. Megumi doesn't save everyone — he saves who he decides is worth saving, and he's made peace with that. His Ten Shadows Technique makes him one of the most versatile fighters in the series, and Sukuna's interest in him is one of the most unsettling threads in the whole story.</p>
+      <img src="https://i.pinimg.com/originals/a6/0d/47/a60d479db818b0bac64d859d048cbe24.jpg" alt="Megumi Fushiguro">
+      <p class="tag">✦ He decides who deserves to be saved. That's not cruelty — it's honesty.</p>
+    </div>
+
+    <div class="character-card">
+      <h3>Nobara Kugisaki 🔨</h3>
+      <span class="badge">Grade 1 Sorcerer — Straw Doll</span>
+      <p>Loud, fearless and completely unbothered by what anyone thinks of her. Nobara came to Tokyo to live her best life and ended up fighting curses — and she handles both with the same energy. Her Straw Doll Technique is brutal and creative, just like she is. She never flinches. Not once.</p>
+      <img src="https://aniyuki.com/wp-content/uploads/2021/08/aniyuki-nobara-jujutsu-kaisen-85.jpg" alt="Nobara Kugisaki">
+      <p class="tag">✦ She came to Tokyo for herself. She stayed for something bigger.</p>
+    </div>
+
+    <div class="character-card">
+      <h3>Ryomen Sukuna 👺</h3>
+      <span class="badge">King of Curses</span>
+      <p>The most powerful cursed spirit in history — ancient, ruthless and completely indifferent to human life. Sukuna doesn't hate people. He's just so far beyond them that their survival means nothing to him. He is the standard everything in JJK is measured against, and almost nothing measures up. The scariest part? He finds all of this amusing.</p>
+      <img src="https://staticg.sportskeeda.com/editor/2021/11/71cf9-16368203172095-1920.jpg" alt="Ryomen Sukuna">
+      <p class="tag">✦ He doesn't need a reason. That's what makes him terrifying.</p>
+    </div>
+
+    <div class="character-card">
+      <h3>Nanami Kento 💼</h3>
+      <span class="badge">Grade 1 Sorcerer</span>
+      <p>He quit being a sorcerer because it was thankless and came back because it was necessary. Nanami is everything a professional should be — calm, reliable, precise — and he carries the weight of that responsibility without complaint. His relationship with Yuji is one of the most quietly important in the series. His ending is one of the hardest.</p>
+      <img src="https://www.looper.com/img/gallery/kento-nanamis-powers-from-jujutsu-kaisen-explained/l-intro-1632713276.jpg" alt="Nanami Kento">
+      <p class="tag">✦ He came back knowing the cost. He paid it anyway.</p>
+    </div>
+
+    
+     </div>
+
+  <p class="footer">Made with HTML, CSS and JavaScript by Angela 🌸</p>

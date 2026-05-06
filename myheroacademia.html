@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>My Hero Academia — Angela's Fan Page</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: #f0fff4;
+      font-family: 'Nunito', Arial, sans-serif;
+      color: #0a1a0a;
+    }
+
+    nav {
+      background: #ffffff;
+      border-bottom: 2px solid #a0e0b0;
+      padding: 14px 32px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .nav-logo { color: #1a8a3a; font-size: 18px; font-weight: 700; flex: 1; }
+    nav a { color: #888; text-decoration: none; font-size: 14px; font-weight: 600; padding: 6px 16px; border-radius: 20px; }
+    nav a.active { color: #1a8a3a; background: #a0e0b0; }
+    nav a:hover { color: #1a8a3a; background: #a0e0b0; }
+
+    .page { max-width: 860px; margin: 0 auto; padding: 40px 24px; }
+
+    .hero-banner {
+      text-align: center;
+      padding: 48px 24px 32px;
+      background: linear-gradient(135deg, #1a8a3a, #2aaa4a, #1a8a3a);
+      background-size: 200%;
+      animation: shimmer 4s infinite linear;
+      border-radius: 24px;
+      margin-bottom: 32px;
+      position: relative;
+      overflow: hidden;
+    }
+    @keyframes shimmer { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+    .hero-banner h1 { font-size: 38px; color: #ffffff; margin-bottom: 8px; text-shadow: 0 0 30px rgba(0,0,0,0.2); }
+    .hero-banner p { color: #c8f0d0; font-size: 14px; margin-top: 8px; font-weight: 600; }
+    .hero-accent { font-size: 28px; letter-spacing: 6px; margin-bottom: 12px; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+    .section-title { font-size: 20px; font-weight: 700; color: #0a1a0a; margin-bottom: 16px; }
+    .divider { border: none; border-top: 2px solid #a0e0b0; margin: 32px 0; }
+
+    .spoiler-box { background: #1a0000; border: 2px solid #cc0000; border-radius: 12px; padding: 16px 20px; margin-bottom: 32px; }
+    .spoiler-title { color: #ff4444; font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+    .spoiler-text { color: #ffaaaa; font-size: 14px; }
+
+    .character-card {
+      background: #ffffff;
+      border: 1px solid #a0e0b0;
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 20px;
+      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+    .character-card:hover { border-color: #1a8a3a; transform: translateY(-4px); box-shadow: 0 8px 24px rgba(26,138,58,0.15); }
+    .character-card h3 { color: #1a8a3a; font-size: 18px; margin-bottom: 8px; }
+    .badge { background: #a0e0b0; color: #1a8a3a; padding: 4px 12px; border-radius: 20px; font-size: 13px; font-weight: 700; display: inline-block; margin-bottom: 12px; }
+    .red-badge { background: #ffe0e0; color: #cc0000; border: 1px solid #cc0000; padding: 4px 12px; border-radius: 20px; font-size: 13px; font-weight: 700; display: inline-block; margin-bottom: 12px; margin-left: 6px; }
+    .character-card p { color: #555; font-size: 14px; line-height: 1.7; margin-bottom: 10px; }
+    .character-card img { width: 200px; height: auto; border-radius: 12px; margin: 8px 0; display: block; }
+    .tag { color: #1a8a3a; font-size: 13px; font-style: italic; }
+
+    /* HERO NAME GENERATOR */
+    .hero-box {
+      background: #ffffff;
+      border: 1px solid #a0e0b0;
+      border-radius: 20px;
+      padding: 28px;
+    }
+    .progress-bar-bg { background: #a0e0b0; border-radius: 99px; height: 6px; margin-bottom: 8px; }
+    .progress-bar-fill { background: linear-gradient(90deg, #1a8a3a, #2aaa4a); height: 6px; border-radius: 99px; transition: width 0.3s; }
+    .progress-text { font-size: 12px; color: #aaa; margin-bottom: 20px; }
+    .hero-question { font-size: 17px; font-weight: 700; color: #0a1a0a; margin-bottom: 8px; line-height: 1.5; }
+    .hero-sub { font-size: 13px; color: #aaa; margin-bottom: 20px; }
+    .hero-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+    .hero-btn {
+      background: #f0fff4;
+      border: 2px solid #a0e0b0;
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 14px;
+      font-family: 'Nunito', Arial, sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      line-height: 1.5;
+      transition: border-color 0.15s, background 0.15s, transform 0.1s;
+    }
+    .hero-btn:hover { border-color: #1a8a3a; background: #a0e0b0; transform: translateY(-2px); }
+    .hero-btn .opt-emoji { font-size: 22px; display: block; margin-bottom: 6px; }
+    .hero-btn .opt-label { font-weight: 700; color: #0a1a0a; display: block; }
+    .hero-btn .opt-desc { font-size: 12px; color: #888; display: block; margin-top: 2px; }
+
+    .result-card {
+      background: linear-gradient(135deg, #1a8a3a, #2aaa4a);
+      border-radius: 20px;
+      padding: 32px;
+      text-align: center;
+      color: #ffffff;
+      display: none;
+    }
+    .result-emoji { font-size: 56px; margin-bottom: 12px; }
+    .result-hero-name { font-size: 32px; font-weight: 700; color: #ffffff; margin-bottom: 4px; text-shadow: 0 0 20px rgba(0,0,0,0.2); }
+    .result-alias { font-size: 14px; color: #c8f0d0; margin-bottom: 16px; font-weight: 600; letter-spacing: 0.05em; }
+    .result-quirk { background: rgba(255,255,255,0.15); border-radius: 12px; padding: 12px 16px; margin-bottom: 12px; }
+    .result-quirk-label { font-size: 11px; color: #c8f0d0; font-weight: 700; letter-spacing: 0.08em; margin-bottom: 4px; }
+    .result-quirk-name { font-size: 18px; font-weight: 700; color: #ffffff; }
+    .result-desc { font-size: 14px; color: #c8f0d0; line-height: 1.7; margin-bottom: 20px; }
+    .result-rank { font-size: 13px; color: #a0e0b0; font-style: italic; margin-bottom: 20px; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 16px; }
+    .retry-btn { background: #ffffff; color: #1a8a3a; border: none; border-radius: 12px; padding: 10px 28px; font-size: 14px; font-family: 'Nunito', Arial, sans-serif; font-weight: 700; cursor: pointer; }
+    .retry-btn:hover { background: #f0fff4; }
+
+    .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+    .footer { text-align: center; padding: 24px; color: #aaa; font-size: 13px; }
+  </style>
+</head>
+
+<body>
+
+  <button id="top-btn" onclick="window.scrollTo({top:0, behavior:'smooth'})" style="position:fixed; bottom:28px; right:28px; background:#1a8a3a; color:white; border:none; border-radius:50%; width:48px; height:48px; font-size:20px; cursor:pointer; display:none; box-shadow:0 4px 16px rgba(26,138,58,0.3); z-index:999;">↑</button>
+  <canvas id="fx-canvas" style="position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:9999;"></canvas>
+  <div id="transition-overlay" style="position:fixed; top:0; left:0; width:100%; height:100%; background:#0a3a1a; opacity:0; pointer-events:none; z-index:99999; transition:opacity 0.3s ease;"></div>
+
+  <nav>
+    <span class="nav-logo">🌸 Angela's Anime Universe</span>
+    <a href="animeuniverse.html">Home 🏠</a>
+    <a href="ranking.html">Rank the best anime 🏆</a>
+    <a href="watchedlist.html">My Watched List 📺</a>
+    <a href="demonslayer.html">Demon Slayer 🗡️</a>
+    <a href="haikyu.html">Haikyuu!! 🏐</a>
+    <a href="toiletboundhanakokun.html">Toilet-bound Hanako-kun 👻</a>
+    <a href="naruto.html">Naruto 🍥</a>
+    <a href="attackontitans.html">Attack on Titan ⚔️</a>
+    <a href="oshinoko.html">Oshi no Ko ⭐</a>
+    <a href="frieren.html">Frieren 🌿</a>
+    <a href="hunterxhunter.html">Hunter x Hunter 🎴</a>
+    <a href="bluelock.html">Blue Lock ⚽</a>
+    <a href="sololeveling.html">Solo Leveling ⚡</a>
+    <a href="jujutsukaisen.html">Jujutsu Kaisen 💥</a>
+    <a href="spyxfamily.html">Spy x Family 👨‍👩‍👧</a>
+    <a href="deathnote.html">Death Note 📓</a>
+      <a href="fullmetalalchemist.html">Fullmetal Alchemist ⚗️</a>
+    <a href="myheroacademia.html" class="active">My Hero Academia 💪</a>
+    <a href="onepiece.html">One Piece 🏴‍☠️</a>
+    <a href="dragonball.html">Dragon Ball 🐉</a>
+  </nav>
+
+  <div class="page">
+
+    <div class="hero-banner">
+      <div class="hero-accent">💪 ⚡ 💪</div>
+      <h1>My Hero Academia 💪</h1>
+      <p>In a world where almost everyone has a power — he didn't. And he became the greatest anyway.</p>
+    </div>
+
+    <div class="spoiler-box">
+      <p class="spoiler-title">⚠️ SPOILER ALERT</p>
+      <p class="spoiler-text">This page contains major spoilers for My Hero Academia. Read at your own risk!</p>
+    </div>
+
+    <hr class="divider">
+    <p class="section-title">Design Your Hero Name 🦸</p>
+    <p style="font-size:13px; color:#aaa; margin-bottom:20px;">Answer 5 questions about yourself and discover your hero name, Quirk and rank. Every hero needs a name — what's yours? 💪</p>
+
+    <div class="hero-box">
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="hero-bar" style="width:0%"></div>
+      </div>
+      <p class="progress-text" id="hero-progress">Question 1 of 5</p>
+
+      <div id="hero-questions">
+        <p class="hero-question" id="hero-q"></p>
+        <p class="hero-sub" id="hero-sub"></p>
+        <div class="hero-options" id="hero-opts"></div>
+      </div>
+
+      <div class="result-card" id="result-card">
+        <div class="result-emoji" id="result-emoji"></div>
+        <p class="result-hero-name" id="result-hero-name"></p>
+        <p class="result-alias" id="result-alias"></p>
+        <div class="result-quirk">
+          <p class="result-quirk-label">YOUR QUIRK</p>
+          <p class="result-quirk-name" id="result-quirk-name"></p>
+        </div>
+        <p class="result-desc" id="result-desc"></p>
+        <p class="result-rank" id="result-rank"></p>
+        <button class="retry-btn" onclick="resetHero()">Try again 🦸</button>
+      </div>
+    </div>
+
+    <hr class="divider">
+    <p class="section-title">Character Profiles</p>
+
+    <div class="character-card">
+      <h3>Izuku Midoriya 💚</h3>
+      <span class="badge">Deku — UA Class 1-A</span>
+      <span class="red-badge">One For All</span>
+      <p>Born without a Quirk in a world where almost everyone has one. He still wrote twelve notebooks full of hero analysis before he was sixteen. When All Might gave him One For All, Deku didn't just inherit power — he inherited a responsibility he was already prepared for. He cries constantly, analyzes everything, and somehow manages to be the most genuinely heroic person in a show full of heroes. His growth is relentless and earned every step of the way.</p>
+      <img src="https://static0.gamerantimages.com/wordpress/wp-content/uploads/2022/04/X-My-Hero-Academia-Characters-Who-Just-Make-The-Dumbest-Decisions-Izuku-Midoriya.jpg" alt="Izuku Midoriya">
+      <p class="tag">✦ He had no power and wanted to be a hero more than anyone. That was always the point.</p>
+    </div>
+
+    <div class="character-card">
+      <h3>Katsuki Bakugo 💥</h3>
+      <span class="badge">Kacchan — UA Class 1-A</span>
+      <span class="red-badge">Explosion</span>
+      <p>Loud, aggressive, and genuinely one of the most talented people in the entire series. Bakugo has been told he's exceptional his entire life — and he believed it so completely that anyone who didn't confirm it felt like a threat. His arc is about dismantling that — learning that being the best doesn't mean being untouchable, that asking for help isn't weakness, and that the person he's been competing with his whole life might actually be worth fighting beside.</p>
+      <img src="https://static1.cbrimages.com/wordpress/wp-content/uploads/2021/07/Bakugo-MHA.jpg" alt="Katsuki Bakugo">
+      <p class="tag">✦ He was never the problem. He was someone who never learned it was okay to need people.</p>
+    </div>
+
+    <div class="character-card">
+      <h3>Shoto Todoroki 🌡️</h3>
+      <span class="badge">Shoto — UA Class 1-A</span>
+      <span class="red-badge">Half-Cold Half-Hot</span>
+      <p>He has one of the most powerful Quirks in the series and spent years refusing to use half of it because that half came from his father. Todoroki's backstory is one of the darkest in MHA — abuse, isolation, a mother scarred by her own fear — and his journey toward using his power on his own terms is quiet, careful, and genuinely moving. The sports festival fight with Deku is one of the best scenes in the whole show.</p>
+      <img src="https://wallpapers.com/images/hd/todoroki-2880-x-1800-background-sttwu7u8rf0n8ice.jpg" alt="Shoto Todoroki">
+      <p class="tag">✦ He didn't use his left side to spite his father. Then someone told him it was his power too.</p>
+    </div>
+
+    <div class="character-card">
+      <h3>All Might 🌟</h3>
+      <span class="badge">Symbol of Peace — No. 1 Hero</span>
+      <p>The greatest hero alive — and a man running out of time to be one. All Might's smile is the most famous thing in the world because it makes people feel safe. Behind it is someone who has been holding everything together through sheer will and a dwindling power that is quietly killing him. His choice to pass One For All to Deku, and everything that costs him afterward, is the emotional backbone of the entire series.</p>
+      <img src="https://static1.dualshockersimages.com/wordpress/wp-content/uploads/2025/03/all-might-from-my-hero-academia-1.jpeg" alt="All Might">
+      <p class="tag">✦ He smiled because people needed to believe someone was okay. He was never okay.</p>
+    </div>
+
+    <div class="character-card">
+      <h3>Ochaco Uraraka 🌸</h3>
+      <span class="badge">Uravity — UA Class 1-A</span>
+      <span class="red-badge">Zero Gravity</span>
+      <p>She came to UA to become a hero so she could make enough money to support her parents. That motivation — so human, so practical, so completely at odds with the grand idealism around her — makes her one of the most grounded characters in the series. Uraraka's growth from sweet supportive friend to someone with her own convictions and her own battle style is one of the more satisfying arcs in the later seasons.</p>
+      <img src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/4ac064dd-b671-4ae0-88d0-8489a023fb14/dgqgpd7-a3fcdbf9-229c-405c-afa5-3e2dde704c42.jpg/v1/fill/w_927,h_862,q_70,strp/ochaco_uraraka___my_hero_academia___season_5x25_by_acidwaifu_dgqgpd7-pre.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9MTA4MCIsInBhdGgiOiJcL2ZcLzRhYzA2NGRkLWI2NzEtNGFlMC04OGQwLTg0ODlhMDIzZmIxNFwvZGdxZ3BkNy1hM2ZjZGJmOS0yMjljLTQwNWMtYWZhNS0zZTJkZGU3MDRjNDIuanBnIiwid2lkdGgiOiI8PTExNjIifV1dLCJhdWQiOlsidXJuOnNlcnZpY2U6aW1hZ2Uub3BlcmF0aW9ucyJdfQ.xSsfAC-3_zbHjvUhcdbpzivyhljTC504Y4N7zY-Ja5Q" alt="Ochaco Uraraka">
+      <p class="tag">✦ She wanted to be a hero to pay her parents' bills. She became one for real along the way.</p>
+    </div>
+
+    <div class="character-card">
+      <h3>Shota Aizawa 😴</h3>
+      <span class="badge">Eraserhead — UA Teacher</span>
+      <span class="red-badge">Erasure</span>
+      <p>He looks like he hasn't slept in weeks, keeps a sleeping bag under his desk, and has expelled more students in a single exam than most teachers do in a career. Aizawa is the most practical person in a show full of idealists — he doesn't care about symbols or speeches, he cares about whether his students are actually going to survive. His devotion to Class 1-A, expressed entirely through actions and never words, is one of the most quietly moving things in MHA.</p>
+      <img src="https://i.pinimg.com/originals/ac/8f/ad/ac8fad582c739d91d38df59f98cd07fa.png" alt="Shota Aizawa">
+      <p class="tag">✦ He acts like he doesn't care. He has never stopped caring for a single second.</p>
+    </div>
+
+  </div>
+
+  <p class="footer">Made with HTML, CSS and JavaScript by Angela 🌸</p>
+
+  <script>
+    // HERO NAME GENERATOR
+    const questions = [
+      {
+        q: "What kind of hero would you be?",
+        sub: "Your role defines your name.",
+        options: [
+          { emoji: '🛡️', label: 'The Protector', desc: 'You stand between danger and the people.', value: 'protect' },
+          { emoji: '⚡', label: 'The Striker', desc: 'You charge in and end threats fast.', value: 'strike' },
+          { emoji: '🧠', label: 'The Strategist', desc: 'You plan before you act. Always.', value: 'strategy' },
+          { emoji: '💫', label: 'The Symbol', desc: 'Your presence gives people hope.', value: 'symbol' },
+        ]
+      },
+      {
+        q: "What would your Quirk be based on?",
+        sub: "Your power reflects who you are.",
+        options: [
+          { emoji: '🔥', label: 'Elemental Force', desc: 'Fire, ice, lightning — pure destructive energy.', value: 'element' },
+          { emoji: '💪', label: 'Physical Enhancement', desc: 'Strength, speed, endurance beyond human limits.', value: 'physical' },
+          { emoji: '🌀', label: 'Reality Bending', desc: 'Gravity, time, perception — you change the rules.', value: 'reality' },
+          { emoji: '👁️', label: 'Perception & Sensing', desc: 'You see and know what others can\'t.', value: 'sense' },
+        ]
+      },
+      {
+        q: "What do you do when civilians are in danger?",
+        sub: "This is the moment that defines every hero.",
+        options: [
+          { emoji: '🏃', label: 'Rush in immediately', desc: 'No hesitation. People need help now.', value: 'rush' },
+          { emoji: '📋', label: 'Assess first, then act', desc: 'A wrong move costs lives.', value: 'assess' },
+          { emoji: '📣', label: 'Rally others to help', desc: 'One hero isn\'t enough. Coordinate.', value: 'rally' },
+          { emoji: '🎯', label: 'Target the threat first', desc: 'Remove the danger before you rescue.', value: 'target' },
+        ]
+      },
+      {
+        q: "Your costume should reflect your hero identity. What does it say about you?",
+        sub: "Every hero\'s costume tells a story.",
+        options: [
+          { emoji: '🖤', label: 'Intimidating and practical', desc: 'Dark, functional. You\'re not here to look good.', value: 'dark' },
+          { emoji: '🌟', label: 'Bright and unmissable', desc: 'People need to see you coming. That\'s the point.', value: 'bright' },
+          { emoji: '🔧', label: 'Loaded with gear', desc: 'Your costume does as much as your Quirk.', value: 'gear' },
+          { emoji: '🌿', label: 'Simple and fluid', desc: 'Nothing slows you down. Nothing at all.', value: 'simple' },
+        ]
+      },
+      {
+        q: "What drives you to be a hero?",
+        sub: "The answer is your hero name.",
+        options: [
+          { emoji: '❤️', label: 'To protect people I love', desc: 'Everyone I fight for has a face.', value: 'love' },
+          { emoji: '⚖️', label: 'Because it\'s the right thing', desc: 'Justice doesn\'t need a personal reason.', value: 'justice' },
+          { emoji: '🌱', label: 'To prove something', desc: 'Someone said I couldn\'t. I\'m still proving them wrong.', value: 'prove' },
+          { emoji: '🌍', label: 'To make the world better', desc: 'Not just for one person — for everyone.', value: 'world' },
+        ]
+      },
+    ];
+
+    const heroResults = {
+      protect_element_rush_bright_love: { name: 'Flare Guardian', emoji: '🔥🛡️', quirk: 'Blazing Barrier', rank: '#12 Pro Hero', desc: 'You burn bright and stand firm. Your presence on a battlefield is unmistakable — and that\'s exactly what you want. People see Flare Guardian and they feel safe immediately.' },
+      protect_physical_rush_bright_love: { name: 'Ironheart', emoji: '💪❤️', quirk: 'Unbreakable', rank: '#8 Pro Hero', desc: 'You absorb everything the world throws at you and keep going. Not for glory — for the people behind you. Ironheart never falls first.' },
+      strike_element_target_dark_prove: { name: 'Detonator', emoji: '💥⚡', quirk: 'Overdrive', rank: '#5 Pro Hero', desc: 'Fast, overwhelming and impossible to ignore. You hit harder than expected every time. Everyone underestimated you once. Nobody makes that mistake twice.' },
+      strategy_sense_assess_dark_justice: { name: 'Phantom Lens', emoji: '👁️🌀', quirk: 'Absolute Perception', rank: '#3 Pro Hero', desc: 'You see everything. You plan for everything. By the time a villain realizes you\'re a threat, the situation is already resolved. Quietly, precisely, completely.' },
+      symbol_physical_rally_bright_world: { name: 'Radiant', emoji: '🌟💫', quirk: 'Amplify', rank: '#1 Pro Hero', desc: 'You are the Symbol of Peace of your generation. When you enter a scene, people don\'t just feel safe — they feel like they can win. That\'s not a Quirk. That\'s who you are.' },
+      protect_reality_assess_gear_justice: { name: 'Axiom', emoji: '🌀🔧', quirk: 'Gravity Shift', rank: '#7 Pro Hero', desc: 'You bend the rules of the battlefield itself. Methodical, precise and terrifyingly effective. Villains prepare for strength. Nobody prepares for Axiom.' },
+      strike_physical_rush_simple_prove: { name: 'Overdrive', emoji: '⚡🌿', quirk: 'Limitless Burst', rank: '#6 Pro Hero', desc: 'Nothing slows you down. You hit first, you hit hardest, and you never stop moving. The rankings kept underestimating you. Not anymore.' },
+      symbol_element_rally_bright_world: { name: 'Aurora', emoji: '🌟🔥', quirk: 'Celestial Flame', rank: '#2 Pro Hero', desc: 'Your Quirk lights up the sky and your presence lights up the people. Aurora doesn\'t just fight — Aurora inspires. That\'s rarer than any power.' },
+    };
+
+    const defaultResult = { name: 'Rising Star', emoji: '⭐💚', quirk: 'Full Potential', rank: '#10 Pro Hero', desc: 'You\'re still becoming who you\'re going to be. Your Quirk is growing. Your instincts are sharpening. One day everyone will know your hero name — and they\'ll feel exactly the same way Deku made them feel when he smiled.' };
+
+    let answers = [];
+    let current = 0;
+
+    function renderQuestion() {
+      const q = questions[current];
+      document.getElementById('hero-bar').style.width = Math.round((current / questions.length) * 100) + '%';
+      document.getElementById('hero-progress').textContent = 'Question ' + (current + 1) + ' of ' + questions.length;
+      document.getElementById('hero-q').textContent = q.q;
+      document.getElementById('hero-sub').textContent = q.sub;
+      const opts = document.getElementById('hero-opts');
+      opts.innerHTML = '';
+      q.options.forEach(function(opt) {
+        const btn = document.createElement('button');
+        btn.className = 'hero-btn';
+        btn.innerHTML = '<span class="opt-emoji">' + opt.emoji + '</span><span class="opt-label">' + opt.label + '</span><span class="opt-desc">' + opt.desc + '</span>';
+        btn.onclick = function() { pickAnswer(opt.value); };
+        opts.appendChild(btn);
+      });
+    }
+
+    function pickAnswer(value) {
+      answers.push(value);
+      current++;
+      if (current >= questions.length) {
+        showResult();
+      } else {
+        renderQuestion();
+      }
+    }
+
+    function showResult() {
+  document.getElementById('hero-bar').style.width = '100%';
+  document.getElementById('hero-progress').textContent = 'Your hero identity revealed!';
+  document.getElementById('hero-questions').style.display = 'none';
+
+  // Calculate result from answer patterns
+  const a = answers;
+
+  // Determine hero type from Q1
+  const heroType = {
+    'protect': 'Guardian',
+    'strike': 'Striker',
+    'strategy': 'Phantom',
+    'symbol': 'Radiant'
+  }[a[0]] || 'Rising';
+
+  // Determine power word from Q2
+  const powerWord = {
+    'element': ['Flame', 'Frost', 'Storm', 'Blaze'],
+    'physical': ['Iron', 'Titan', 'Surge', 'Boulder'],
+    'reality': ['Warp', 'Void', 'Shift', 'Flux'],
+    'sense': ['Lens', 'Echo', 'Pulse', 'Aegis']
+  }[a[1]] || ['Rising'];
+  const power = powerWord[Math.floor(Math.random() * powerWord.length)];
+
+  // Determine suffix from Q5
+  const suffix = {
+    'love': 'Heart',
+    'justice': 'Fist',
+    'prove': 'Force',
+    'world': 'Star'
+  }[a[4]] || 'Hero';
+
+  // Build hero name
+  const heroName = power + ' ' + heroType;
+
+  // Determine quirk from Q2
+  const quirks = {
+    'element': ['Inferno Burst', 'Arctic Storm', 'Lightning Crash', 'Molten Core'],
+    'physical': ['Unbreakable Body', 'Overdrive', 'Titan Surge', 'Iron Will'],
+    'reality': ['Gravity Shift', 'Void Control', 'Time Fracture', 'Phase Shift'],
+    'sense': ['Absolute Perception', 'Echo Location', 'Danger Sense', 'Full Scan']
+  };
+  const quirkList = quirks[a[1]] || ['Full Potential'];
+  const quirk = quirkList[Math.floor(Math.random() * quirkList.length)];
+
+  // Determine rank from Q3 and Q5
+  const rankMap = {
+    'rush_love': '#8', 'rush_justice': '#6', 'rush_prove': '#5', 'rush_world': '#9',
+    'assess_love': '#11', 'assess_justice': '#3', 'assess_prove': '#7', 'assess_world': '#4',
+    'rally_love': '#10', 'rally_justice': '#2', 'rally_prove': '#12', 'rally_world': '#1',
+    'target_love': '#13', 'target_justice': '#7', 'target_prove': '#4', 'target_world': '#6',
+  };
+  const rankKey = a[2] + '_' + a[4];
+  const rank = (rankMap[rankKey] || '#15') + ' Pro Hero';
+
+  // Build description from Q3 + Q4 + Q5
+  const descs = {
+    'protect': 'You stand between danger and the people who can\'t protect themselves. Your hero name inspires safety. When you arrive on scene, people breathe again.',
+    'strike': 'You end threats before they escalate. Fast, decisive, and impossible to stop once you\'ve committed. Villains don\'t get a second chance against you.',
+    'strategy': 'You win before the fight even starts. Every variable calculated, every exit covered. By the time anyone realizes you\'re dangerous, it\'s already over.',
+    'symbol': 'You are what people look up to when things get bad. Your presence doesn\'t just help — it transforms the entire battlefield. That\'s rarer than any Quirk.',
+  };
+  const desc = descs[a[0]] || 'You\'re still becoming who you\'re going to be. Your power is growing every single day.';
+
+  // Costume flavour
+  const costumeNote = {
+    'dark': 'Your costume is built for function — dark, precise, intimidating.',
+    'bright': 'Your costume is unmissable — you want people to see you coming.',
+    'gear': 'Your costume is loaded — your equipment is as powerful as your Quirk.',
+    'simple': 'Your costume is stripped back — nothing slows you down.',
+  }[a[3]] || '';
+
+  document.getElementById('result-emoji').textContent = '🦸';
+  document.getElementById('result-hero-name').textContent = heroName;
+  document.getElementById('result-alias').textContent = '— Hero Name: ' + heroName + ' —';
+  document.getElementById('result-quirk-name').textContent = quirk;
+  document.getElementById('result-desc').textContent = desc + ' ' + costumeNote;
+  document.getElementById('result-rank').textContent = '🏆 Estimated Pro Hero Rank: ' + rank;
+  document.getElementById('result-card').style.display = 'block';
+
+  // Confetti!
+  for (let i = 0; i < 80; i++) {
+    setTimeout(function() {
+      particles.push({
+        type: 'confetti',
+        x: Math.random() * canvas.width,
+        y: -10,
+        vx: (Math.random()-0.5)*4,
+        vy: Math.random()*3+2,
+        alpha: 1,
+        size: Math.random()*10+6,
+        color: ['#1a8a3a','#a0e0b0','#f5c518','#ffffff','#2aaa4a'][Math.floor(Math.random()*5)],
+        rotation: Math.random()*Math.PI*2,
+        vr: (Math.random()-0.5)*0.3
+      });
+    }, Math.random()*1000);
+  }
+}
+
+    function resetHero() {
+      answers = [];
+      current = 0;
+      document.getElementById('hero-questions').style.display = 'block';
+      document.getElementById('result-card').style.display = 'none';
+      renderQuestion();
+    }
+
+    renderQuestion();
+
+    // DECORATIONS
+    window.addEventListener('scroll', function() {
+      document.getElementById('top-btn').style.display = window.scrollY > 300 ? 'block' : 'none';
+    });
+
+    const canvas = document.getElementById('fx-canvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    window.addEventListener('resize', function() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; });
+    let particles = [];
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles = particles.filter(p => p.alpha > 0);
+      particles.forEach(function(p) {
+        ctx.save(); ctx.globalAlpha = p.alpha; ctx.translate(p.x, p.y); ctx.rotate(p.rotation);
+        if (p.type === 'sparkle') { ctx.fillStyle = p.color; ctx.font = p.size + 'px serif'; ctx.fillText('✦', 0, 0); }
+        else { ctx.fillStyle = p.color; ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size); }
+        ctx.restore();
+        p.x += p.vx; p.y += p.vy; p.vy += 0.15; p.rotation += p.vr;
+        p.alpha -= p.type === 'sparkle' ? 0.04 : 0.018;
+      });
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    const sparkleColors = ['#1a8a3a','#a0e0b0','#f5c518','#ffffff','#2aaa4a','#00e5ff'];
+    document.addEventListener('click', function(e) {
+      if (e.target.closest('a')) return;
+      for (let i = 0; i < 8; i++) {
+        particles.push({ type:'sparkle', x:e.clientX, y:e.clientY, vx:(Math.random()-0.5)*4, vy:(Math.random()-0.5)*4-2, alpha:1, size:Math.random()*14+8, color:sparkleColors[Math.floor(Math.random()*sparkleColors.length)], rotation:Math.random()*Math.PI*2, vr:(Math.random()-0.5)*0.2 });
+      }
+    });
+
+    window.addEventListener('load', function() { document.getElementById('transition-overlay').style.opacity = '0'; });
+    document.querySelectorAll('a').forEach(function(link) {
+      link.addEventListener('click', function(e) {
+        const href = link.getAttribute('href');
+        if (!href || href.startsWith('#') || href.startsWith('http')) return;
+        e.preventDefault();
+        const overlay = document.getElementById('transition-overlay');
+        overlay.style.pointerEvents = 'all'; overlay.style.opacity = '1';
+        setTimeout(function() { window.location.href = href; }, 300);
+      });
+    });
+
+    const observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.character-card, .hero-box').forEach(function(el) {
+      el.classList.add('fade-in');
+      observer.observe(el);
+    });
+  </script>
+
+</body>
+</html>

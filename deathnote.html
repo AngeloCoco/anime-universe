@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Death Note — Angela's Fan Page</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: #0a0a0a;
+      font-family: 'Nunito', Arial, sans-serif;
+      color: #e0e0e0;
+    }
+
+    nav {
+      background: #111111;
+      border-bottom: 2px solid #cc0000;
+      padding: 14px 32px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .nav-logo { color: #cc0000; font-size: 18px; font-weight: 700; flex: 1; }
+    nav a { color: #666; text-decoration: none; font-size: 14px; font-weight: 600; padding: 6px 16px; border-radius: 20px; }
+    nav a.active { color: #cc0000; background: #1a0000; }
+    nav a:hover { color: #cc0000; background: #1a0000; }
+
+    .page { max-width: 860px; margin: 0 auto; padding: 40px 24px; }
+
+    .hero-banner {
+      text-align: center;
+      padding: 48px 24px 32px;
+      background: linear-gradient(135deg, #0a0a0a, #1a0000, #0a0a0a);
+      background-size: 200%;
+      animation: shimmer 4s infinite linear;
+      border-radius: 24px;
+      margin-bottom: 32px;
+      border: 1px solid #cc0000;
+      position: relative;
+      overflow: hidden;
+    }
+    @keyframes shimmer { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+    .hero-banner h1 {
+      font-size: 38px;
+      color: #ffffff;
+      margin-bottom: 8px;
+      text-shadow: 0 0 30px rgba(204,0,0,0.8);
+    }
+    .hero-banner p { color: #cc0000; font-size: 14px; margin-top: 8px; font-weight: 600; }
+    .hero-accent { font-size: 28px; letter-spacing: 6px; margin-bottom: 12px; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+    .section-title { font-size: 20px; font-weight: 700; color: #ffffff; margin-bottom: 16px; }
+    .divider { border: none; border-top: 1px solid #cc0000; margin: 32px 0; }
+
+    .spoiler-box { background: #1a0000; border: 2px solid #cc0000; border-radius: 12px; padding: 16px 20px; margin-bottom: 32px; }
+    .spoiler-title { color: #ff4444; font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+    .spoiler-text { color: #ff9999; font-size: 14px; }
+
+    .character-card {
+      background: #111111;
+      border: 1px solid #333333;
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 20px;
+      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+    .character-card:hover { border-color: #cc0000; transform: translateY(-4px); box-shadow: 0 8px 32px rgba(204,0,0,0.2); }
+    .character-card h3 { color: #cc0000; font-size: 18px; margin-bottom: 8px; }
+    .badge { background: #1a0000; color: #cc0000; padding: 4px 12px; border-radius: 20px; font-size: 13px; font-weight: 700; display: inline-block; margin-bottom: 12px; border: 1px solid #cc0000; }
+    .white-badge { background: #1a1a1a; color: #ffffff; border: 1px solid #ffffff; padding: 4px 12px; border-radius: 20px; font-size: 13px; font-weight: 700; display: inline-block; margin-bottom: 12px; margin-left: 6px; }
+    .character-card p { color: #aaaaaa; font-size: 14px; line-height: 1.7; margin-bottom: 10px; }
+    .character-card img { width: 200px; height: auto; border-radius: 12px; margin: 8px 0; display: block; border: 1px solid #333; }
+    .tag { color: #cc0000; font-size: 13px; font-style: italic; }
+
+    /* DEATH NOTE WRITER */
+    .notebook-box {
+      background: #111111;
+      border: 2px solid #cc0000;
+      border-radius: 20px;
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+    .notebook-inner {
+      background: #1a0a0a;
+      border-radius: 12px;
+      padding: 24px;
+      font-family: 'Nunito', Arial, sans-serif;
+      border: 1px solid #330000;
+    }
+    .notebook-title-label { font-size: 11px; color: #666; font-weight: 700; letter-spacing: 0.1em; margin-bottom: 6px; }
+    .notebook-header { font-size: 28px; font-weight: 700; color: #cc0000; text-align: center; margin-bottom: 4px; text-shadow: 0 0 20px rgba(204,0,0,0.5); }
+    .notebook-sub { font-size: 11px; color: #444; text-align: center; margin-bottom: 20px; letter-spacing: 0.1em; }
+    .notebook-lines { border-top: 1px solid #2a0000; padding-top: 16px; }
+    .name-input-field {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid #cc0000;
+      color: #cc0000;
+      font-size: 20px;
+      font-family: 'Nunito', Arial, sans-serif;
+      font-weight: 700;
+      padding: 8px 0;
+      outline: none;
+      margin-bottom: 20px;
+      text-align: center;
+      letter-spacing: 0.05em;
+    }
+    .name-input-field::placeholder { color: #330000; }
+    .write-btn {
+      background: #cc0000;
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 32px;
+      font-size: 15px;
+      font-family: 'Nunito', Arial, sans-serif;
+      font-weight: 700;
+      cursor: pointer;
+      display: block;
+      margin: 0 auto;
+      transition: background 0.15s, box-shadow 0.15s;
+    }
+    .write-btn:hover { background: #aa0000; box-shadow: 0 0 20px rgba(204,0,0,0.4); }
+    .death-result {
+      margin-top: 20px;
+      padding: 16px;
+      border-radius: 12px;
+      text-align: center;
+      display: none;
+      animation: fadeInUp 0.4s ease;
+    }
+    .death-result.show { display: block; }
+    .death-result-name { font-size: 22px; font-weight: 700; color: #cc0000; margin-bottom: 8px; }
+    .death-result-cause { font-size: 14px; color: #888; line-height: 1.7; margin-bottom: 4px; }
+    .death-result-time { font-size: 12px; color: #444; font-style: italic; }
+    .ryuk-comment { font-size: 13px; color: #cc0000; margin-top: 12px; font-style: italic; border-top: 1px solid #330000; padding-top: 12px; }
+
+    /* SURVIVAL COUNTDOWN */
+    .survival-box {
+      background: #111111;
+      border: 2px solid #333333;
+      border-radius: 20px;
+      padding: 28px;
+      text-align: center;
+    }
+    .survival-question { font-size: 16px; font-weight: 700; color: #ffffff; margin-bottom: 20px; line-height: 1.6; }
+    .survival-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+    .survival-btn {
+      background: #1a1a1a;
+      color: #e0e0e0;
+      border: 1px solid #333;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 14px;
+      font-family: 'Nunito', Arial, sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      line-height: 1.4;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .survival-btn:hover { background: #2a0000; border-color: #cc0000; color: #fff; }
+    .survival-btn.danger { border-color: #cc0000; color: #cc0000; background: #1a0000; }
+    .survival-btn.safe { border-color: #4caf50; color: #4caf50; background: #0a1a0a; }
+    .survival-progress { font-size: 12px; color: #444; margin-bottom: 16px; }
+    .progress-bar-bg { background: #1a1a1a; border-radius: 99px; height: 4px; margin-bottom: 20px; }
+    .progress-bar-fill { background: #cc0000; height: 4px; border-radius: 99px; transition: width 0.3s; }
+    .survival-result { display: none; padding: 20px; }
+    .survival-days { font-size: 56px; font-weight: 700; color: #cc0000; margin-bottom: 8px; text-shadow: 0 0 20px rgba(204,0,0,0.5); }
+    .survival-verdict { font-size: 18px; font-weight: 700; color: #ffffff; margin-bottom: 8px; }
+    .survival-desc { font-size: 14px; color: #888; line-height: 1.7; margin-bottom: 20px; }
+    .retry-btn { background: #cc0000; color: #fff; border: none; border-radius: 12px; padding: 10px 28px; font-size: 14px; font-family: 'Nunito', Arial, sans-serif; font-weight: 700; cursor: pointer; }
+    .retry-btn:hover { background: #aa0000; }
+
+    .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+    @keyframes fadeInUp { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+    .footer { text-align: center; padding: 24px; color: #333; font-size: 13px; }
+  </style>
+</head>
+
+<body>
+
+  <button id="top-btn" onclick="window.scrollTo({top:0, behavior:'smooth'})" style="position:fixed; bottom:28px; right:28px; background:#cc0000; color:white; border:none; border-radius:50%; width:48px; height:48px; font-size:20px; cursor:pointer; display:none; box-shadow:0 4px 16px rgba(204,0,0,0.4); z-index:999;">↑</button>
+  <canvas id="fx-canvas" style="position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:9999;"></canvas>
+  <div id="transition-overlay" style="position:fixed; top:0; left:0; width:100%; height:100%; background:#0a0000; opacity:0; pointer-events:none; z-index:99999; transition:opacity 0.3s ease;"></div>
+
+  <nav>
+    <span class="nav-logo">🌸 Angela's Anime Universe</span>
+    <a href="animeuniverse.html">Home 🏠</a>
+    <a href="ranking.html">Rank the best anime 🏆</a>
+    <a href="watchedlist.html">My Watched List 📺</a>
+    <a href="demonslayer.html">Demon Slayer 🗡️</a>
+    <a href="haikyu.html">Haikyuu!! 🏐</a>
+    <a href="toiletboundhanakokun.html">Toilet-bound Hanako-kun 👻</a>
+    <a href="naruto.html">Naruto 🍥</a>
+    <a href="attackontitans.html">Attack on Titan ⚔️</a>
+    <a href="oshinoko.html">Oshi no Ko ⭐</a>
+    <a href="frieren.html">Frieren 🌿</a>
+    <a href="hunterxhunter.html">Hunter x Hunter 🎴</a>
+    <a href="bluelock.html">Blue Lock ⚽</a>
+    <a href="sololeveling.html">Solo Leveling ⚡</a>
+    <a href="jujutsukaisen.html">Jujutsu Kaisen 💥</a>
+    <a href="spyxfamily.html">Spy x Family 👨‍👩‍👧</a>
+    <a href="deathnote.html" class="active">Death Note 📓</a>
+    <a href="fullmetalalchemist.html">Fullmetal Alchemist ⚗️</a>
+     <a href="myheroacademia.html">My Hero Academia 💪</a>
+    <a href="onepiece.html">One Piece 🏴‍☠️</a>
+    <a href="dragonball.html">Dragon Ball 🐉</a>
+  </nav>
+
+  <div class="page">
+
+    <div class="hero-banner">
+      <div class="hero-accent">📓 💀 📓</div>
+      <h1>Death Note 📓</h1>
+      <p>The human whose name is written in this note shall die.</p>
+    </div>
+
+    <div class="spoiler-box">
+      <p class="spoiler-title">⚠️ SPOILER ALERT</p>
+      <p class="spoiler-text">This page contains major spoilers for Death Note. Read at your own risk!</p>
+    </div>
+
+    <hr class="divider">
+    <p class="section-title">Write a Name in the Death Note 📓</p>
+    <p style="font-size:13px; color:#444; margin-bottom:20px;">Type any name and see what fate Ryuk writes for them. This is just for fun — no real death gods were involved. 👁️</p>
+
+    <div class="notebook-box">
+      <div class="notebook-inner">
+        <p class="notebook-title-label">PROPERTY OF</p>
+        <p class="notebook-header">DEATH NOTE</p>
+        <p class="notebook-sub">THE HUMAN WHOSE NAME IS WRITTEN IN THIS NOTE SHALL DIE</p>
+        <div class="notebook-lines">
+          <input class="name-input-field" id="death-name" type="text" placeholder="Write a name here..." maxlength="30" />
+          <button class="write-btn" onclick="writeName()">✍️ Write in the Death Note</button>
+          <div class="death-result" id="death-result">
+            <p class="death-result-name" id="result-name"></p>
+            <p style="font-size:12px; color:#444; margin-bottom:8px; letter-spacing:0.08em;">CAUSE OF DEATH</p>
+            <p class="death-result-cause" id="result-cause"></p>
+            <p class="death-result-time" id="result-time"></p>
+            <p class="ryuk-comment" id="ryuk-comment"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider">
+    <p class="section-title">How Long Would You Survive? ⏱️</p>
+    <p style="font-size:13px; color:#444; margin-bottom:20px;">Kira is watching. Answer 8 questions honestly — your choices determine how many days you have left. 📓</p>
+
+    <div class="survival-box">
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="survival-bar" style="width:0%"></div>
+      </div>
+      <p class="survival-progress" id="survival-progress">Question 1 of 8</p>
+      <p class="survival-question" id="survival-question"></p>
+      <div class="survival-options" id="survival-options"></div>
+      <div class="survival-result" id="survival-result">
+        <p class="survival-days" id="survival-days"></p>
+        <p class="survival-verdict" id="survival-verdict"></p>
+        <p class="survival-desc" id="survival-desc"></p>
+        <button class="retry-btn" onclick="restartSurvival()">Try again 📓</button>
+      </div>
+    </div>
+
+    <hr class="divider">
+    <p class="section-title">Character Profiles</p>
+
+    <div class="character-card">
+      <h3>Light Yagami 📓</h3>
+      <span class="badge">Kira — Top Student</span>
+      <p>He was the most gifted student in Japan — bored, brilliant, and quietly convinced that the world deserved better management. When the Death Note fell into his hands, he didn't hesitate. Light doesn't see himself as a villain. He sees himself as a god. That's exactly what makes him one of the greatest antagonists in anime history. Watching him unravel is both satisfying and deeply uncomfortable.</p>
+      <img src="https://static0.srcdn.com/wordpress/wp-content/uploads/2024/10/untitled-design-30-1.jpg" alt="Light Yagami">
+      <p class="tag">✦ He was never corrupted by power. He was always this person. The Death Note just gave him a pen.</p>
+    </div>
+
+    <div class="character-card">
+      <h3>L Lawliet 🍰</h3>
+      <span class="badge">World's Greatest Detective</span>
+      <span class="white-badge">✦ The Only Equal</span>
+      <p>No last name. No face. Just a letter and a percentage. L is the only person in the world who can match Light — and he knows it, and Light knows it, and the entire series is built on that tension. He sits in strange positions, eats nothing but sugar, and sees through almost everything. His friendship with Light is one of the most compelling and tragic relationships in anime.</p>
+      <img src="https://cdn.suwalls.com/wallpapers/anime/l-death-note-14078-1920x1200.jpg" alt="L Lawliet">
+      <p class="tag">✦ He was always 5% sure Light was Kira. He was always right.</p>
+    </div>
+
+    <div class="character-card">
+      <h3>Misa Amane 💕</h3>
+      <span class="badge">Second Kira — Model</span>
+      <p>She gave up half her remaining lifespan twice — once to get Shinigami Eyes, once more to keep them. Misa is often dismissed as naive but she's something more interesting than that: someone who chose her fate completely consciously, for love, and never once pretended otherwise. Her devotion to Light is absolute, which is both her defining trait and the saddest thing about her.</p>
+      <img src="https://tse2.mm.bing.net/th/id/OIP.87hd8sL1MESS9IhBrVtJmwHaHa?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Misa Amane">
+      <p class="tag">✦ She traded years of her life for him. He never once thought of her as an equal.</p>
+    </div>
+
+    <div class="character-card">
+      <h3>Near 🎲</h3>
+      <span class="badge">L's Successor — SPK</span>
+      <p>Quiet, precise, and operating exactly like L — but colder. Near inherited L's methods and none of his warmth. He plays with toys while he builds cases that dismantle people, and he won in the end not because he was more brilliant than Light, but because he was more patient. He's the conclusion the story needed, even if he's not the character anyone was rooting for.</p>
+      <img src="https://vignette.wikia.nocookie.net/deathnote/images/3/36/Near_-_Anime.png/revision/latest?cb=20190412215110&path-prefix=es" alt="Near">
+      <p class="tag">✦ He won. He just never made anyone happy about it.</p>
+    </div>
+
+    <div class="character-card">
+      <h3>Ryuk 🍎</h3>
+      <span class="badge">Shinigami — Death God</span>
+      <p>He dropped the Death Note into the human world because he was bored. That's it. That's the entire reason the story happens. Ryuk doesn't care about justice or Kira or any of it — he just wanted to see what a human would do with that kind of power. He eats apples, laughs at everything, and in the end does exactly what he always said he would do. The most honest character in the whole show.</p>
+      <img src="https://static1.srcdn.com/wordpress/wp-content/uploads/2024/02/ryuk-death-note.jpg" alt="Ryuk">
+      <p class="tag">✦ He was never on Light's side. He was never on anyone's side. He just wanted to watch.</p>
+    </div>
+
+    <div class="character-card">
+      <h3>Rem 🌙</h3>
+      <span class="badge">Shinigami — Misa's Guardian</span>
+      <p>A death god who developed something she wasn't supposed to be capable of — genuine care for a human being. Rem's love for Misa is real and unambiguous, which puts her in an impossible position. She can see exactly what Light is doing to Misa and exactly what it will cost her to stop him. She makes her choice anyway. In a show full of manipulation, Rem is one of the only characters who acts out of something real.</p>
+      <img src="https://static1.srcdn.com/wordpress/wp-content/uploads/2021/03/Rem-from-Death-Note-1.jpg" alt="Rem">
+      <p class="tag">✦ A death god who learned to love. Light used it against her perfectly.</p>
+    </div>
+
+  </div>
+
+  <p class="footer">Made with HTML, CSS and JavaScript by Angela 🌸</p>
+
+  <script>
+    // ---- DEATH NOTE WRITER ----
+    const causes = [
+      "Heart attack — sudden and silent. Just like Kira intended.",
+      "Tripped on a banana peel in front of everyone. Ryuk chose this one personally.",
+      "Laughed too hard at a meme and couldn't stop. Ryuk found this hilarious.",
+      "Got lost following bad GPS directions into the ocean.",
+      "Ate the last slice of pizza that someone else was saving.",
+      "Challenged L to a logic contest and lost instantly.",
+      "Wrote in someone else's Death Note by accident.",
+      "Heart attack while trying to prove they were definitely not Kira.",
+      "Choked on an apple — Ryuk thought this was poetic.",
+      "Spontaneously decided to confess everything to the nearest detective.",
+      "Got caught writing in a suspicious black notebook on the train.",
+      "Heart attack — scheduled precisely 40 seconds after this was written.",
+      "Slipped on a piece of paper. It was from the Death Note.",
+      "Overslept and missed their own dramatic villain monologue.",
+      "Defeated by Near using toys. The embarrassment was fatal.",
+    ];
+
+    const times = [
+      "40 seconds after the name was written.",
+      "At exactly midnight — Ryuk likes the drama.",
+      "6 minutes and 40 seconds from now.",
+      "Tomorrow morning at 7:24 AM.",
+      "During the next full moon.",
+      "While eating their favorite meal. Ryuk was watching.",
+      "In exactly one week — Light wanted to savor it.",
+      "Immediately. No waiting.",
+      "In 23 days — Light had plans.",
+      "Before the next sunset.",
+    ];
+
+    const ryukComments = [
+      '"Humans are so interesting." — Ryuk 🍎',
+      '"I don\'t take sides. But I enjoyed watching that." — Ryuk 🍎',
+      '"Another name. Another story. This notebook never gets boring." — Ryuk 🍎',
+      '"Light would have done it differently. But the result is the same." — Ryuk 🍎',
+      '"Writing a name is easy. Living with it is the hard part." — Ryuk 🍎',
+      '"Even I didn\'t see that cause of death coming." — Ryuk 🍎',
+      '"The Death Note works in mysterious ways." — Ryuk 🍎',
+      '"That\'s a new one. I\'ll add it to the collection." — Ryuk 🍎',
+    ];
+
+    function writeName() {
+      const name = document.getElementById('death-name').value.trim();
+      if (!name) return;
+
+      const cause = causes[Math.floor(Math.random() * causes.length)];
+      const time = times[Math.floor(Math.random() * times.length)];
+      const ryuk = ryukComments[Math.floor(Math.random() * ryukComments.length)];
+
+      document.getElementById('result-name').textContent = name;
+      document.getElementById('result-cause').textContent = cause;
+      document.getElementById('result-time').textContent = '⏱️ ' + time;
+      document.getElementById('ryuk-comment').textContent = ryuk;
+
+      const result = document.getElementById('death-result');
+      result.classList.remove('show');
+      result.style.display = 'none';
+      void result.offsetWidth;
+      result.style.display = 'block';
+      result.classList.add('show');
+
+      // Red flash effect
+      document.body.style.transition = 'background-color 0.3s';
+      document.body.style.backgroundColor = '#1a0000';
+      setTimeout(function() { document.body.style.backgroundColor = '#0a0a0a'; }, 500);
+    }
+
+    document.getElementById('death-name').addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') writeName();
+    });
+
+    // ---- SURVIVAL COUNTDOWN ----
+    const survivalQuestions = [
+      {
+        q: "You notice a suspicious pattern in criminal deaths on the news. What do you do?",
+        answers: [
+          { text: "Keep quiet and act completely normal", safe: true, days: 200 },
+          { text: "Tell a close friend what you think", safe: false, days: 50 },
+          { text: "Post about it online", safe: false, days: 10 },
+          { text: "Start your own investigation", safe: false, days: 30 },
+        ]
+      },
+      {
+        q: "Kira seems to be targeting criminals in your city. Someone asks your opinion at school. You say:",
+        answers: [
+          { text: "\"I have no opinion on this.\"", safe: true, days: 180 },
+          { text: "\"Kira is obviously doing the right thing.\"", safe: false, days: 40 },
+          { text: "\"Kira must be stopped.\"", safe: false, days: 25 },
+          { text: "\"This is terrifying and I want to move countries.\"", safe: true, days: 150 },
+        ]
+      },
+      {
+        q: "You find a strange black notebook on the ground. You:",
+        answers: [
+          { text: "Leave it exactly where it is and walk away quickly", safe: true, days: 300 },
+          { text: "Pick it up and read what's inside", safe: false, days: 15 },
+          { text: "Take it to the police", safe: false, days: 35 },
+          { text: "Take it home and hide it", safe: false, days: 20 },
+        ]
+      },
+      {
+        q: "L announces he suspects Kira is a young student in Japan. You:",
+        answers: [
+          { text: "Feel relieved that someone is investigating", safe: true, days: 160 },
+          { text: "Worry about being investigated yourself", safe: false, days: 45 },
+          { text: "Admire L publicly and loudly", safe: false, days: 30 },
+          { text: "Say nothing and change your daily routine slightly", safe: true, days: 200 },
+        ]
+      },
+      {
+        q: "A government task force is formed to catch Kira. You are asked to join. You:",
+        answers: [
+          { text: "Politely decline for personal reasons", safe: true, days: 250 },
+          { text: "Join enthusiastically and make a speech about justice", safe: false, days: 20 },
+          { text: "Join quietly and avoid drawing attention", safe: false, days: 60 },
+          { text: "Move to another country immediately", safe: true, days: 400 },
+        ]
+      },
+      {
+        q: "Someone close to you starts acting suspiciously — checking news obsessively, flinching at criminal death reports. You:",
+        answers: [
+          { text: "Notice nothing and go about your life", safe: true, days: 300 },
+          { text: "Confront them directly about it", safe: false, days: 25 },
+          { text: "Tell L anonymously", safe: false, days: 40 },
+          { text: "Quietly distance yourself from them", safe: true, days: 220 },
+        ]
+      },
+      {
+        q: "Kira's identity is about to be revealed. The news is everywhere. You:",
+        answers: [
+          { text: "Stay inside and watch it unfold from safety", safe: true, days: 500 },
+          { text: "Go out to see the reaction in real time", safe: false, days: 30 },
+          { text: "Try to get closer to the investigation", safe: false, days: 15 },
+          { text: "Pretend you never heard of Kira", safe: true, days: 350 },
+        ]
+      },
+      {
+        q: "Finally — be honest. Do you think Kira is right?",
+        answers: [
+          { text: "Absolutely not. No one should have that power.", safe: true, days: 200 },
+          { text: "Honestly? A little bit. The world is better without some people.", safe: false, days: 20 },
+          { text: "It's complicated. I understand both sides.", safe: false, days: 60 },
+          { text: "I refuse to answer that question.", safe: true, days: 150 },
+        ]
+      },
+    ];
+
+    let survivalCurrent = 0;
+    let survivalDays = 0;
+
+    function loadSurvivalQuestion() {
+      const q = survivalQuestions[survivalCurrent];
+      document.getElementById('survival-bar').style.width = Math.round((survivalCurrent / survivalQuestions.length) * 100) + '%';
+      document.getElementById('survival-progress').textContent = 'Question ' + (survivalCurrent + 1) + ' of ' + survivalQuestions.length;
+      document.getElementById('survival-question').textContent = q.q;
+
+      const container = document.getElementById('survival-options');
+      container.innerHTML = '';
+      q.answers.forEach(function(a) {
+        const btn = document.createElement('button');
+        btn.className = 'survival-btn';
+        btn.textContent = a.text;
+        btn.onclick = function() { pickSurvival(a); };
+        container.appendChild(btn);
+      });
+    }
+
+    function pickSurvival(answer) {
+      survivalDays += answer.days;
+      survivalCurrent++;
+      if (survivalCurrent >= survivalQuestions.length) {
+        showSurvivalResult();
+      } else {
+        loadSurvivalQuestion();
+      }
+    }
+
+    function showSurvivalResult() {
+      document.getElementById('survival-bar').style.width = '100%';
+      document.getElementById('survival-progress').textContent = 'Results';
+      document.getElementById('survival-question').textContent = '';
+      document.getElementById('survival-options').innerHTML = '';
+
+      const avg = Math.round(survivalDays / survivalQuestions.length);
+      let verdict, desc;
+
+      if (avg >= 300) {
+        verdict = '👑 You would outlast everyone.';
+        desc = avg + ' days estimated survival. You are invisible, uninteresting to Kira, and completely off the radar. You would probably live a full life and never know how close the danger was.';
+      } else if (avg >= 200) {
+        verdict = '🔵 You would survive for a while.';
+        desc = avg + ' days estimated survival. Smart enough to stay quiet, cautious enough to avoid attention. Kira might never notice you — as long as you keep your opinions to yourself.';
+      } else if (avg >= 100) {
+        verdict = '🟡 You would attract attention.';
+        desc = avg + ' days estimated survival. You\'re not careful enough. You talk too much, get too close to the investigation, or make your opinions known. Kira is patient. He will find you.';
+      } else if (avg >= 40) {
+        verdict = '🔴 Kira has noticed you.';
+        desc = avg + ' days estimated survival. You made too many wrong moves. You talked to the wrong people, looked too hard at the wrong things, or said something you shouldn\'t have. The clock is ticking.';
+      } else {
+        verdict = '💀 You didn\'t last long.';
+        desc = avg + ' days estimated survival. Kira found you almost immediately. In your defense — most people don\'t survive getting this close to the investigation either.';
+      }
+
+      document.getElementById('survival-days').textContent = avg + ' days';
+      document.getElementById('survival-verdict').textContent = verdict;
+      document.getElementById('survival-desc').textContent = desc;
+      document.getElementById('survival-result').style.display = 'block';
+    }
+
+    function restartSurvival() {
+      survivalCurrent = 0;
+      survivalDays = 0;
+      document.getElementById('survival-result').style.display = 'none';
+      loadSurvivalQuestion();
+    }
+
+    // DECORATIONS
+    window.addEventListener('scroll', function() {
+      document.getElementById('top-btn').style.display = window.scrollY > 300 ? 'block' : 'none';
+    });
+
+    const canvas = document.getElementById('fx-canvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    window.addEventListener('resize', function() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; });
+    let particles = [];
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles = particles.filter(p => p.alpha > 0);
+      particles.forEach(function(p) {
+        ctx.save(); ctx.globalAlpha = p.alpha; ctx.translate(p.x, p.y); ctx.rotate(p.rotation);
+        if (p.type === 'sparkle') { ctx.fillStyle = p.color; ctx.font = p.size + 'px serif'; ctx.fillText('✦', 0, 0); }
+        else { ctx.fillStyle = p.color; ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size); }
+        ctx.restore();
+        p.x += p.vx; p.y += p.vy; p.vy += 0.15; p.rotation += p.vr;
+        p.alpha -= p.type === 'sparkle' ? 0.04 : 0.018;
+      });
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    const sparkleColors = ['#cc0000','#ff4444','#ffffff','#330000','#ff0000','#880000'];
+    document.addEventListener('click', function(e) {
+      if (e.target.closest('a')) return;
+      for (let i = 0; i < 6; i++) {
+        particles.push({ type:'sparkle', x:e.clientX, y:e.clientY, vx:(Math.random()-0.5)*4, vy:(Math.random()-0.5)*4-2, alpha:1, size:Math.random()*14+8, color:sparkleColors[Math.floor(Math.random()*sparkleColors.length)], rotation:Math.random()*Math.PI*2, vr:(Math.random()-0.5)*0.2 });
+      }
+    });
+
+    window.addEventListener('load', function() { document.getElementById('transition-overlay').style.opacity = '0'; });
+    document.querySelectorAll('a').forEach(function(link) {
+      link.addEventListener('click', function(e) {
+        const href = link.getAttribute('href');
+        if (!href || href.startsWith('#') || href.startsWith('http')) return;
+        e.preventDefault();
+        const overlay = document.getElementById('transition-overlay');
+        overlay.style.pointerEvents = 'all';
+        overlay.style.opacity = '1';
+        setTimeout(function() { window.location.href = href; }, 300);
+      });
+    });
+
+    const observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.character-card, .notebook-box, .survival-box').forEach(function(el) {
+      el.classList.add('fade-in');
+      observer.observe(el);
+    });
+
+    loadSurvivalQuestion();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Fullmetal Alchemist — Angela's Fan Page</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: #fff8f0;
+      font-family: 'Nunito', Arial, sans-serif;
+      color: #1a0a00;
+    }
+
+    nav {
+      background: #ffffff;
+      border-bottom: 2px solid #ffd6a0;
+      padding: 14px 32px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .nav-logo { color: #c8860a; font-size: 18px; font-weight: 700; flex: 1; }
+    nav a { color: #888; text-decoration: none; font-size: 14px; font-weight: 600; padding: 6px 16px; border-radius: 20px; }
+    nav a.active { color: #c8860a; background: #ffd6a0; }
+    nav a:hover { color: #c8860a; background: #ffd6a0; }
+
+    .page { max-width: 860px; margin: 0 auto; padding: 40px 24px; }
+
+    .hero-banner {
+      text-align: center;
+      padding: 48px 24px 32px;
+      background: linear-gradient(135deg, #c8860a, #e8a020, #c8860a);
+      background-size: 200%;
+      animation: shimmer 4s infinite linear;
+      border-radius: 24px;
+      margin-bottom: 32px;
+      position: relative;
+      overflow: hidden;
+    }
+    @keyframes shimmer { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+    .hero-banner h1 { font-size: 38px; color: #ffffff; margin-bottom: 8px; text-shadow: 0 0 30px rgba(0,0,0,0.3); }
+    .hero-banner p { color: #fff3e0; font-size: 14px; margin-top: 8px; font-weight: 600; }
+    .hero-accent { font-size: 28px; letter-spacing: 6px; margin-bottom: 12px; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+    .section-title { font-size: 20px; font-weight: 700; color: #1a0a00; margin-bottom: 16px; }
+    .divider { border: none; border-top: 2px solid #ffd6a0; margin: 32px 0; }
+
+    .spoiler-box { background: #1a0000; border: 2px solid #cc0000; border-radius: 12px; padding: 16px 20px; margin-bottom: 32px; }
+    .spoiler-title { color: #ff4444; font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+    .spoiler-text { color: #ffaaaa; font-size: 14px; }
+
+    .character-card {
+      background: #ffffff;
+      border: 1px solid #ffd6a0;
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 20px;
+      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+    .character-card:hover { border-color: #c8860a; transform: translateY(-4px); box-shadow: 0 8px 24px rgba(200,134,10,0.15); }
+    .character-card h3 { color: #c8860a; font-size: 18px; margin-bottom: 8px; }
+    .badge { background: #ffd6a0; color: #c8860a; padding: 4px 12px; border-radius: 20px; font-size: 13px; font-weight: 700; display: inline-block; margin-bottom: 12px; }
+    .red-badge { background: #ffe0e0; color: #cc0000; border: 1px solid #cc0000; padding: 4px 12px; border-radius: 20px; font-size: 13px; font-weight: 700; display: inline-block; margin-bottom: 12px; margin-left: 6px; }
+    .character-card p { color: #555; font-size: 14px; line-height: 1.7; margin-bottom: 10px; }
+    .character-card img { width: 200px; height: auto; border-radius: 12px; margin: 8px 0; display: block; }
+    .tag { color: #c8860a; font-size: 13px; font-style: italic; }
+
+    /* EQUIVALENT EXCHANGE */
+    .exchange-box {
+      background: #ffffff;
+      border: 1px solid #ffd6a0;
+      border-radius: 20px;
+      padding: 28px;
+    }
+    .exchange-intro { font-size: 14px; color: #888; line-height: 1.7; margin-bottom: 24px; }
+    .law-text {
+      background: linear-gradient(135deg, #c8860a, #e8a020);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 16px 20px;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 24px;
+      letter-spacing: 0.02em;
+      line-height: 1.6;
+    }
+
+    .trade-step { display: none; }
+    .trade-step.active { display: block; }
+
+    .trade-question { font-size: 17px; font-weight: 700; color: #1a0a00; margin-bottom: 8px; line-height: 1.5; }
+    .trade-sub { font-size: 13px; color: #aaa; margin-bottom: 20px; }
+    .trade-options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+    .trade-btn {
+      background: #fff8f0;
+      border: 2px solid #ffd6a0;
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 14px;
+      font-family: 'Nunito', Arial, sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      line-height: 1.5;
+      transition: border-color 0.15s, background 0.15s, transform 0.1s;
+    }
+    .trade-btn:hover { border-color: #c8860a; background: #ffd6a0; transform: translateY(-2px); }
+    .trade-btn .trade-emoji { font-size: 20px; display: block; margin-bottom: 6px; }
+    .trade-btn .trade-label { font-weight: 700; color: #1a0a00; display: block; }
+    .trade-btn .trade-desc { font-size: 12px; color: #888; display: block; margin-top: 2px; }
+
+    .progress-bar-bg { background: #ffd6a0; border-radius: 99px; height: 6px; margin-bottom: 8px; }
+    .progress-bar-fill { background: linear-gradient(90deg, #c8860a, #e8a020); height: 6px; border-radius: 99px; transition: width 0.3s; }
+    .progress-text { font-size: 12px; color: #aaa; margin-bottom: 20px; }
+
+    .result-panel {
+      background: linear-gradient(135deg, #c8860a, #e8a020);
+      border-radius: 16px;
+      padding: 28px;
+      text-align: center;
+      color: #ffffff;
+    }
+    .result-title { font-size: 26px; font-weight: 700; margin-bottom: 8px; }
+    .result-alchemist { font-size: 14px; color: #fff3e0; margin-bottom: 12px; font-weight: 600; }
+    .result-desc { font-size: 14px; color: #fff3e0; line-height: 1.7; margin-bottom: 20px; }
+    .result-exchange { font-size: 13px; color: #fff8e1; font-style: italic; margin-bottom: 20px; border-top: 1px solid rgba(255,255,255,0.3); padding-top: 16px; }
+    .retry-btn { background: #ffffff; color: #c8860a; border: none; border-radius: 12px; padding: 10px 28px; font-size: 14px; font-family: 'Nunito', Arial, sans-serif; font-weight: 700; cursor: pointer; }
+    .retry-btn:hover { background: #fff3e0; }
+
+    .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+    .footer { text-align: center; padding: 24px; color: #aaa; font-size: 13px; }
+  </style>
+</head>
+
+<body>
+
+  <button id="top-btn" onclick="window.scrollTo({top:0, behavior:'smooth'})" style="position:fixed; bottom:28px; right:28px; background:#c8860a; color:white; border:none; border-radius:50%; width:48px; height:48px; font-size:20px; cursor:pointer; display:none; box-shadow:0 4px 16px rgba(200,134,10,0.3); z-index:999;">↑</button>
+  <canvas id="fx-canvas" style="position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:9999;"></canvas>
+  <div id="transition-overlay" style="position:fixed; top:0; left:0; width:100%; height:100%; background:#3a1a00; opacity:0; pointer-events:none; z-index:99999; transition:opacity 0.3s ease;"></div>
+
+  <nav>
+    <span class="nav-logo">🌸 Angela's Anime Universe</span>
+    <a href="animeuniverse.html">Home 🏠</a>
+    <a href="ranking.html">Rank the best anime 🏆</a>
+    <a href="watchedlist.html">My Watched List 📺</a>
+    <a href="demonslayer.html">Demon Slayer 🗡️</a>
+    <a href="haikyu.html">Haikyuu!! 🏐</a>
+    <a href="toiletboundhanakokun.html">Toilet-bound Hanako-kun 👻</a>
+    <a href="naruto.html">Naruto 🍥</a>
+    <a href="attackontitans.html">Attack on Titan ⚔️</a>
+    <a href="oshinoko.html">Oshi no Ko ⭐</a>
+    <a href="frieren.html">Frieren 🌿</a>
+    <a href="hunterxhunter.html">Hunter x Hunter 🎴</a>
+    <a href="bluelock.html">Blue Lock ⚽</a>
+    <a href="sololeveling.html">Solo Leveling ⚡</a>
+    <a href="jujutsukaisen.html">Jujutsu Kaisen 💥</a>
+    <a href="spyxfamily.html">Spy x Family 👨‍👩‍👧</a>
+    <a href="deathnote.html">Death Note 📓</a>
+    <a href="fullmetalalchemist.html" class="active">Fullmetal Alchemist ⚗️</a>
+    <a href="myheroacademia.html">My Hero Academia 💪</a>
+    <a href="onepiece.html">One Piece 🏴‍☠️</a>
+    <a href="dragonball.html">Dragon Ball 🐉</a>
+    
+  </nav>
+
+  <div class="page">
+
+    <div class="hero-banner">
+      <div class="hero-accent">⚗️ 🔥 ⚗️</div>
+      <h1>Fullmetal Alchemist ⚗️</h1>
+      <p>Humankind cannot gain anything without first giving something in return.</p>
+    </div>
+
+    <div class="spoiler-box">
+      <p class="spoiler-title">⚠️ SPOILER ALERT</p>
+      <p class="spoiler-text">This page contains major spoilers for Fullmetal Alchemist: Brotherhood. Read at your own risk!</p>
+    </div>
+
+    <hr class="divider">
+    <p class="section-title">The Equivalent Exchange Challenge ⚖️</p>
+    <p style="font-size:13px; color:#aaa; margin-bottom:20px;">Trade your traits for something else — and discover which alchemist you become. Every gain has a cost. Choose wisely. ⚗️</p>
+
+    <div class="exchange-box">
+      <div class="law-text">
+        "Humankind cannot gain anything without first giving something in return.<br>
+        To obtain, something of equal value must be lost.<br>
+        That is Alchemy's first law of Equivalent Exchange."
+      </div>
+
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="ex-bar" style="width:0%"></div>
+      </div>
+      <p class="progress-text" id="ex-progress">Trade 1 of 5</p>
+
+      <!-- STEP 1 -->
+      <div class="trade-step active" id="step-1">
+        <p class="trade-question">You must give up one of these forever. Which do you sacrifice?</p>
+        <p class="trade-sub">In return, you gain something of equal value. Choose carefully.</p>
+        <div class="trade-options">
+          <button class="trade-btn" onclick="pickTrade(1,'patience')">
+            <span class="trade-emoji">🕐</span>
+            <span class="trade-label">Patience</span>
+            <span class="trade-desc">You act on instinct now. Always.</span>
+          </button>
+          <button class="trade-btn" onclick="pickTrade(1,'ambition')">
+            <span class="trade-emoji">🎯</span>
+            <span class="trade-label">Ambition</span>
+            <span class="trade-desc">You are content with what you have.</span>
+          </button>
+          <button class="trade-btn" onclick="pickTrade(1,'emotion')">
+            <span class="trade-emoji">💔</span>
+            <span class="trade-label">Emotion</span>
+            <span class="trade-desc">You think with perfect clarity. Always.</span>
+          </button>
+          <button class="trade-btn" onclick="pickTrade(1,'pride')">
+            <span class="trade-emoji">👑</span>
+            <span class="trade-label">Pride</span>
+            <span class="trade-desc">You can ask for help without hesitation.</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="trade-step" id="step-2">
+        <p class="trade-question">Something must be paid for what you want most. What do you trade?</p>
+        <p class="trade-sub">The Gate is watching. Your answer matters.</p>
+        <div class="trade-options">
+          <button class="trade-btn" onclick="pickTrade(2,'memory')">
+            <span class="trade-emoji">🧠</span>
+            <span class="trade-label">A Memory</span>
+            <span class="trade-desc">One important thing you'll never remember again.</span>
+          </button>
+          <button class="trade-btn" onclick="pickTrade(2,'time')">
+            <span class="trade-emoji">⏳</span>
+            <span class="trade-label">Years of Your Life</span>
+            <span class="trade-desc">Five years, gone. In exchange for power.</span>
+          </button>
+          <button class="trade-btn" onclick="pickTrade(2,'connection')">
+            <span class="trade-emoji">🤝</span>
+            <span class="trade-label">A Relationship</span>
+            <span class="trade-desc">Someone you love drifts away forever.</span>
+          </button>
+          <button class="trade-btn" onclick="pickTrade(2,'body')">
+            <span class="trade-emoji">💪</span>
+            <span class="trade-label">Physical Ability</span>
+            <span class="trade-desc">One thing your body could do, now gone.</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="trade-step" id="step-3">
+        <p class="trade-question">You can master one discipline completely. But you lose access to all others. Which do you choose?</p>
+        <p class="trade-sub">Specialisation is the cost of mastery.</p>
+        <div class="trade-options">
+          <button class="trade-btn" onclick="pickTrade(3,'fire')">
+            <span class="trade-emoji">🔥</span>
+            <span class="trade-label">Flame Alchemy</span>
+            <span class="trade-desc">Destruction, precision, unstoppable power.</span>
+          </button>
+          <button class="trade-btn" onclick="pickTrade(3,'earth')">
+            <span class="trade-emoji">🪨</span>
+            <span class="trade-label">Earth Alchemy</span>
+            <span class="trade-desc">Shape anything. Build, destroy, reshape.</span>
+          </button>
+          <button class="trade-btn" onclick="pickTrade(3,'healing')">
+            <span class="trade-emoji">💚</span>
+            <span class="trade-label">Bio-Alchemy</span>
+            <span class="trade-desc">Heal wounds. Understand living things.</span>
+          </button>
+          <button class="trade-btn" onclick="pickTrade(3,'knowledge')">
+            <span class="trade-emoji">📖</span>
+            <span class="trade-label">Pure Knowledge</span>
+            <span class="trade-desc">Understand everything. Do almost nothing.</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 4 -->
+      <div class="trade-step" id="step-4">
+        <p class="trade-question">The Truth offers you a door. But it costs something irreplaceable. What do you give?</p>
+        <p class="trade-sub">This is the question that defines you.</p>
+        <div class="trade-options">
+          <button class="trade-btn" onclick="pickTrade(4,'sight')">
+            <span class="trade-emoji">👁️</span>
+            <span class="trade-label">Your Sight</span>
+            <span class="trade-desc">You will never see again. But you see everything.</span>
+          </button>
+          <button class="trade-btn" onclick="pickTrade(4,'voice')">
+            <span class="trade-emoji">🗣️</span>
+            <span class="trade-label">Your Voice</span>
+            <span class="trade-desc">Silence forever. But your alchemy speaks loudly.</span>
+          </button>
+          <button class="trade-btn" onclick="pickTrade(4,'future')">
+            <span class="trade-emoji">🌟</span>
+            <span class="trade-label">Your Future</span>
+            <span class="trade-desc">Whatever you planned — gone. Something else takes its place.</span>
+          </button>
+          <button class="trade-btn" onclick="pickTrade(4,'nothing')">
+            <span class="trade-emoji">🚪</span>
+            <span class="trade-label">Nothing — You Refuse</span>
+            <span class="trade-desc">You close the door. The Truth takes nothing. And gives nothing.</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 5 -->
+      <div class="trade-step" id="step-5">
+        <p class="trade-question">Finally — what would you use alchemy for above all else?</p>
+        <p class="trade-sub">Your answer reveals who you truly are.</p>
+        <div class="trade-options">
+          <button class="trade-btn" onclick="pickTrade(5,'protect')">
+            <span class="trade-emoji">🛡️</span>
+            <span class="trade-label">To Protect Others</span>
+            <span class="trade-desc">Your power exists to keep people safe.</span>
+          </button>
+          <button class="trade-btn" onclick="pickTrade(5,'truth')">
+            <span class="trade-emoji">📜</span>
+            <span class="trade-label">To Understand the World</span>
+            <span class="trade-desc">Knowledge is the only goal worth having.</span>
+          </button>
+          <button class="trade-btn" onclick="pickTrade(5,'fix')">
+            <span class="trade-emoji">🔧</span>
+            <span class="trade-label">To Fix a Mistake</span>
+            <span class="trade-desc">Everything you do is undoing something that went wrong.</span>
+          </button>
+          <button class="trade-btn" onclick="pickTrade(5,'power')">
+            <span class="trade-emoji">⚡</span>
+            <span class="trade-label">To Become Unstoppable</span>
+            <span class="trade-desc">Power is the only thing that guarantees anything.</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- RESULT -->
+      <div class="trade-step" id="step-result">
+        <div class="result-panel" id="result-panel">
+          <p class="result-title" id="result-title"></p>
+          <p class="result-alchemist" id="result-alchemist"></p>
+          <p class="result-desc" id="result-desc"></p>
+          <p class="result-exchange" id="result-exchange"></p>
+          <button class="retry-btn" onclick="resetExchange()">Trade again ⚖️</button>
+        </div>
+      </div>
+
+    </div>
+
+    <hr class="divider">
+    <p class="section-title">Character Profiles</p>
+
+    <div class="character-card">
+      <h3>Edward Elric ⚗️</h3>
+      <span class="badge">Fullmetal Alchemist — State</span>
+      <p>The youngest State Alchemist in history, with a metal arm and a metal leg and a temper that fills a room before he does. Edward broke the most sacred rule in alchemy — he tried to bring someone back from the dead — and paid for it with pieces of himself and his brother. Everything he does after that is about fixing what he broke, and the journey costs him more than he ever expected. Small in height, enormous in everything else.</p>
+      <img src="https://i.pinimg.com/originals/4f/6e/8b/4f6e8b98c4aa42855f475905764eec28.jpg" alt="Edward Elric">
+      <p class="tag">✦ He paid everything. He's still paying. He never stopped moving forward.</p>
+    </div>
+
+    <div class="character-card">
+      <h3>Alphonse Elric 🛡️</h3>
+      <span class="badge">Alchemist — Soul Bound to Armour</span>
+      <p>His entire body was taken as the price for the transmutation. What remains is a soul bound to a suit of armour — and one of the warmest, most genuinely kind characters in anime. Alphonse never became bitter. He never blamed Edward. He carries the weight of what happened with a patience and grace that makes him, in many ways, the moral centre of the entire series.</p>
+      <img src="https://vignette.wikia.nocookie.net/fullmetal-alchemist-database/images/f/f6/AlphonseElricEp7.png/revision/latest?cb=20121007031424" alt="Alphonse Elric">
+      <p class="tag">✦ He lost everything and stayed gentle. That takes more strength than alchemy ever could.</p>
+    </div>
+
+    <div class="character-card">
+      <h3>Roy Mustang 🔥</h3>
+      <span class="badge">Flame Alchemist — Colonel</span>
+      <p>He controls fire with a snap of his fingers and uses it with a precision that makes it feel surgical rather than destructive. Roy is ambitious, politically calculating, and carrying a guilt about Ishval that shapes everything he does. His goal to become Führer isn't about power — it's about being in a position where he can make sure nothing like Ishval ever happens again. He is one of the most quietly complex characters in the series.</p>
+      <img src="https://vignette.wikia.nocookie.net/fma/images/f/fd/RoyMustang2009op%C3%A7%C3%A3o3.png/revision/latest?cb=20160110155658&path-prefix=pt-br" alt="Roy Mustang">
+      <p class="tag">✦ He makes jokes. He makes fire. He carries Ishval every single day.</p>
+    </div>
+
+    <div class="character-card">
+      <h3>Riza Hawkeye 🎯</h3>
+      <span class="badge">First Lieutenant — Mustang's Guard</span>
+      <p>She gave Roy the secrets of Flame Alchemy tattooed on her back — and then asked him to burn them away so they could never be used by the wrong person. Riza is precise, loyal, and operating by a moral code that is entirely her own. She follows Mustang not out of obligation but because she believes in what he's trying to build — and she will protect it, and him, with everything she has.</p>
+      <img src="https://th.bing.com/th/id/R.25c0b7fe40aafcde34a96777952f7782?rik=G8z8zJ1cnFXv4g&riu=http%3a%2f%2fvignette3.wikia.nocookie.net%2ffma%2fimages%2fb%2fb6%2fD74fd044bb699b15f6a7adc5e5753bf81242211276_full.jpg%2frevision%2flatest%3fcb%3d20091201180737%26path-prefix%3des&ehk=3IHSP6IVnYefdk1BDO3%2bXDJ39bV3yzuEacrvt2dXkCg%3d&risl=&pid=ImgRaw&r=0" alt="Riza Hawkeye">
+      <p class="tag">✦ She watches his back so he doesn't have to watch his own.</p>
+    </div>
+
+    <div class="character-card">
+      <h3>Winry Rockbell 🔧</h3>
+      <span class="badge">Automail Engineer</span>
+      <p>She builds Edward's arm and leg, repairs them when he inevitably breaks them again, and loves him in a way that takes the entire series to fully surface. Winry is stubborn, skilled, and emotionally honest in a way that almost nobody else in the series is. Her parents were killed in Ishval. She found out who did it. What she chose to do with that information is one of the most quietly devastating moments in the whole show.</p>
+      <img src="https://static1.srcdn.com/wordpress/wp-content/uploads/2021/05/Crop-Winry-Fullmetal-Alchemist.jpg" alt="Winry Rockbell">
+      <p class="tag">✦ She fixes what breaks. She always has. She always will.</p>
+    </div>
+
+    <div class="character-card">
+      <h3>Scar ✝️</h3>
+      <span class="badge">Ishvalan Warrior</span>
+      <p>He survived Ishval when almost no one else did. His brother gave him an arm tattooed with alchemy — the very thing their religion forbids — to save his life. Scar spent years using that arm to kill State Alchemists, driven by rage and grief and a faith that was cracking under the weight of everything he'd lost. His arc from antagonist to something more complicated is one of the most earned transformations in the series.</p>
+      <img src="https://static1.cbrimages.com/wordpress/wp-content/uploads/2022/10/Fullmetal-Alchemist-Scar.jpg" alt="Scar">
+      <p class="tag">✦ He was built by war. He chose to become something the war didn't intend.</p>
+    </div>
+
+  </div>
+
+  <p class="footer">Made with HTML, CSS and JavaScript by Angela 🌸</p>
+
+  <script>
+    // EQUIVALENT EXCHANGE CHALLENGE
+    const trades = [];
+    let currentStep = 1;
+    const totalSteps = 5;
+
+    const results = {
+      edward: {
+        title: '⚗️ The Fullmetal Alchemist',
+        alchemist: 'You are Edward Elric.',
+        desc: 'Driven, impulsive and willing to sacrifice anything to fix what you broke. You don\'t wait. You don\'t ask permission. You charge forward with everything you have and deal with the consequences later — usually while bleeding.',
+        exchange: '"A lesson without pain is meaningless. Because you cannot gain something without sacrificing something in return. But once you\'ve withstood the pain and overcome it, you will gain a heart that is stronger than everything else." — Edward Elric'
+      },
+      roy: {
+        title: '🔥 The Flame Alchemist',
+        alchemist: 'You are Roy Mustang.',
+        desc: 'Strategic, precise and playing a longer game than anyone around you. You sacrifice comfort and closeness for a goal you believe in — and you carry the cost of that quietly, where nobody can see it.',
+        exchange: '"The power of one man doesn\'t amount to much. But however little strength I\'m capable of... I\'ll do everything humanly possible with it." — Roy Mustang'
+      },
+      alphonse: {
+        title: '🛡️ The Soul of Alchemy',
+        alchemist: 'You are Alphonse Elric.',
+        desc: 'You lost everything and stayed kind. You think carefully before you act, you consider others before yourself, and your patience is a form of strength that most people never recognise. You are the heart of everything.',
+        exchange: '"Even when our eyes are closed, there\'s a whole world out there that lives outside of ourselves and our dreams." — Alphonse Elric'
+      },
+      riza: {
+        title: '🎯 The Unwavering',
+        alchemist: 'You are Riza Hawkeye.',
+        desc: 'You define yourself by what you protect and who you stand beside. Precise, loyal, and operating by a code that doesn\'t bend. You gave something enormous to someone you trust — and you don\'t regret it.',
+        exchange: '"I have no use for a religion that\'s been forsaken by its own god." — Riza Hawkeye'
+      },
+      scar: {
+        title: '✝️ The One Who Endured',
+        alchemist: 'You are Scar.',
+        desc: 'You were shaped by loss and chose a direction that the loss itself didn\'t determine. It took everything to get here. The person you are now is not the person the war made — it\'s the person you decided to become despite it.',
+        exchange: '"There\'s no such thing as a painless lesson. They just don\'t exist." — Scar'
+      },
+      winry: {
+        title: '🔧 The One Who Fixes Things',
+        alchemist: 'You are Winry Rockbell.',
+        desc: 'You are grounded, honest, and driven by love rather than power. You fix what breaks. You stay when others leave. You feel everything fully and don\'t apologise for it — and that is a rare and powerful thing.',
+        exchange: '"Alchemy — the science of understanding the structure of matter, decomposing it and reconstructing it." — Narrator'
+      },
+    };
+
+    function pickTrade(step, choice) {
+      trades.push(choice);
+      currentStep++;
+
+      if (currentStep > totalSteps) {
+        showResult();
+        return;
+      }
+
+      // Update progress
+      document.getElementById('ex-bar').style.width = Math.round(((currentStep - 1) / totalSteps) * 100) + '%';
+      document.getElementById('ex-progress').textContent = 'Trade ' + (currentStep) + ' of ' + totalSteps;
+
+      // Switch step
+      document.querySelectorAll('.trade-step').forEach(function(el) { el.classList.remove('active'); });
+      document.getElementById('step-' + currentStep).classList.add('active');
+    }
+
+    function showResult() {
+      document.getElementById('ex-bar').style.width = '100%';
+      document.getElementById('ex-progress').textContent = 'Exchange complete.';
+      document.querySelectorAll('.trade-step').forEach(function(el) { el.classList.remove('active'); });
+      document.getElementById('step-result').classList.add('active');
+
+      // Determine result based on choices
+      const counts = {};
+      const mapping = {
+        // Step 1
+        'patience': 'edward', 'ambition': 'alphonse', 'emotion': 'roy', 'pride': 'winry',
+        // Step 2
+        'memory': 'scar', 'time': 'roy', 'connection': 'riza', 'body': 'edward',
+        // Step 3
+        'fire': 'roy', 'earth': 'edward', 'healing': 'alphonse', 'knowledge': 'riza',
+        // Step 4
+        'sight': 'riza', 'voice': 'scar', 'future': 'edward', 'nothing': 'winry',
+        // Step 5
+        'protect': 'alphonse', 'truth': 'riza', 'fix': 'edward', 'power': 'roy',
+      };
+
+      trades.forEach(function(t) {
+        const alchemist = mapping[t] || 'edward';
+        counts[alchemist] = (counts[alchemist] || 0) + 1;
+      });
+
+      const winner = Object.keys(counts).reduce(function(a, b) { return counts[a] > counts[b] ? a : b; }, 'edward');
+      const result = results[winner];
+
+      document.getElementById('result-title').textContent = result.title;
+      document.getElementById('result-alchemist').textContent = result.alchemist;
+      document.getElementById('result-desc').textContent = result.desc;
+      document.getElementById('result-exchange').textContent = result.exchange;
+    }
+
+    function resetExchange() {
+      trades.length = 0;
+      currentStep = 1;
+      document.getElementById('ex-bar').style.width = '0%';
+      document.getElementById('ex-progress').textContent = 'Trade 1 of ' + totalSteps;
+      document.querySelectorAll('.trade-step').forEach(function(el) { el.classList.remove('active'); });
+      document.getElementById('step-1').classList.add('active');
+    }
+
+    // DECORATIONS
+    window.addEventListener('scroll', function() {
+      document.getElementById('top-btn').style.display = window.scrollY > 300 ? 'block' : 'none';
+    });
+
+    const canvas = document.getElementById('fx-canvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    window.addEventListener('resize', function() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; });
+    let particles = [];
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles = particles.filter(p => p.alpha > 0);
+      particles.forEach(function(p) {
+        ctx.save(); ctx.globalAlpha = p.alpha; ctx.translate(p.x, p.y); ctx.rotate(p.rotation);
+        if (p.type === 'sparkle') { ctx.fillStyle = p.color; ctx.font = p.size + 'px serif'; ctx.fillText('✦', 0, 0); }
+        else { ctx.fillStyle = p.color; ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size); }
+        ctx.restore();
+        p.x += p.vx; p.y += p.vy; p.vy += 0.15; p.rotation += p.vr;
+        p.alpha -= p.type === 'sparkle' ? 0.04 : 0.018;
+      });
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    const sparkleColors = ['#c8860a','#ffd6a0','#e8a020','#ffffff','#ffcc00','#ff6b00'];
+    document.addEventListener('click', function(e) {
+      if (e.target.closest('a')) return;
+      for (let i = 0; i < 8; i++) {
+        particles.push({ type:'sparkle', x:e.clientX, y:e.clientY, vx:(Math.random()-0.5)*4, vy:(Math.random()-0.5)*4-2, alpha:1, size:Math.random()*14+8, color:sparkleColors[Math.floor(Math.random()*sparkleColors.length)], rotation:Math.random()*Math.PI*2, vr:(Math.random()-0.5)*0.2 });
+      }
+    });
+
+    window.addEventListener('load', function() { document.getElementById('transition-overlay').style.opacity = '0'; });
+    document.querySelectorAll('a').forEach(function(link) {
+      link.addEventListener('click', function(e) {
+        const href = link.getAttribute('href');
+        if (!href || href.startsWith('#') || href.startsWith('http')) return;
+        e.preventDefault();
+        const overlay = document.getElementById('transition-overlay');
+        overlay.style.pointerEvents = 'all'; overlay.style.opacity = '1';
+        setTimeout(function() { window.location.href = href; }, 300);
+      });
+    });
+
+    const observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.character-card, .exchange-box').forEach(function(el) {
+      el.classList.add('fade-in');
+      observer.observe(el);
+    });
+  </script>
+
+</body>
+</html>

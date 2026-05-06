@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Angela's Anime Universe</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background-color: #fdf6ff; font-family: 'Nunito', Arial, sans-serif; color: #1a1a2e; padding-top: 36px; }
+    nav { background: #ffffff; border-bottom: 2px solid #f0d6ff; padding: 14px 32px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .nav-logo { color: #9b30d9; font-size: 18px; font-weight: 700; flex: 1; }
+    nav a { color: #888; text-decoration: none; font-size: 14px; font-weight: 600; padding: 6px 16px; border-radius: 20px; }
+    nav a.active { color: #9b30d9; background: #f0d6ff; }
+    nav a:hover { color: #9b30d9; background: #f0d6ff; }
+    .page { max-width: 860px; margin: 0 auto; padding: 40px 24px; position: relative; z-index: 1; }
+    .section-title { font-size: 20px; font-weight: 700; color: #1a1a2e; margin-bottom: 16px; }
+    .divider { border: none; border-top: 2px solid #f0d6ff; margin: 32px 0; }
+    .hero-banner { text-align: center; padding: 48px 24px 32px; background: linear-gradient(135deg, #f0d6ff, #fdf6ff, #e8d5ff); background-size: 200%; animation: shimmer 4s infinite linear; border-radius: 24px; margin-bottom: 32px; position: relative; overflow: hidden; }
+    @keyframes shimmer { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+    .hero-banner h1 { font-size: 38px; background: linear-gradient(90deg, #9b30d9, #cc44aa, #9b30d9); background-size: 200%; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: shimmer 3s infinite linear; margin-bottom: 8px; }
+    .sparkles { font-size: 24px; letter-spacing: 8px; animation: pulse 2s infinite; margin-bottom: 12px; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+    #typing-text { font-size: 16px; color: #9b30d9; font-weight: 700; min-height: 24px; margin-top: 12px; }
+    body::before { content: ''; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(ellipse at 20% 50%, rgba(155,48,217,0.04) 0%, transparent 60%), radial-gradient(ellipse at 80% 20%, rgba(204,68,170,0.04) 0%, transparent 60%); z-index: 0; pointer-events: none; }
+    @keyframes silhouetteFloat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-15px); } }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 16px; margin-bottom: 32px; }
+    .stat-box { background: #ffffff; border: 1px solid #f0d6ff; border-radius: 16px; padding: 20px; text-align: center; }
+    .stat-value { font-size: 36px; font-weight: 700; color: #9b30d9; margin: 0; }
+    .stat-label { font-size: 12px; color: #aaa; font-weight: 600; margin: 4px 0 0; letter-spacing: 0.05em; }
+    .section-header { display: flex; align-items: flex-end; gap: 16px; margin-bottom: 20px; }
+    .section-header img { height: 120px; width: auto; object-fit: contain; filter: drop-shadow(0 4px 12px rgba(155,48,217,0.2)); flex-shrink: 0; transition: transform 0.3s ease; }
+    .section-header img:hover { transform: scale(1.05) translateY(-4px); }
+    .section-header-text { flex: 1; }
+    .section-header-text h2 { font-size: 20px; font-weight: 700; color: #1a1a2e; margin-bottom: 4px; }
+    .section-header-text p { font-size: 13px; color: #aaa; }
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-bottom: 16px; }
+    .card { background: #ffffff; border: 1px solid #f0d6ff; border-radius: 16px; padding: 20px; transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s; }
+    .card:hover { border-color: #9b30d9; transform: translateY(-4px); box-shadow: 0 8px 24px rgba(155,48,217,0.15); }
+    .card-num { font-size: 11px; color: #cc88ff; font-weight: 700; letter-spacing: 0.08em; margin-bottom: 6px; }
+    .card-title { font-size: 16px; font-weight: 700; color: #1a1a2e; margin-bottom: 8px; }
+    .card-desc { font-size: 13px; color: #888888; line-height: 1.6; }
+    .card-link { display: inline-block; margin-top: 12px; font-size: 13px; color: #9b30d9; text-decoration: none; font-weight: 700; }
+    .card-link:hover { text-decoration: underline; }
+    .stars { display: flex; gap: 4px; margin-top: 12px; }
+    .star { font-size: 20px; cursor: pointer; color: #e0d0f0; transition: color 0.15s, transform 0.15s; user-select: none; }
+    .star:hover { transform: scale(1.2); }
+    .star.filled { color: #f5c518; }
+    .rating-label { font-size: 12px; color: #aaa; margin-top: 4px; }
+    .quiz-box { background: #ffffff; border: 1px solid #f0d6ff; border-radius: 20px; padding: 28px; }
+    #progress-bar-bg { background: #f0d6ff; border-radius: 99px; height: 6px; margin-bottom: 20px; }
+    #progress-bar-fill { background: #9b30d9; height: 6px; border-radius: 99px; transition: width 0.3s; }
+    #question-label { font-size: 12px; color: #aaa; margin-bottom: 8px; }
+    #clue { font-size: 18px; font-style: italic; color: #1a1a2e; margin-bottom: 20px; line-height: 1.5; }
+    #options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+    #options button { background: #fdf6ff; color: #1a1a2e; border: 1px solid #f0d6ff; border-radius: 12px; padding: 12px 16px; font-size: 14px; font-family: 'Nunito', Arial, sans-serif; font-weight: 600; cursor: pointer; text-align: left; }
+    #options button:hover { background: #f0d6ff; }
+    #options button:disabled { cursor: default; }
+    #options button.correct { background: #e6f9ee; border-color: #4caf50; color: #2e7d32; }
+    #options button.wrong { background: #fdecea; border-color: #e53935; color: #c62828; }
+    #feedback { font-size: 15px; font-weight: 600; min-height: 24px; margin-bottom: 8px; }
+    #score-display { font-size: 13px; color: #aaa; margin-bottom: 12px; }
+    #next-btn { background: #9b30d9; color: #fff; border: none; border-radius: 12px; padding: 10px 24px; font-size: 14px; font-family: 'Nunito', Arial, sans-serif; font-weight: 700; cursor: pointer; display: none; }
+    #next-btn:hover { background: #7a20b8; }
+    #end-box { text-align: center; padding: 2rem; display: none; }
+    #end-score { font-size: 48px; font-weight: 700; color: #9b30d9; margin-bottom: 8px; }
+    #end-msg { color: #888; margin-bottom: 24px; font-size: 15px; }
+    #restart-btn { background: #9b30d9; color: #fff; border: none; border-radius: 12px; padding: 10px 28px; font-size: 14px; font-family: 'Nunito', Arial, sans-serif; font-weight: 700; cursor: pointer; }
+    #restart-btn:hover { background: #7a20b8; }
+    .gb-card { background: #fdf6ff; border: 1px solid #f0d6ff; border-radius: 16px; padding: 16px; margin-bottom: 12px; animation: fadeInUp 0.4s ease; }
+    .gb-card:hover { border-color: #9b30d9; }
+    .gb-header { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .gb-emoji { font-size: 22px; }
+    .gb-name { font-size: 15px; font-weight: 700; color: #9b30d9; }
+    .gb-time { font-size: 11px; color: #aaa; margin-left: auto; }
+    .gb-text { font-size: 14px; color: #555; line-height: 1.6; }
+    .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+    @keyframes fadeInUp { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+    @keyframes slideUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    @keyframes bannerShimmer { 0% { background-position: 0% 50%; } 100% { background-position: 300% 50%; } }
+    @keyframes shake { 0%, 100% { transform: translateX(0); } 10%, 30%, 50%, 70%, 90% { transform: translateX(-8px); } 20%, 40%, 60%, 80% { transform: translateX(8px); } }
+    @keyframes mistFade { 0% { opacity: 0; } 50% { opacity: 0.7; } 100% { opacity: 0; } }
+    @keyframes slowDown { 0% { filter: blur(0px) brightness(1); } 50% { filter: blur(2px) brightness(0.7); } 100% { filter: blur(0px) brightness(1); } }
+    @keyframes narutoRun { 0% { left: -100px; } 100% { left: calc(100% + 100px); } }
+    @keyframes easterSlideIn { from { opacity:0; transform:translate(-50%,-60%); } to { opacity:1; transform:translate(-50%,-50%); } }
+    .footer { text-align: center; padding: 24px; color: #cccccc; font-size: 13px; }
+  </style>
+</head>
+
+<!-- ANIME SEASON COUNTDOWN -->
+<div id="season-countdown" style="
+  position: fixed;
+  bottom: 90px;
+  left: 24px;
+  background: rgba(255,255,255,0.97);
+  border: 2px solid #f0d6ff;
+  border-radius: 16px;
+  padding: 12px 16px;
+  z-index: 997;
+  font-family: 'Nunito', Arial, sans-serif;
+  box-shadow: 0 4px 20px rgba(155,48,217,0.15);
+  max-width: 220px;
+  cursor: grab;
+  user-select: none;
+">
+  <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+    <span style="font-size:18px;">📅</span>
+    <div style="flex:1;">
+      <p style="font-size:10px; color:#aaa; margin:0; font-weight:700; letter-spacing:0.05em;">NEXT ANIME SEASON</p>
+      <p style="font-size:11px; color:#9b30d9; margin:0; font-weight:700;" id="season-name"></p>
+    </div>
+    <button onclick="document.getElementById('season-countdown').style.display='none'" style="background:transparent; border:none; cursor:pointer; font-size:14px; color:#aaa; padding:0; flex-shrink:0;">✕</button>
+  </div>
+  <div style="display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:4px; margin-bottom:8px;">
+    <div style="text-align:center; background:#f0d6ff; border-radius:8px; padding:6px 4px;">
+      <p style="font-size:18px; font-weight:700; color:#9b30d9; margin:0;" id="cd-days">00</p>
+      <p style="font-size:9px; color:#aaa; margin:0; font-weight:700;">DAYS</p>
+    </div>
+    <div style="text-align:center; background:#f0d6ff; border-radius:8px; padding:6px 4px;">
+      <p style="font-size:18px; font-weight:700; color:#9b30d9; margin:0;" id="cd-hours">00</p>
+      <p style="font-size:9px; color:#aaa; margin:0; font-weight:700;">HRS</p>
+    </div>
+    <div style="text-align:center; background:#f0d6ff; border-radius:8px; padding:6px 4px;">
+      <p style="font-size:18px; font-weight:700; color:#9b30d9; margin:0;" id="cd-mins">00</p>
+      <p style="font-size:9px; color:#aaa; margin:0; font-weight:700;">MIN</p>
+    </div>
+    <div style="text-align:center; background:#f0d6ff; border-radius:8px; padding:6px 4px;">
+      <p style="font-size:18px; font-weight:700; color:#9b30d9; margin:0;" id="cd-secs">00</p>
+      <p style="font-size:9px; color:#aaa; margin:0; font-weight:700;">SEC</p>
+    </div>
+  </div>
+  <p style="font-size:11px; color:#aaa; margin:0; text-align:center;" id="cd-anime"></p>
+</div>
+
+<script>
+  // ANIME SEASON COUNTDOWN
+const seasons = [
+  { name: 'Summer 2026 🌊', date: new Date('2026-07-01T00:00:00'), anime: '✨ Bleach final arc, Mushoku Tensei S3 & more!' },
+  { name: 'Fall 2026 🍂', date: new Date('2026-10-01T00:00:00'), anime: '🍂 Apothecary Diaries S3 & Blue Box S2!' },
+  { name: 'Winter 2027 ❄️', date: new Date('2027-01-01T00:00:00'), anime: '❄️ New season incoming!' },
+  { name: 'Spring 2027 🌸', date: new Date('2027-04-01T00:00:00'), anime: '🌸 Spring anime are coming!' },
+];
+ 
+  // Find next upcoming season
+  const now = new Date();
+  let nextSeason = seasons.find(function(s) { return s.date > now; });
+  if (!nextSeason) nextSeason = seasons[seasons.length - 1];
+
+  document.getElementById('season-name').textContent = nextSeason.name;
+  document.getElementById('cd-anime').textContent = nextSeason.anime;
+
+  function updateCountdown() {
+    const now = new Date();
+    const diff = nextSeason.date - now;
+    if (diff <= 0) {
+      document.getElementById('cd-days').textContent = '00';
+      document.getElementById('cd-hours').textContent = '00';
+      document.getElementById('cd-mins').textContent = '00';
+      document.getElementById('cd-secs').textContent = '00';
+      document.getElementById('cd-anime').textContent = '🎉 Season has started!';
+      return;
+    }
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    const secs = Math.floor((diff % (1000 * 60)) / 1000);
+    document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+    document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+    document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+    document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+  }
+
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // DRAGGABLE
+  const cdWidget = document.getElementById('season-countdown');
+  let cdDragging = false, cdStartX, cdStartY, cdLeft, cdTop;
+  cdWidget.addEventListener('mousedown', function(e) {
+    if (['BUTTON','A'].includes(e.target.tagName)) return;
+    cdDragging = true; cdStartX = e.clientX; cdStartY = e.clientY;
+    cdLeft = cdWidget.offsetLeft; cdTop = cdWidget.offsetTop;
+    cdWidget.style.cursor = 'grabbing'; e.preventDefault();
+  });
+  document.addEventListener('mousemove', function(e) {
+    if (!cdDragging) return;
+    cdWidget.style.left = Math.max(0, Math.min(window.innerWidth - cdWidget.offsetWidth, cdLeft + e.clientX - cdStartX)) + 'px';
+    cdWidget.style.top = Math.max(0, Math.min(window.innerHeight - cdWidget.offsetHeight, cdTop + e.clientY - cdStartY)) + 'px';
+    cdWidget.style.right = 'auto'; cdWidget.style.bottom = 'auto';
+  });
+  document.addEventListener('mouseup', function() { cdDragging = false; cdWidget.style.cursor = 'grab'; });
+</script>
+
+<body>
+
+  <!-- LOADING SCREEN -->
+  <div id="loading-screen" style="position:fixed; top:0; left:0; width:100%; height:100%; background:#fdf6ff; z-index:99999; display:flex; flex-direction:column; align-items:center; justify-content:center; transition:opacity 0.6s ease;">
+    <div style="font-size:48px; animation:spin 1s linear infinite;">🌸</div>
+    <p style="margin-top:16px; color:#9b30d9; font-family:'Nunito',Arial,sans-serif; font-size:18px; font-weight:700;">Loading Angela's Anime Universe...</p>
+    <p id="loading-quote" style="color:#aaa; font-size:14px; font-family:'Nunito',Arial,sans-serif; margin-top:8px; max-width:400px; text-align:center; padding:0 20px;"></p>
+  </div>
+
+  <script>
+    const loadingQuotes = [
+      '"Hard work is worthless for those that don\'t believe in themselves." — Naruto Uzumaki 🍥',
+      '"If you win, you live. If you lose, you die. If you don\'t fight, you can\'t win!" — Eren Yeager ⚔️',
+      '"The world is cruel, but also very beautiful." — Mikasa Ackerman ⚔️',
+      '"Talent blooms when you nurture it, but instinct is something you polish." — Jinpachi Ego ⚽',
+      '"Today you are the defeated. But what will you become tomorrow?" — Tobio Kageyama 🏐',
+      '"I am justice!" — Light Yagami 📓',
+      '"Power comes in response to a need, not a desire." — Goku 🐉',
+      '"A lesson without pain is meaningless." — Edward Elric ⚗️',
+      '"You should enjoy the little detours." — Ging Freecss 🎴',
+      '"If you don\'t take risks, you can\'t create a future!" — Monkey D. Luffy 🏴‍☠️',
+      '"Whether you win or lose, looking back is part of life." — All Might 💪',
+      '"No matter how many people you lose, you have no choice but to go on living." — Tanjiro Kamado 🗡️',
+      '"The world isn\'t perfect. But it\'s there for us." — Roy Mustang ⚗️',
+      '"We can\'t waste time worrying about the what-ifs." — Ichigo Kurosaki ⚔️',
+    ];
+    document.getElementById('loading-quote').textContent = loadingQuotes[Math.floor(Math.random() * loadingQuotes.length)];
+    window.addEventListener('load', function() {
+      setTimeout(function() {
+        const screen = document.getElementById('loading-screen');
+        screen.style.opacity = '0';
+        setTimeout(function() { screen.style.display = 'none'; }, 600);
+      }, 1800);
+    });
+  </script>
+
+  <!-- WELCOME POPUP -->
+  <div id="welcome-overlay" style="position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7); z-index:999999; display:none; align-items:center; justify-content:center;">
+    <div style="background:#ffffff; border-radius:24px; padding:40px 32px; max-width:420px; width:90%; text-align:center; box-shadow:0 20px 60px rgba(155,48,217,0.3); animation:slideUp 0.5s ease;">
+      <div style="font-size:48px; margin-bottom:16px;">🌸</div>
+      <h2 style="font-size:24px; font-weight:700; color:#9b30d9; margin-bottom:8px;">Welcome to Angela's Anime Universe!</h2>
+      <p style="font-size:14px; color:#888; line-height:1.7; margin-bottom:8px;">A fan site built by Angela — from scratch! 🎉</p>
+      <p style="font-size:13px; color:#aaa; margin-bottom:24px;">Explore fan pages, take quizzes, rate anime, vote for your favorites and leave a message!</p>
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-bottom:20px;">
+        <span style="background:#f0d6ff; color:#9b30d9; padding:4px 12px; border-radius:20px; font-size:12px; font-weight:700;">18 fan pages 📚</span>
+        <span style="background:#f0d6ff; color:#9b30d9; padding:4px 12px; border-radius:20px; font-size:12px; font-weight:700;">17 anime ⭐</span>
+        <span style="background:#f0d6ff; color:#9b30d9; padding:4px 12px; border-radius:20px; font-size:12px; font-weight:700;">10+ quizzes 🎮</span>
+      </div>
+      <button onclick="closeWelcome()" style="background:#9b30d9; color:#fff; border:none; border-radius:12px; padding:12px 32px; font-size:15px; font-family:'Nunito',Arial,sans-serif; font-weight:700; cursor:pointer; width:100%;">Let's go! 🚀</button>
+      <p style="font-size:11px; color:#ccc; margin-top:12px;">You won't see this again 🌸</p>
+    </div>
+  </div>
+
+  <script>
+    function closeWelcome() {
+      document.getElementById('welcome-overlay').style.display = 'none';
+      localStorage.setItem('welcomed', 'true');
+    }
+    if (localStorage.getItem('welcomed')) {
+      document.getElementById('welcome-overlay').style.display = 'none';
+    } else {
+      document.getElementById('welcome-overlay').style.display = 'flex';
+    }
+  </script>
+
+  <!-- ANNOUNCEMENT BANNER -->
+  <div id="site-banner" style="position:fixed; top:0; left:0; width:100%; background:linear-gradient(90deg,#9b30d9,#cc44aa,#e040fb,#cc44aa,#9b30d9); background-size:300%; animation:bannerShimmer 4s infinite linear; color:white; text-align:center; font-family:'Nunito',Arial,sans-serif; font-size:13px; font-weight:700; padding:8px 48px; z-index:99998; letter-spacing:0.05em;">
+    <span id="banner-text">🌸 Welcome to Angela's Anime Universe — explore, vote, quiz and discover! 🌸</span>
+    <button onclick="document.getElementById('site-banner').style.display='none'; document.body.style.paddingTop='0';" style="position:absolute; right:12px; top:50%; transform:translateY(-50%); background:transparent; border:none; color:white; font-size:16px; cursor:pointer;">✕</button>
+  </div>
+
+  <!-- BACK TO TOP -->
+  <button id="top-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})" style="position:fixed; bottom:28px; right:28px; background:#9b30d9; color:white; border:none; border-radius:50%; width:48px; height:48px; font-size:20px; cursor:pointer; display:none; box-shadow:0 4px 16px rgba(155,48,217,0.3); z-index:999;">↑</button>
+
+  <!-- RANDOM ANIME BUTTON -->
+  <div style="position:fixed; bottom:28px; left:28px; z-index:998;">
+    <button onclick="randomAnime()" style="background:#9b30d9; color:white; border:none; border-radius:50px; padding:12px 20px; font-size:14px; font-family:'Nunito',Arial,sans-serif; font-weight:700; cursor:pointer; box-shadow:0 4px 16px rgba(155,48,217,0.3);">🎲 Random Anime</button>
+  </div>
+
+  <!-- RANDOM ANIME POPUP -->
+  <div id="random-popup" style="position:fixed; bottom:80px; left:28px; background:white; border:2px solid #f0d6ff; border-radius:20px; padding:20px; max-width:280px; z-index:997; display:none; box-shadow:0 8px 32px rgba(155,48,217,0.15); font-family:'Nunito',Arial,sans-serif;">
+    <p style="font-size:12px; color:#aaa; margin-bottom:6px;">🎲 Watch this next!</p>
+    <p style="font-size:18px; font-weight:700; color:#9b30d9; margin-bottom:6px;" id="random-title"></p>
+    <p style="font-size:13px; color:#888; line-height:1.5;" id="random-desc"></p>
+    <button onclick="document.getElementById('random-popup').style.display='none'" style="margin-top:12px; background:transparent; border:1px solid #f0d6ff; border-radius:8px; padding:4px 12px; font-size:12px; font-family:'Nunito',Arial,sans-serif; cursor:pointer; color:#888;">Close</button>
+  </div>
+
+  <!-- QUOTE BUBBLE -->
+  <div id="quote-bubble" style="position:fixed; bottom:90px; right:24px; background:rgba(255,255,255,0.95); border:2px solid #f0d6ff; border-radius:20px 20px 20px 4px; padding:12px 16px; max-width:260px; z-index:998; box-shadow:0 4px 20px rgba(155,48,217,0.15); font-family:'Nunito',Arial,sans-serif; transition:opacity 0.5s ease;">
+    <p id="quote-text" style="font-size:13px; color:#1a1a2e; line-height:1.5; font-style:italic; margin:0 0 6px;"></p>
+    <p id="quote-author" style="font-size:11px; color:#9b30d9; font-weight:700; margin:0;"></p>
+  </div>
+
+  <!-- DAILY FACT WIDGET -->
+  <div id="fact-widget" style="position:fixed; top:80px; left:24px; background:rgba(255,255,255,0.97); border:2px solid #f0d6ff; border-radius:16px; padding:12px 14px; z-index:997; font-family:'Nunito',Arial,sans-serif; box-shadow:0 4px 20px rgba(155,48,217,0.15); max-width:240px; cursor:grab; user-select:none;">
+    <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+      <span style="font-size:20px;">🧠</span>
+      <div style="flex:1;">
+        <p style="font-size:10px; color:#aaa; margin:0; font-weight:700; letter-spacing:0.05em;">ANIME FACT OF THE DAY</p>
+        <p style="font-size:10px; color:#cc88ff; margin:0; font-weight:600;" id="fact-date"></p>
+      </div>
+      <button onclick="document.getElementById('fact-widget').style.display='none'" style="background:transparent; border:none; cursor:pointer; font-size:14px; color:#aaa; padding:0;">✕</button>
+    </div>
+    <p id="fact-text" style="font-size:13px; color:#1a1a2e; margin:0 0 8px; line-height:1.6; font-style:italic;"></p>
+    <p id="fact-source" style="font-size:11px; color:#9b30d9; margin:0; font-weight:700;"></p>
+    <button onclick="nextFact()" style="margin-top:10px; background:#f0d6ff; border:none; border-radius:8px; padding:5px 12px; font-size:12px; cursor:pointer; font-family:'Nunito',Arial,sans-serif; font-weight:700; color:#9b30d9; width:100%;">another fact 🧠</button>
+  </div>
+
+  <!-- TOOLTIP -->
+  <div id="tooltip" style="position:fixed; background:#1a1a2e; color:white; padding:8px 14px; border-radius:10px; font-size:13px; font-family:'Nunito',Arial,sans-serif; pointer-events:none; z-index:9998; display:none; max-width:200px; line-height:1.5; box-shadow:0 4px 16px rgba(0,0,0,0.2);"></div>
+
+  <!-- EASTER EGG ELEMENTS -->
+  <div id="easter-overlay" style="position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:99990; display:none;"></div>
+  <div id="easter-msg" style="position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); background:rgba(0,0,0,0.85); color:white; border-radius:20px; padding:24px 32px; text-align:center; z-index:99991; display:none; font-family:'Nunito',Arial,sans-serif; max-width:340px; width:90%; box-shadow:0 0 40px rgba(155,48,217,0.5);">
+    <p id="easter-emoji" style="font-size:48px; margin-bottom:12px;"></p>
+    <p id="easter-title" style="font-size:20px; font-weight:700; margin-bottom:8px; color:#9b30d9;"></p>
+    <p id="easter-text" style="font-size:14px; color:#aaa; line-height:1.6; margin-bottom:16px;"></p>
+    <p style="font-size:11px; color:#555;">🥚 Secret code unlocked!</p>
+  </div>
+  <div id="easter-canvas-wrap" style="position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:99989; display:none;">
+    <canvas id="easter-canvas"></canvas>
+  </div>
+
+  <nav>
+    <span class="nav-logo">🌸 Angela's Anime Universe</span>
+    <a href="animeuniverse.html" class="active">Home 🏠</a>
+    <a href="ranking.html">Rank the best anime 🏆</a>
+    <a href="watchedlist.html">My Watched List 📺</a>
+    <a href="demonslayer.html">Demon Slayer 🗡️</a>
+    <a href="haikyu.html">Haikyuu!! 🏐</a>
+    <a href="toiletboundhanakokun.html">Toilet-bound Hanako-kun 👻</a>
+    <a href="naruto.html">Naruto 🍥</a>
+    <a href="attackontitans.html">Attack on Titan ⚔️</a>
+    <a href="oshinoko.html">Oshi no Ko ⭐</a>
+    <a href="bluelock.html">Blue Lock ⚽</a>
+    <a href="frieren.html">Frieren 🌿</a>
+    <a href="hunterxhunter.html">Hunter x Hunter 🎴</a>
+    <a href="sololeveling.html">Solo Leveling ⚡</a>
+    <a href="jujutsukaisen.html">Jujutsu Kaisen 💥</a>
+       <a href="deathnote.html">Death Note 📓</a>
+    <a href="spyxfamily.html">Spy x Family 👨‍👩‍👧</a>
+    <a href="fullmetalalchemist.html">Fullmetal Alchemist ⚗️</a>
+     <a href="myheroacademia.html">My Hero Academia 💪</a>
+    <a href="dragonball.html">Dragon Ball 🐉</a>
+    <a href="onepiece.html">One Piece 🏴‍☠️</a>
+  </nav>
+
+  <div class="page">
+
+    <div class="hero-banner">
+      <div style="position:absolute; bottom:0; left:0; width:100%; height:100%; pointer-events:none; overflow:hidden;">
+        <div style="position:absolute; bottom:0; left:40px; font-size:120px; opacity:0.08; animation:silhouetteFloat 4s infinite ease-in-out; filter:blur(1px); user-select:none;">🗡️</div>
+        <div style="position:absolute; bottom:0; right:40px; font-size:100px; opacity:0.08; animation:silhouetteFloat 5s infinite ease-in-out reverse; filter:blur(1px); user-select:none;">⚽</div>
+        <div style="position:absolute; bottom:-20px; left:50%; transform:translateX(-50%); font-size:180px; opacity:0.05; animation:silhouetteFloat 6s infinite ease-in-out; filter:blur(2px); user-select:none;">🌸</div>
+        <div style="position:absolute; top:10px; left:20%; font-size:60px; opacity:0.06; animation:silhouetteFloat 3s infinite ease-in-out; user-select:none;">⚔️</div>
+        <div style="position:absolute; top:10px; right:20%; font-size:60px; opacity:0.06; animation:silhouetteFloat 3.5s infinite ease-in-out reverse; user-select:none;">🎴</div>
+      </div>
+      <div style="position:relative; z-index:1;">
+        <div class="sparkles">✨ 🌸 ✨ 🌸 ✨</div>
+        <h1>Angela's Anime Universe 🌸</h1>
+        <p style="color:#aaa; font-size:14px; margin-top:8px;">Fan pages, quizzes, rankings and more — all handmade by Angela ✨</p>
+        <div id="typing-text"></div>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-box"><p class="stat-value" id="stat-pages">0</p><p class="stat-label">FAN PAGES 📚</p></div>
+      <div class="stat-box"><p class="stat-value" id="stat-anime">0</p><p class="stat-label">ANIME ⭐</p></div>
+      <div class="stat-box"><p class="stat-value" id="stat-quizzes">0</p><p class="stat-label">QUIZZES 🎮</p></div>
+      <div class="stat-box"><p class="stat-value" id="stat-characters">0</p><p class="stat-label">CHARACTERS 🌸</p></div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="section-header">
+      <img src="https://i.pinimg.com/originals/6a/0b/59/6a0b592a8f4939e0923f9fbd2cd059f7.png" alt="Muichiro">
+      <div class="section-header-text">
+        <h2>My Top Anime 🌸</h2>
+        <p>17 shows that changed everything — rate them!</p>
+      </div>
+      <img src="https://th.bing.com/th/id/R.849d471ea451e953782fedbc30b790ce?rik=lQflY6SpuvMObw&riu=http%3a%2f%2fpluspng.com%2fimg-png%2fpng-naruto-naruto-with-coat-png-655.png&ehk=eBRgKIXxJYzc0rLKv79VU7rkFT8qEaLWn39AISienqU%3d&risl=&pid=ImgRaw&r=0" alt="Naruto">
+    </div>
+
+    <input type="text" id="search-bar" placeholder="Search anime..." oninput="searchAnime()" style="width:100%; padding:12px 20px; font-size:16px; font-family:'Nunito',Arial,sans-serif; border:2px solid #f0d6ff; border-radius:50px; outline:none; margin-bottom:24px; color:#1a1a2e; background:#ffffff; box-sizing:border-box;"/>
+    <p id="no-results" style="display:none; color:#aaa; font-size:14px; margin-bottom:16px;">No anime found. Try a different search! 🌸</p>
+
+    <div class="cards-grid">
+      <div class="card"><p class="card-num">01</p><p class="card-title">Demon Slayer</p><p class="card-desc">Stunning fights, a demon sister, and a brother who never gives up.</p><a href="demonslayer.html" class="card-link">Visit fan page →</a><div class="stars" data-anime="demon-slayer"><span class="star" onclick="rate('demon-slayer',1)">★</span><span class="star" onclick="rate('demon-slayer',2)">★</span><span class="star" onclick="rate('demon-slayer',3)">★</span><span class="star" onclick="rate('demon-slayer',4)">★</span><span class="star" onclick="rate('demon-slayer',5)">★</span></div><p class="rating-label" id="label-demon-slayer">Not rated yet</p></div>
+      <div class="card"><p class="card-num">02</p><p class="card-title">Haikyuu!!</p><p class="card-desc">A short kid proves everyone wrong one volleyball match at a time.</p><a href="haikyu.html" class="card-link">Visit fan page →</a><div class="stars" data-anime="haikyu"><span class="star" onclick="rate('haikyu',1)">★</span><span class="star" onclick="rate('haikyu',2)">★</span><span class="star" onclick="rate('haikyu',3)">★</span><span class="star" onclick="rate('haikyu',4)">★</span><span class="star" onclick="rate('haikyu',5)">★</span></div><p class="rating-label" id="label-haikyu">Not rated yet</p></div>
+      <div class="card"><p class="card-num">03</p><p class="card-title">Toilet-bound Hanako-kun</p><p class="card-desc">Ghosts, mysteries, and the most stylish bathroom spirit you'll ever meet.</p><a href="toiletboundhanakokun.html" class="card-link">Visit fan page →</a><div class="stars" data-anime="hanako"><span class="star" onclick="rate('hanako',1)">★</span><span class="star" onclick="rate('hanako',2)">★</span><span class="star" onclick="rate('hanako',3)">★</span><span class="star" onclick="rate('hanako',4)">★</span><span class="star" onclick="rate('hanako',5)">★</span></div><p class="rating-label" id="label-hanako">Not rated yet</p></div>
+      <div class="card"><p class="card-num">04</p><p class="card-title">Naruto</p><p class="card-desc">The original underdog story. A boy nobody believed in became a legend.</p><a href="naruto.html" class="card-link">Visit fan page →</a><div class="stars" data-anime="naruto"><span class="star" onclick="rate('naruto',1)">★</span><span class="star" onclick="rate('naruto',2)">★</span><span class="star" onclick="rate('naruto',3)">★</span><span class="star" onclick="rate('naruto',4)">★</span><span class="star" onclick="rate('naruto',5)">★</span></div><p class="rating-label" id="label-naruto">Not rated yet</p></div>
+      <div class="card"><p class="card-num">05</p><p class="card-title">Attack on Titan</p><p class="card-desc">Giant monsters eating people somehow becomes the most emotional story ever.</p><a href="attackontitans.html" class="card-link">Visit fan page →</a><div class="stars" data-anime="aot"><span class="star" onclick="rate('aot',1)">★</span><span class="star" onclick="rate('aot',2)">★</span><span class="star" onclick="rate('aot',3)">★</span><span class="star" onclick="rate('aot',4)">★</span><span class="star" onclick="rate('aot',5)">★</span></div><p class="rating-label" id="label-aot">Not rated yet</p></div>
+      <div class="card"><p class="card-num">06</p><p class="card-title">Oshi no Ko</p><p class="card-desc">Idols, secrets, reincarnation. Revenge is the key but the reason is love.</p><a href="oshinoko.html" class="card-link">Visit fan page →</a><div class="stars" data-anime="oshi"><span class="star" onclick="rate('oshi',1)">★</span><span class="star" onclick="rate('oshi',2)">★</span><span class="star" onclick="rate('oshi',3)">★</span><span class="star" onclick="rate('oshi',4)">★</span><span class="star" onclick="rate('oshi',5)">★</span></div><p class="rating-label" id="label-oshi">Not rated yet</p></div>
+      <div class="card"><p class="card-num">07</p><p class="card-title">Blue Lock</p><p class="card-desc">Only one striker will survive. Follow your ego — only one becomes number 1.</p><a href="bluelock.html" class="card-link">Visit fan page →</a><div class="stars" data-anime="bluelock"><span class="star" onclick="rate('bluelock',1)">★</span><span class="star" onclick="rate('bluelock',2)">★</span><span class="star" onclick="rate('bluelock',3)">★</span><span class="star" onclick="rate('bluelock',4)">★</span><span class="star" onclick="rate('bluelock',5)">★</span></div><p class="rating-label" id="label-bluelock">Not rated yet</p></div>
+      <div class="card"><p class="card-num">08</p><p class="card-title">Frieren</p><p class="card-desc">She watched her friends grow old. She didn't. A quiet story about time and loss.</p><a href="frieren.html" class="card-link">Visit fan page →</a><div class="stars" data-anime="frieren"><span class="star" onclick="rate('frieren',1)">★</span><span class="star" onclick="rate('frieren',2)">★</span><span class="star" onclick="rate('frieren',3)">★</span><span class="star" onclick="rate('frieren',4)">★</span><span class="star" onclick="rate('frieren',5)">★</span></div><p class="rating-label" id="label-frieren">Not rated yet</p></div>
+      <div class="card"><p class="card-num">09</p><p class="card-title">Solo Leveling</p><p class="card-desc">The weakest hunter woke up as something else. A glow-up nobody saw coming.</p><a href="sololeveling.html" class="card-link">Visit fan page →</a><div class="stars" data-anime="solo"><span class="star" onclick="rate('solo',1)">★</span><span class="star" onclick="rate('solo',2)">★</span><span class="star" onclick="rate('solo',3)">★</span><span class="star" onclick="rate('solo',4)">★</span><span class="star" onclick="rate('solo',5)">★</span></div><p class="rating-label" id="label-solo">Not rated yet</p></div>
+      <div class="card"><p class="card-num">10</p><p class="card-title">Hunter x Hunter</p><p class="card-desc">A boy smiles. That's when you should be scared.</p><a href="hunterxhunter.html" class="card-link">Visit fan page →</a><div class="stars" data-anime="hxh"><span class="star" onclick="rate('hxh',1)">★</span><span class="star" onclick="rate('hxh',2)">★</span><span class="star" onclick="rate('hxh',3)">★</span><span class="star" onclick="rate('hxh',4)">★</span><span class="star" onclick="rate('hxh',5)">★</span></div><p class="rating-label" id="label-hxh">Not rated yet</p></div>
+      <div class="card"><p class="card-num">11</p><p class="card-title">Jujutsu Kaisen</p><p class="card-desc">He swallowed a finger and nothing was ever normal again.</p><a href="jujutsukaisen.html" class="card-link">Visit fan page →</a><div class="stars" data-anime="jjk"><span class="star" onclick="rate('jjk',1)">★</span><span class="star" onclick="rate('jjk',2)">★</span><span class="star" onclick="rate('jjk',3)">★</span><span class="star" onclick="rate('jjk',4)">★</span><span class="star" onclick="rate('jjk',5)">★</span></div><p class="rating-label" id="label-jjk">Not rated yet</p></div>
+      <div class="card"><p class="card-num">12</p><p class="card-title">Death Note</p><p class="card-desc">A notebook fell from the sky. The ultimate game of cat and mouse.</p><a href="deathnote.html" class="card-link">Visit fan page →</a><div class="stars" data-anime="deathnote"><span class="star" onclick="rate('deathnote',1)">★</span><span class="star" onclick="rate('deathnote',2)">★</span><span class="star" onclick="rate('deathnote',3)">★</span><span class="star" onclick="rate('deathnote',4)">★</span><span class="star" onclick="rate('deathnote',5)">★</span></div><p class="rating-label" id="label-deathnote">Not rated yet</p></div>
+      <div class="card"><p class="card-num">13</p><p class="card-title">Spy x Family</p><p class="card-desc">A spy, an assassin and a mind-reader walk into a family.</p><a href="spyfamily.html" class="card-link">Visit fan page →</a><div class="stars" data-anime="spyfamily"><span class="star" onclick="rate('spyfamily',1)">★</span><span class="star" onclick="rate('spyfamily',2)">★</span><span class="star" onclick="rate('spyfamily',3)">★</span><span class="star" onclick="rate('spyfamily',4)">★</span><span class="star" onclick="rate('spyfamily',5)">★</span></div><p class="rating-label" id="label-spyfamily">Not rated yet</p></div>
+      <div class="card"><p class="card-num">14</p><p class="card-title">Fullmetal Alchemist</p><p class="card-desc">They wanted their mom back. It cost them everything.</p><a href="fullmetalalchemist.html" class="card-link"s>Visit fan page →</a><div class="stars" data-anime="fma"><span class="star" onclick="rate('fma',1)">★</span><span class="star" onclick="rate('fma',2)">★</span><span class="star" onclick="rate('fma',3)">★</span><span class="star" onclick="rate('fma',4)">★</span><span class="star" onclick="rate('fma',5)">★</span></div><p class="rating-label" id="label-fma">Not rated yet</p></div>
+      <div class="card"><p class="card-num">15</p><p class="card-title">My Hero Academia</p><p class="card-desc">Born without powers in a world full of them.</p><a href="myheroacademia.html" class="card-link"s>Visit fan page →</a><div class="stars" data-anime="mha"><span class="star" onclick="rate('mha',1)">★</span><span class="star" onclick="rate('mha',2)">★</span><span class="star" onclick="rate('mha',3)">★</span><span class="star" onclick="rate('mha',4)">★</span><span class="star" onclick="rate('mha',5)">★</span></div><p class="rating-label" id="label-mha">Not rated yet</p></div>
+      <div class="card"><p class="card-num">16</p><p class="card-title">One Piece</p><p class="card-desc">One treasure. Infinite ocean. Zero giving up.</p><a href="onepiece.html" class="card-link">Visit fan page →</a><div class="stars" data-anime="onepiece"><span class="star" onclick="rate('onepiece',1)">★</span><span class="star" onclick="rate('onepiece',2)">★</span><span class="star" onclick="rate('onepiece',3)">★</span><span class="star" onclick="rate('onepiece',4)">★</span><span class="star" onclick="rate('onepiece',5)">★</span></div><p class="rating-label" id="label-onepiece">Not rated yet</p></div>
+      <div class="card"><p class="card-num">17</p><p class="card-title">Dragon Ball</p><p class="card-desc">It started with a tail and a flying cloud. The grandfather of all anime.</p><a href="dragonball.html" class="card-link">Visit fan page →</a><div class="stars" data-anime="dragonball"><span class="star" onclick="rate('dragonball',1)">★</span><span class="star" onclick="rate('dragonball',2)">★</span><span class="star" onclick="rate('dragonball',3)">★</span><span class="star" onclick="rate('dragonball',4)">★</span><span class="star" onclick="rate('dragonball',5)">★</span></div><p class="rating-label" id="label-dragonball">Not rated yet</p></div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="section-header">
+      <img src="https://th.bing.com/th/id/R.4b12912217dafe69b031c28630b10544?rik=T5tbGCTQqLkn0w&pid=ImgRaw&r=0" alt="Killua">
+      <div class="section-header-text">
+        <h2>Guess the Anime Quiz 🎮</h2>
+        <p>17 clues — how many can you get?</p>
+      </div>
+      <img src="https://th.bing.com/th/id/R.a3075527d447694619b9b7881fc41731?rik=xzM6wkU6PM4Gnw&pid=ImgRaw&r=0" alt="Eren">
+    </div>
+
+    <div class="quiz-box">
+      <div id="progress-bar-bg"><div id="progress-bar-fill" style="width:0%"></div></div>
+      <p id="question-label"></p>
+      <p id="clue"></p>
+      <div id="options"></div>
+      <p id="feedback"></p>
+      <p id="score-display"></p>
+      <button id="next-btn" onclick="nextQuestion()">Next question</button>
+      <div id="end-box">
+        <div id="end-score"></div>
+        <p id="end-msg"></p>
+        <button id="restart-btn" onclick="restartQuiz()">Play again</button>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <p class="section-title">Comment Section 💬 — Leave a Message!</p>
+    <div style="background:#ffffff; border:1px solid #f0d6ff; border-radius:20px; padding:28px; margin-bottom:16px;">
+      <div style="margin-bottom:24px;">
+        <input id="gb-name" type="text" placeholder="Your name..." maxlength="30" style="width:100%; padding:10px 16px; font-size:14px; font-family:'Nunito',Arial,sans-serif; border:2px solid #f0d6ff; border-radius:12px; outline:none; margin-bottom:10px; color:#1a1a2e; background:#fdf6ff; box-sizing:border-box;"/>
+        <textarea id="gb-message" placeholder="Leave a message... 🌸" maxlength="150" rows="3" style="width:100%; padding:10px 16px; font-size:14px; font-family:'Nunito',Arial,sans-serif; border:2px solid #f0d6ff; border-radius:12px; outline:none; margin-bottom:10px; color:#1a1a2e; background:#fdf6ff; box-sizing:border-box; resize:none;"></textarea>
+        <div style="margin-bottom:12px;">
+          <p style="font-size:12px; color:#aaa; margin-bottom:6px; font-weight:600;">Pick an emoji:</p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <span class="emoji-pick" onclick="pickEmoji(this)" style="font-size:20px; cursor:pointer; padding:4px; border-radius:8px; border:2px solid transparent;">🌸</span>
+            <span class="emoji-pick" onclick="pickEmoji(this)" style="font-size:20px; cursor:pointer; padding:4px; border-radius:8px; border:2px solid transparent;">⚔️</span>
+            <span class="emoji-pick" onclick="pickEmoji(this)" style="font-size:20px; cursor:pointer; padding:4px; border-radius:8px; border:2px solid transparent;">🏐</span>
+            <span class="emoji-pick" onclick="pickEmoji(this)" style="font-size:20px; cursor:pointer; padding:4px; border-radius:8px; border:2px solid transparent;">👻</span>
+            <span class="emoji-pick" onclick="pickEmoji(this)" style="font-size:20px; cursor:pointer; padding:4px; border-radius:8px; border:2px solid transparent;">🍥</span>
+            <span class="emoji-pick" onclick="pickEmoji(this)" style="font-size:20px; cursor:pointer; padding:4px; border-radius:8px; border:2px solid transparent;">🌿</span>
+            <span class="emoji-pick" onclick="pickEmoji(this)" style="font-size:20px; cursor:pointer; padding:4px; border-radius:8px; border:2px solid transparent;">⚽</span>
+            <span class="emoji-pick" onclick="pickEmoji(this)" style="font-size:20px; cursor:pointer; padding:4px; border-radius:8px; border:2px solid transparent;">⭐</span>
+            <span class="emoji-pick" onclick="pickEmoji(this)" style="font-size:20px; cursor:pointer; padding:4px; border-radius:8px; border:2px solid transparent;">🎴</span>
+            <span class="emoji-pick" onclick="pickEmoji(this)" style="font-size:20px; cursor:pointer; padding:4px; border-radius:8px; border:2px solid transparent;">💜</span>
+            <span class="emoji-pick" onclick="pickEmoji(this)" style="font-size:20px; cursor:pointer; padding:4px; border-radius:8px; border:2px solid transparent;">🔥</span>
+            <span class="emoji-pick" onclick="pickEmoji(this)" style="font-size:20px; cursor:pointer; padding:4px; border-radius:8px; border:2px solid transparent;">😭</span>
+          </div>
+        </div>
+        <button onclick="submitMessage()" style="background:#9b30d9; color:#fff; border:none; border-radius:12px; padding:10px 24px; font-size:14px; font-family:'Nunito',Arial,sans-serif; font-weight:700; cursor:pointer;">Leave message 💬</button>
+        <p id="gb-error" style="font-size:13px; color:#e53935; margin-top:8px; display:none;">Please enter your name and a message!</p>
+        <p id="gb-success" style="font-size:13px; color:#2e7d32; margin-top:8px; display:none;">Message posted! 🌸</p>
+      </div>
+      <p style="font-size:13px; color:#aaa; margin-bottom:12px;">Messages are shared with all visitors 🌸</p>
+      <p id="gb-loading" style="font-size:13px; color:#aaa; text-align:center; padding:20px;">Loading messages... 🌸</p>
+      <div id="gb-messages"></div>
+      <p id="gb-empty" style="font-size:14px; color:#aaa; font-style:italic; text-align:center; display:none;">No messages yet — be the first! 🌸</p>
+    </div>
+
+  </div>
+
+  <p class="footer">Made with HTML, CSS and JavaScript by Angela 🌸</p>
+
+  <script>
+    // BACK TO TOP
+    window.addEventListener('scroll', function() {
+      document.getElementById('top-btn').style.display = window.scrollY > 300 ? 'block' : 'none';
+    });
+
+    // PARALLAX
+    window.addEventListener('scroll', function() {
+      document.body.style.backgroundPositionY = -(window.scrollY * 0.3) + 'px';
+    });
+
+    // BANNER
+    const bannerMessages = [
+      '🌸 Welcome to Angela\'s Anime Universe — explore, vote, quiz and discover! 🌸',
+      '⚔️ Demon Slayer fan page is live! Visit now →',
+      '🏆 Vote for your favorite anime on the Ranking page!',
+      '⭐ Rate your favorite anime on the home page!',
+      '🌿 Frieren timeline is live! 1000 years of story →',
+      '⚽ Blue Lock page is live — find out which team you\'re on!',
+      '⚡ Solo Leveling is live — beat the Shadow Extraction challenge!',
+      '💥 Jujutsu Kaisen is live — find all 20 cursed fingers!',
+      '🌸 Spy x Family is live — test your telepathy!',
+      '📓 Death Note is live — write a name and survive Kira!',
+      '🐉 Dragon Ball is live — order the Saiyan transformations!',
+      '🏴‍☠️ One Piece is live — build your pirate crew!',
+    ];
+    let bannerIndex = 0;
+    setInterval(function() {
+      bannerIndex = (bannerIndex + 1) % bannerMessages.length;
+      document.getElementById('banner-text').textContent = bannerMessages[bannerIndex];
+    }, 4000);
+
+    // QUOTE BUBBLE
+    const allQuotes = [
+      { text: '"Hard work is worthless for those that don\'t believe in themselves."', author: '— Naruto Uzumaki 🍥' },
+      { text: '"If you don\'t take risks, you can\'t create a future!"', author: '— Monkey D. Luffy 🏴‍☠️' },
+      { text: '"The world is cruel, but also very beautiful."', author: '— Mikasa Ackerman ⚔️' },
+      { text: '"Power comes in response to a need, not a desire."', author: '— Goku 🐉' },
+      { text: '"Whether you win or lose, looking back and learning is part of life."', author: '— All Might 💪' },
+      { text: '"No matter how many people you lose, you have no choice but to go on living."', author: '— Tanjiro Kamado 🗡️' },
+      { text: '"Today you are the defeated. But what will you become tomorrow?"', author: '— Kageyama Tobio 🏐' },
+      { text: '"A lesson without pain is meaningless."', author: '— Edward Elric ⚗️' },
+      { text: '"You should enjoy the little detours."', author: '— Ging Freecss 🎴' },
+      { text: '"If you win, you live. If you lose, you die. If you don\'t fight, you can\'t win."', author: '— Eren Yeager ⚔️' },
+      { text: '"I am justice!"', author: '— Light Yagami 📓' },
+      { text: '"The world isn\'t perfect. But it\'s there for us, doing the best it can."', author: '— Roy Mustang ⚗️' },
+      { text: '"Talent blooms when you nurture it, but instinct is something you polish."', author: '— Jinpachi Ego ⚽' },
+    ];
+    let quoteIndex = Math.floor(Math.random() * allQuotes.length);
+    function showQuote() {
+      const bubble = document.getElementById('quote-bubble');
+      bubble.style.opacity = '0';
+      setTimeout(function() {
+        quoteIndex = (quoteIndex + 1) % allQuotes.length;
+        document.getElementById('quote-text').textContent = allQuotes[quoteIndex].text;
+        document.getElementById('quote-author').textContent = allQuotes[quoteIndex].author;
+        bubble.style.opacity = '1';
+      }, 500);
+    }
+    document.getElementById('quote-text').textContent = allQuotes[quoteIndex].text;
+    document.getElementById('quote-author').textContent = allQuotes[quoteIndex].author;
+    setInterval(showQuote, 6000);
+
+    // DAILY FACT
+    const facts = [
+      { text: "Demon Slayer's Mugen Train arc became the highest-grossing anime film of all time, earning over $500 million worldwide.", source: "— Demon Slayer 🗡️" },
+      { text: "Haikyuu!! was so popular that real volleyball club memberships in Japan increased significantly after it aired.", source: "— Haikyuu!! 🏐" },
+      { text: "Naruto ran for 15 years straight — from 2002 to 2017 including Shippuden.", source: "— Naruto 🍥" },
+      { text: "Attack on Titan's final chapter was so controversial that fans sent a plane with a protest banner over the studio.", source: "— Attack on Titan ⚔️" },
+      { text: "The author of Blue Lock based the ego philosophy on real sports psychology research.", source: "— Blue Lock ⚽" },
+      { text: "Frieren won Anime of the Year at the Crunchyroll Anime Awards 2024.", source: "— Frieren 🌿" },
+      { text: "Oshi no Ko's opening 'IDOL' by YOASOBI became the first Japanese song to top the Billboard Global chart.", source: "— Oshi no Ko ⭐" },
+      { text: "Hunter x Hunter has been on hiatus so many times that fans created a website counting the days since the last chapter.", source: "— Hunter x Hunter 🎴" },
+      { text: "Toilet-bound Hanako-kun's art style was designed to look like a moving storybook illustration.", source: "— Hanako-kun 👻" },
+      { text: "One Piece has been running since 1997 and is the best-selling manga series of all time with over 516 million copies.", source: "— One Piece 🏴‍☠️" },
+      { text: "Death Note was so popular that some schools in China banned it because students were making their own Death Notes.", source: "— Death Note 📓" },
+      { text: "Fullmetal Alchemist Brotherhood is still ranked #1 on MyAnimeList — held that spot for over 10 years.", source: "— Fullmetal Alchemist ⚗️" },
+      { text: "Jujutsu Kaisen's author Gege Akutami writes the manga completely alone with no assistants — extremely rare.", source: "— Jujutsu Kaisen 💥" },
+      { text: "Spy x Family's Anya became one of the most popular anime characters ever despite having no lines in the first chapter.", source: "— Spy x Family 🌸" },
+      { text: "Dragon Ball's Goku was inspired by the classic Chinese novel Journey to the West — specifically the Monkey King.", source: "— Dragon Ball 🐉" },
+      { text: "My Hero Academia's author originally designed Deku to be a frog-based hero before switching to the current design.", source: "— My Hero Academia 💪" },
+      { text: "Solo Leveling was originally a Korean web novel before becoming a manhwa — one of the most read web novels ever.", source: "— Solo Leveling ⚡" },
+      { text: "The word 'anime' is simply the Japanese abbreviation of 'animation' — in Japan it refers to ALL animation.", source: "— Fun Fact 🌸" },
+      { text: "Akira (1988) is often credited as the anime that introduced Japanese animation to Western audiences on a massive scale.", source: "— Anime History 🎌" },
+      { text: "Frieren's story takes place over 1000 years but the manga only started in 2020 — yet it already feels timeless.", source: "— Frieren 🌿" },
+    ];
+    const dayOfYear = Math.floor((new Date() - new Date(new Date().getFullYear(), 0, 0)) / 86400000);
+    let factIndex = dayOfYear % facts.length;
+    function showFact() { document.getElementById('fact-text').textContent = facts[factIndex].text; document.getElementById('fact-source').textContent = facts[factIndex].source; }
+    function nextFact() { factIndex = (factIndex + 1) % facts.length; showFact(); }
+    document.getElementById('fact-date').textContent = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric' });
+    showFact();
+    const factWidget = document.getElementById('fact-widget');
+    let fIsDragging = false, fStartX, fStartY, fStartLeft, fStartTop;
+    factWidget.addEventListener('mousedown', function(e) {
+      if (['BUTTON','A'].includes(e.target.tagName)) return;
+      fIsDragging = true; fStartX = e.clientX; fStartY = e.clientY;
+      fStartLeft = factWidget.offsetLeft; fStartTop = factWidget.offsetTop;
+      factWidget.style.cursor = 'grabbing'; e.preventDefault();
+    });
+    document.addEventListener('mousemove', function(e) {
+      if (!fIsDragging) return;
+      factWidget.style.left = Math.max(0, Math.min(window.innerWidth - factWidget.offsetWidth, fStartLeft + e.clientX - fStartX)) + 'px';
+      factWidget.style.top = Math.max(0, Math.min(window.innerHeight - factWidget.offsetHeight, fStartTop + e.clientY - fStartY)) + 'px';
+      factWidget.style.right = 'auto'; factWidget.style.bottom = 'auto';
+    });
+    document.addEventListener('mouseup', function() { fIsDragging = false; factWidget.style.cursor = 'grab'; });
+
+    // RANDOM ANIME
+    const animeList = [
+      { title: "Demon Slayer", desc: "Stunning fights, a demon sister, and a brother who never gives up." },
+      { title: "Haikyuu!!", desc: "A short kid proves everyone wrong one volleyball match at a time." },
+      { title: "Toilet-bound Hanako-kun", desc: "Ghosts, mysteries, and the most stylish bathroom spirit." },
+      { title: "Naruto", desc: "A nobody who became a legend by never giving up." },
+      { title: "Attack on Titan", desc: "Giant monsters eating people becomes the most emotional story ever." },
+      { title: "Oshi no Ko", desc: "Idols, secrets, reincarnation. Not what it looks like at first." },
+      { title: "Blue Lock", desc: "Only one striker will survive the experiment. Follow your ego." },
+      { title: "Frieren", desc: "She watched her friends grow old. She didn't." },
+      { title: "Solo Leveling", desc: "The weakest hunter woke up as something else." },
+      { title: "Hunter x Hunter", desc: "A boy smiles. That's when you should be scared." },
+      { title: "Jujutsu Kaisen", desc: "He swallowed a finger and nothing was ever normal again." },
+      { title: "Death Note", desc: "A notebook fell from the sky. The ultimate game of cat and mouse." },
+      { title: "Spy x Family", desc: "A spy, an assassin and a mind-reader walk into a family." },
+      { title: "Fullmetal Alchemist", desc: "They wanted their mom back. It cost them everything." },
+      { title: "My Hero Academia", desc: "Born without powers in a world full of them." },
+      { title: "One Piece", desc: "One treasure. Infinite ocean. Zero giving up." },
+      { title: "Dragon Ball", desc: "It started with a tail and a flying cloud." },
+    ];
+    let lastRandom = -1;
+    function randomAnime() {
+      let index;
+      do { index = Math.floor(Math.random() * animeList.length); } while (index === lastRandom);
+      lastRandom = index;
+      document.getElementById('random-title').textContent = animeList[index].title;
+      document.getElementById('random-desc').textContent = animeList[index].desc;
+      document.getElementById('random-popup').style.display = 'block';
+    }
+
+    // TOOLTIPS
+    const tooltipData = {
+      'Demon Slayer': '🗡️ Taisho Era · Action, Supernatural',
+      'Haikyuu!!': '🏐 4 seasons · Sports, Drama',
+      'Toilet-bound Hanako-kun': '👻 12 eps · Mystery, Supernatural',
+      'Naruto': '🍥 220 eps + Shippuden · Action',
+      'Attack on Titan': '⚔️ 4 seasons · Dark Fantasy',
+      'Oshi no Ko': '⭐ Idol industry · Drama, Mystery',
+      'Blue Lock': '⚽ Soccer · Competition',
+      'Frieren': '🌿 Slow fantasy · Emotional',
+      'Solo Leveling': '⚡ Manhwa · Action, RPG',
+      'Hunter x Hunter': '🎴 148 eps · Adventure',
+      'Jujutsu Kaisen': '💥 Curses · Action',
+      'Death Note': '📓 37 eps · Thriller',
+      'Spy x Family': '🌸 Wholesome · Comedy',
+      'Fullmetal Alchemist': '⚗️ 64 eps · Emotional',
+      'My Hero Academia': '💪 Superpowers · School',
+      'One Piece': '🏴‍☠️ 1000+ eps · Epic',
+      'Dragon Ball': '🐉 Classic · Martial Arts',
+    };
+    const tooltip = document.getElementById('tooltip');
+    document.querySelectorAll('.card').forEach(function(card) {
+      card.addEventListener('mousemove', function(e) {
+        const title = card.querySelector('.card-title').textContent;
+        const tip = tooltipData[title];
+        if (!tip) return;
+        tooltip.textContent = tip;
+        tooltip.style.display = 'block';
+        tooltip.style.left = (e.clientX + 16) + 'px';
+        tooltip.style.top = (e.clientY - 10) + 'px';
+      });
+      card.addEventListener('mouseleave', function() { tooltip.style.display = 'none'; });
+    });
+
+    // ANIMATED STATS
+    function animateCounter(id, target, duration) {
+      const el = document.getElementById(id);
+      let current = 0;
+      const step = target / (duration / 16);
+      const timer = setInterval(function() {
+        current += step;
+        if (current >= target) { current = target; clearInterval(timer); }
+        el.textContent = Math.floor(current);
+      }, 16);
+    }
+    window.addEventListener('load', function() {
+      animateCounter('stat-pages', 20, 1500);
+      animateCounter('stat-anime', 17, 1500);
+      animateCounter('stat-quizzes', 14, 1500);
+      animateCounter('stat-characters', 106, 1500);
+    });
+
+    // STAR RATINGS
+    const STARS_BIN_ID = '69f9a26136566621a8282f4f';
+    const STARS_API_KEY = '$2a$10$9f6Z7luBht.Ko3cqfWYlOeWUkFxWBib77QMOiLzMIicBtXLjMu1cG';
+    const STARS_URL = 'https://api.jsonbin.io/v3/b/' + STARS_BIN_ID;
+    const animeIds = ['demon-slayer','haikyu','hanako','naruto','aot','oshi','bluelock','frieren','solo','hxh','jjk','deathnote','spyfamily','fma','mha','onepiece','dragonball'];
+    let sharedRatings = {};
+    async function loadRatings() {
+      try {
+        const res = await fetch(STARS_URL + '/latest', { headers: { 'X-Master-Key': STARS_API_KEY } });
+        const data = await res.json();
+        sharedRatings = data.record;
+      } catch(e) { sharedRatings = {}; }
+      animeIds.forEach(function(id) {
+        const myData = JSON.parse(localStorage.getItem('my-rating-' + id) || '{"myRating":0}');
+        updateStars(id, myData.myRating, sharedRatings[id] || { total: 0, count: 0 });
+      });
+    }
+    async function saveRatings() {
+      try {
+        await fetch(STARS_URL, { method: 'PUT', headers: { 'Content-Type': 'application/json', 'X-Master-Key': STARS_API_KEY }, body: JSON.stringify(sharedRatings) });
+      } catch(e) {}
+    }
+    const ratingLabels = ['','Not for me','It was okay','Pretty good!','Really good!','MASTERPIECE ⭐'];
+    async function rate(anime, stars) {
+      const myData = JSON.parse(localStorage.getItem('my-rating-' + anime) || '{"myRating":0}');
+      const prevRating = myData.myRating;
+      if (!sharedRatings[anime]) sharedRatings[anime] = { total: 0, count: 0 };
+      if (prevRating > 0) { sharedRatings[anime].total -= prevRating; sharedRatings[anime].count -= 1; }
+      sharedRatings[anime].total += stars;
+      sharedRatings[anime].count += 1;
+      localStorage.setItem('my-rating-' + anime, JSON.stringify({ myRating: stars }));
+      updateStars(anime, stars, sharedRatings[anime]);
+      await saveRatings();
+    }
+    function updateStars(anime, myRating, shared) {
+      const container = document.querySelector('.stars[data-anime="' + anime + '"]');
+      if (!container) return;
+      container.querySelectorAll('.star').forEach(function(star, i) { star.classList.toggle('filled', i < myRating); });
+      const label = document.getElementById('label-' + anime);
+      if (!label) return;
+      if (!shared || shared.count === 0) {
+        label.textContent = myRating > 0 ? 'Your rating: ' + myRating + '/5 — ' + ratingLabels[myRating] : 'Not rated yet';
+      } else {
+        const avg = (shared.total / shared.count).toFixed(1);
+        const myPart = myRating > 0 ? 'Your rating: ' + myRating + '/5 — ' + ratingLabels[myRating] + ' · ' : '';
+        label.textContent = myPart + 'Average: ' + avg + '★ (' + shared.count + ' vote' + (shared.count !== 1 ? 's' : '') + ')';
+      }
+    }
+    loadRatings();
+
+    // QUIZ
+    const questions = [
+      { clue: "A boy that mastered fire and water with a katana", answer: "Demon Slayer" },
+      { clue: "The shortest player on the court and the perfect decoy", answer: "Haikyuu!!" },
+      { clue: "He stays around the girls bathroom and knows every secret in the school", answer: "Toilet-bound Hanako-kun" },
+      { clue: "I didn't give up on my dreams, that's why I became the legend of this village", answer: "Naruto" },
+      { clue: "Everything to protect the last layers of the walls", answer: "Attack on Titan" },
+      { clue: "Stars are born and we are reborn", answer: "Oshi no Ko" },
+      { clue: "Follow your ego because only one of us will become number 1 in the world", answer: "Blue Lock" },
+      { clue: "She watched her friends grow old. She didn't.", answer: "Frieren" },
+      { clue: "The weakest hunter woke up as something else with a system", answer: "Solo Leveling" },
+      { clue: "Rock, paper, scissors is my Nen ability", answer: "Hunter x Hunter" },
+      { clue: "He swallowed a finger and nothing was ever normal again", answer: "Jujutsu Kaisen" },
+      { clue: "A notebook fell from the sky and changed everything", answer: "Death Note" },
+      { clue: "I am an orphan, adopted only because of my mind-reading powers", answer: "Spy x Family" },
+      { clue: "They wanted their mom back. It cost them everything.", answer: "Fullmetal Alchemist" },
+      { clue: "Born without powers in a world full of them", answer: "My Hero Academia" },
+      { clue: "I went on a boat to find the legendary treasure.", answer: "One Piece" },
+      { clue: "It started with a tail and a flying cloud...", answer: "Dragon Ball" },
+    ];
+    const allAnswers = questions.map(q => q.answer);
+    let shuffled = [], qCurrent = 0, qScore = 0;
+    function shuffle(arr) { return [...arr].sort(() => Math.random() - 0.5); }
+    function restartQuiz() {
+      qCurrent = 0; qScore = 0;
+      shuffled = shuffle(questions);
+      document.getElementById('end-box').style.display = 'none';
+      document.getElementById('clue').style.display = 'block';
+      document.getElementById('options').style.display = 'grid';
+      document.getElementById('feedback').style.display = 'block';
+      document.getElementById('score-display').style.display = 'block';
+      document.getElementById('next-btn').style.display = 'none';
+      loadQuestion();
+    }
+    function loadQuestion() {
+      if (qCurrent >= shuffled.length) { showEnd(); return; }
+      const q = shuffled[qCurrent];
+      document.getElementById('progress-bar-fill').style.width = Math.round((qCurrent / shuffled.length) * 100) + '%';
+      document.getElementById('question-label').textContent = 'Question ' + (qCurrent + 1) + ' of ' + shuffled.length;
+      document.getElementById('clue').textContent = '"' + q.clue + '"';
+      document.getElementById('feedback').textContent = '';
+      document.getElementById('next-btn').style.display = 'none';
+      const wrong = shuffle(allAnswers.filter(a => a !== q.answer)).slice(0, 3);
+      const opts = shuffle([q.answer, ...wrong]);
+      const container = document.getElementById('options');
+      container.innerHTML = '';
+      opts.forEach(function(opt) {
+        const btn = document.createElement('button');
+        btn.textContent = opt;
+        btn.onclick = function() { checkAnswer(opt, q.answer); };
+        container.appendChild(btn);
+      });
+    }
+    function checkAnswer(chosen, correct) {
+      document.querySelectorAll('#options button').forEach(function(b) {
+        b.disabled = true;
+        if (b.textContent === correct) b.classList.add('correct');
+        if (b.textContent === chosen && chosen !== correct) b.classList.add('wrong');
+      });
+      if (chosen === correct) { qScore++; document.getElementById('feedback').textContent = 'Correct! ✓'; document.getElementById('feedback').style.color = '#2e7d32'; }
+      else { document.getElementById('feedback').textContent = 'Not quite — it was ' + correct; document.getElementById('feedback').style.color = '#c62828'; }
+      document.getElementById('score-display').textContent = 'Score: ' + qScore + '/' + shuffled.length;
+      document.getElementById('next-btn').style.display = 'inline-block';
+      document.getElementById('next-btn').textContent = qCurrent + 1 < shuffled.length ? 'Next question' : 'See results';
+    }
+    function nextQuestion() { qCurrent++; loadQuestion(); }
+    function showEnd() {
+      document.getElementById('clue').style.display = 'none';
+      document.getElementById('options').style.display = 'none';
+      document.getElementById('feedback').style.display = 'none';
+      document.getElementById('score-display').style.display = 'none';
+      document.getElementById('next-btn').style.display = 'none';
+      document.getElementById('progress-bar-fill').style.width = '100%';
+      const pct = Math.round((qScore / shuffled.length) * 100);
+      let msg = pct === 100 ? "Perfect! You are the anime master." : pct >= 80 ? "Amazing! You really know your anime." : pct >= 60 ? "Pretty good! Keep watching." : "Keep going — more anime to discover!";
+      if (!localStorage.getItem('animequiz-best') || qScore > parseInt(localStorage.getItem('animequiz-best'))) localStorage.setItem('animequiz-best', qScore);
+      msg += ' Your best ever: ' + localStorage.getItem('animequiz-best') + '/' + questions.length;
+      document.getElementById('end-score').textContent = qScore + '/' + shuffled.length;
+      document.getElementById('end-msg').textContent = msg;
+      document.getElementById('end-box').style.display = 'block';
+    }
+    function searchAnime() {
+      const query = document.getElementById('search-bar').value.toLowerCase();
+      let visibleCount = 0;
+      document.querySelectorAll('.card').forEach(function(card) {
+        const title = card.querySelector('.card-title').textContent.toLowerCase();
+        const desc = card.querySelector('.card-desc').textContent.toLowerCase();
+        const show = title.includes(query) || desc.includes(query);
+        card.style.display = show ? 'block' : 'none';
+        if (show) visibleCount++;
+      });
+      document.getElementById('no-results').style.display = visibleCount === 0 ? 'block' : 'none';
+    }
+
+    // TYPING ANIMATION
+    const phrases = [
+      "Welcome to Angela's world 🌸",
+      "Demon Slayer fan — highly recommended ⚔️",
+      "Itachi only protected his brother 🌙",
+      "Haikyu has no limits!! 🏐",
+      "Muichiro is a brave kid 🌫️",
+      "Believe it! 🍥",
+    ];
+    let phraseIndex = 0, charIndex = 0, isDeleting = false;
+    function typePhrase() {
+      const el = document.getElementById('typing-text');
+      if (!el) return;
+      const current = phrases[phraseIndex];
+      if (!isDeleting) {
+        el.textContent = current.substring(0, charIndex + 1);
+        charIndex++;
+        if (charIndex === current.length) { isDeleting = true; setTimeout(typePhrase, 1800); return; }
+      } else {
+        el.textContent = current.substring(0, charIndex - 1);
+        charIndex--;
+        if (charIndex === 0) { isDeleting = false; phraseIndex = (phraseIndex + 1) % phrases.length; }
+      }
+      setTimeout(typePhrase, isDeleting ? 40 : 80);
+    }
+    typePhrase();
+
+    // GUESTBOOK
+    const GB_BIN_ID = '69f9a21e856a682189aa369e';
+    const GB_API_KEY = '$2a$10$9f6Z7luBht.Ko3cqfWYlOeWUkFxWBib77QMOiLzMIicBtXLjMu1cG';
+    const GB_URL = 'https://api.jsonbin.io/v3/b/' + GB_BIN_ID;
+    let selectedEmoji = '🌸';
+    function pickEmoji(el) {
+      document.querySelectorAll('.emoji-pick').forEach(function(e) { e.style.border = '2px solid transparent'; e.style.background = 'transparent'; });
+      el.style.border = '2px solid #9b30d9'; el.style.background = '#f0d6ff';
+      selectedEmoji = el.textContent;
+    }
+    async function loadMessages() {
+      try {
+        const res = await fetch(GB_URL + '/latest', { headers: { 'X-Master-Key': GB_API_KEY } });
+        const data = await res.json();
+        document.getElementById('gb-loading').style.display = 'none';
+        renderMessages(data.record.messages || []);
+      } catch(e) { document.getElementById('gb-loading').textContent = 'Could not load messages. Try refreshing! 🌸'; }
+    }
+    async function submitMessage() {
+      const name = document.getElementById('gb-name').value.trim();
+      const message = document.getElementById('gb-message').value.trim();
+      const error = document.getElementById('gb-error');
+      const success = document.getElementById('gb-success');
+      if (!name || !message) { error.style.display = 'block'; success.style.display = 'none'; return; }
+      error.style.display = 'none';
+      const now = new Date();
+      const time = now.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + ' · ' + now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+      try {
+        const res = await fetch(GB_URL + '/latest', { headers: { 'X-Master-Key': GB_API_KEY } });
+        const data = await res.json();
+        const messages = data.record.messages || [];
+        messages.unshift({ name, message, emoji: selectedEmoji, time });
+        await fetch(GB_URL, { method: 'PUT', headers: { 'Content-Type': 'application/json', 'X-Master-Key': GB_API_KEY }, body: JSON.stringify({ messages }) });
+        document.getElementById('gb-name').value = '';
+        document.getElementById('gb-message').value = '';
+        success.style.display = 'block';
+        setTimeout(function() { success.style.display = 'none'; }, 3000);
+        renderMessages(messages);
+      } catch(e) { error.textContent = 'Could not post message. Try again!'; error.style.display = 'block'; }
+    }
+    function renderMessages(messages) {
+      const container = document.getElementById('gb-messages');
+      const empty = document.getElementById('gb-empty');
+      if (!messages || messages.length === 0) { empty.style.display = 'block'; container.innerHTML = ''; return; }
+      empty.style.display = 'none';
+      container.innerHTML = '';
+      messages.forEach(function(m) {
+        const card = document.createElement('div');
+        card.className = 'gb-card';
+        card.innerHTML = '<div class="gb-header"><span class="gb-emoji">' + m.emoji + '</span><span class="gb-name">' + m.name + '</span><span class="gb-time">' + m.time + '</span></div><p class="gb-text">' + m.message + '</p>';
+        container.appendChild(card);
+      });
+    }
+    loadMessages();
+
+    // EASTER EGGS
+    let typedCode = '';
+    const easterCodes = {
+      'arise': { emoji: '👁️', title: 'ARISE.', text: 'The Shadow Monarch awakens. I alone level up.', effect: 'shadows' },
+      'believeit': { emoji: '🍥', title: 'BELIEVE IT!', text: 'Naruto Uzumaki — the boy who never gave up on his dreams!', effect: 'naruto' },
+      'muichiro': { emoji: '🌫️', title: 'Mist Breathing...', text: 'Tokito Muichiro. Gone too soon. Never forgotten.', effect: 'mist' },
+      'angela': { emoji: '🌸', title: 'Hello Angela! 🌸', text: 'You built this entire website from scratch. That\'s incredible. Be proud! 🎉', effect: 'confetti' },
+      'titansfall': { emoji: '⚔️', title: 'RUMBLING!', text: 'The walls have fallen. The titans march. Eren Yeager smiles.', effect: 'shake' },
+      'hanakosan': { emoji: '👻', title: 'Hanako-san... are you there?', text: 'He haunts the third stall. Every wish has a price.', effect: 'ghost' },
+      'bluelock': { emoji: '⚽', title: 'BLUE LOCK ACTIVATED', text: 'Ego smiles. Only the most selfish striker survives.', effect: 'football' },
+      'frieren': { emoji: '🌿', title: 'Beyond Journey\'s End...', text: 'She watched her friends grow old. She didn\'t. Time slows for Frieren.', effect: 'slow' },
+      'oshioshi': { emoji: '⭐', title: 'IDOL!', text: 'The industry is beautiful on stage. Devastating behind it.', effect: 'stars' },
+      'demonslayer': { emoji: '✨', title: 'Kimetsu No Yaiba!!!', text: 'The sun shines bright on the battlefield of the Demon Slayer.', effect: 'hype' },
+      'plusultra': { emoji: '💪', title: 'PLUS ULTRA!!!', text: 'Go beyond! Push past your limits! That\'s what it means to be a hero!', effect: 'plusultra' },
+'deathgod': { emoji: '📓', title: 'A god of the new world.', text: 'Ryuk is watching. He always was. You just didn\'t notice.', effect: 'deathgod' },
+'gojosat': { emoji: '💫', title: 'Throughout Heaven and Earth...', text: 'I alone am the honoured one. Infinity activated. Nothing touches Gojo.', effect: 'gojosat' },
+'equivalent': { emoji: '⚗️', title: 'Equivalent Exchange.', text: 'To obtain something, something of equal value must be lost. That is alchemy\'s first law.', effect: 'equivalent' },
+'pirateking': { emoji: '🏴‍☠️', title: 'I will be King of the Pirates!', text: 'Monkey D. Luffy declared it with a smile. Nobody believed him. Everyone was wrong.', effect: 'pirateking' },
+'itachi': { emoji: '🌙', title: 'Forgive me Sasuke...', text: 'He carried the weight of an entire village alone. And never once blamed anyone for it.', effect: 'itachi' },
+'saiyan': { emoji: '🐉', title: 'IT\'S OVER 9000!!!', text: 'The power level is off the charts. Vegeta crushed the scouter. Goku just smiled.', effect: 'saiyan' },
+'cursedking': { emoji: '👑', title: 'Bow before the King of Curses.', text: 'Ryomen Sukuna. 1000 years ago he was human. Now he is something the world was not prepared for.', effect: 'cursedking' },
+    };
+    document.addEventListener('keydown', function(e) {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      typedCode += e.key.toLowerCase().replace(/[^a-z]/g, '');
+      if (typedCode.length > 20) typedCode = typedCode.slice(-20);
+      Object.keys(easterCodes).forEach(function(code) {
+        if (typedCode.endsWith(code)) { triggerEaster(easterCodes[code]); typedCode = ''; }
+      });
+    });
+    function triggerEaster(egg) {
+      const msg = document.getElementById('easter-msg');
+      document.getElementById('easter-emoji').textContent = egg.emoji;
+      document.getElementById('easter-title').textContent = egg.title;
+      document.getElementById('easter-text').textContent = egg.text;
+      msg.style.display = 'block';
+      msg.style.animation = 'easterSlideIn 0.4s ease';
+      setTimeout(function() { msg.style.display = 'none'; }, 4000);
+      switch(egg.effect) {
+  case 'shadows': effectShadows(); break;
+  case 'naruto': effectNaruto(); break;
+  case 'mist': effectMist(); break;
+  case 'confetti': effectConfetti(); break;
+  case 'shake': effectShake(); break;
+  case 'ghost': effectGhost(); break;
+  case 'football': effectFootball(); break;
+  case 'slow': effectSlow(); break;
+  case 'stars': effectStars(); break;
+  case 'hype': effectHype(); break;
+  case 'plusultra': effectPlusultra(); break;
+  case 'deathgod': effectDeathgod(); break;
+  case 'gojosat': effectGojosat(); break;
+  case 'equivalent': effectEquivalent(); break;
+  case 'pirateking': effectPirateking(); break;
+  case 'itachi': effectItachi(); break;
+  case 'saiyan': effectSaiyan(); break;
+  case 'cursedking': effectCursedking(); break;
+}
+      }
+    
+    function effectShadows() {
+      const wrap = document.getElementById('easter-canvas-wrap');
+      const canvas = document.getElementById('easter-canvas');
+      canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+      wrap.style.display = 'block';
+      const ctx = canvas.getContext('2d');
+      let alpha = 0, growing = true;
+      const interval = setInterval(function() {
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+        ctx.fillStyle = 'rgba(10,0,30,' + alpha + ')'; ctx.fillRect(0,0,canvas.width,canvas.height);
+        for (let i = 0; i < 12; i++) {
+          const x = Math.random()*canvas.width, y = Math.random()*canvas.height;
+          ctx.fillStyle = 'rgba(155,48,217,' + alpha + ')'; ctx.beginPath(); ctx.ellipse(x,y,20,10,0,0,Math.PI*2); ctx.fill();
+          ctx.fillStyle = 'rgba(0,0,0,' + alpha + ')'; ctx.beginPath(); ctx.ellipse(x,y,8,8,0,0,Math.PI*2); ctx.fill();
+        }
+        if (growing) { alpha += 0.04; if (alpha >= 0.6) growing = false; }
+        else { alpha -= 0.02; if (alpha <= 0) { clearInterval(interval); wrap.style.display = 'none'; } }
+      }, 50);
+    }
+    function effectNaruto() {
+      const n = document.createElement('div');
+      n.style.cssText = 'position:fixed; top:50%; left:-100px; font-size:60px; z-index:99992; pointer-events:none; transform:translateY(-50%); animation:narutoRun 2s linear forwards;';
+      n.textContent = '🍥'; document.body.appendChild(n);
+      setTimeout(function() { n.remove(); }, 2100);
+    }
+    function effectMist() {
+      const overlay = document.getElementById('easter-overlay');
+      overlay.style.background = 'rgba(200,220,255,0.6)'; overlay.style.backdropFilter = 'blur(8px)';
+      overlay.style.animation = 'mistFade 3s ease forwards'; overlay.style.display = 'block';
+      setTimeout(function() { overlay.style.display = 'none'; overlay.style.animation = ''; overlay.style.backdropFilter = ''; }, 3000);
+    }
+    function effectConfetti() {
+      const wrap = document.getElementById('easter-canvas-wrap');
+      const canvas = document.getElementById('easter-canvas');
+      canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+      wrap.style.display = 'block';
+      const ctx = canvas.getContext('2d');
+      const pieces = [], colors = ['#9b30d9','#cc44aa','#ff6b9d','#ffd600','#4caf50','#00e5ff','#ff6b00','#ffffff'];
+      for (let i = 0; i < 150; i++) pieces.push({ x:Math.random()*canvas.width, y:-20, vx:(Math.random()-0.5)*4, vy:Math.random()*4+2, size:Math.random()*12+6, color:colors[Math.floor(Math.random()*colors.length)], rot:Math.random()*Math.PI*2, vr:(Math.random()-0.5)*0.2, alpha:1 });
+      let frame = 0;
+      const interval = setInterval(function() {
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+        pieces.forEach(function(p) {
+          ctx.save(); ctx.globalAlpha = p.alpha; ctx.translate(p.x,p.y); ctx.rotate(p.rot);
+          ctx.fillStyle = p.color; ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size); ctx.restore();
+          p.x += p.vx; p.y += p.vy; p.rot += p.vr; if (frame > 60) p.alpha -= 0.015;
+        });
+        frame++; if (frame > 160) { clearInterval(interval); wrap.style.display = 'none'; }
+      }, 16);
+    }
+    function effectShake() {
+      document.body.style.animation = 'shake 0.8s ease';
+      const overlay = document.getElementById('easter-overlay');
+      overlay.style.background = 'rgba(200,0,0,0.15)'; overlay.style.display = 'block';
+      setTimeout(function() { document.body.style.animation = ''; overlay.style.display = 'none'; }, 1000);
+    }
+    function effectGhost() {
+      const overlay = document.getElementById('easter-overlay');
+      overlay.style.background = 'rgba(0,0,0,0.7)'; overlay.style.display = 'block';
+      const ghost = document.createElement('div');
+      ghost.style.cssText = 'position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); font-size:120px; z-index:99992; pointer-events:none;';
+      ghost.textContent = '👻'; document.body.appendChild(ghost);
+      setTimeout(function() { overlay.style.display = 'none'; ghost.remove(); }, 1500);
+    }
+    function effectFootball() {
+      for (let i = 0; i < 5; i++) {
+        setTimeout(function() {
+          const ball = document.createElement('div');
+          ball.style.cssText = 'position:fixed; top:' + (Math.random()*window.innerHeight) + 'px; left:-80px; font-size:40px; z-index:99992; pointer-events:none; animation:narutoRun ' + (1+Math.random()) + 's linear forwards;';
+          ball.textContent = '⚽'; document.body.appendChild(ball);
+          setTimeout(function() { ball.remove(); }, 2500);
+        }, i * 200);
+      }
+    }
+    function effectPlusultra() {
+  const wrap = document.getElementById('easter-canvas-wrap');
+  const canvas = document.getElementById('easter-canvas');
+  canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+  wrap.style.display = 'block';
+  const ctx = canvas.getContext('2d');
+  const explosions = [];
+  for (let i = 0; i < 60; i++) {
+    explosions.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      size: Math.random() * 30 + 10,
+      alpha: 1,
+      vx: (Math.random()-0.5)*8,
+      vy: (Math.random()-0.5)*8,
+      color: ['#1a8a3a','#ffffff','#ff0000','#ffcc00'][Math.floor(Math.random()*4)]
+    });
+  }
+  let frame = 0;
+  const interval = setInterval(function() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    explosions.forEach(function(p) {
+      ctx.save(); ctx.globalAlpha = p.alpha;
+      ctx.font = p.size + 'px serif'; ctx.fillText('💥', p.x, p.y);
+      ctx.restore();
+      p.x += p.vx; p.y += p.vy; if (frame > 30) p.alpha -= 0.03;
+    });
+    frame++; if (frame > 80) { clearInterval(interval); wrap.style.display = 'none'; }
+  }, 16);
+  document.body.style.animation = 'shake 0.5s ease';
+  setTimeout(function() { document.body.style.animation = ''; }, 500);
+}
+
+function effectDeathgod() {
+  const overlay = document.getElementById('easter-overlay');
+  overlay.style.display = 'block';
+  const colors = ['rgba(150,0,0,0.4)','rgba(80,0,0,0.5)','rgba(0,0,0,0.6)','rgba(100,0,0,0.4)'];
+  let i = 0;
+  const interval = setInterval(function() {
+    overlay.style.background = colors[i % colors.length]; i++;
+    if (i > 12) { clearInterval(interval); overlay.style.display = 'none'; }
+  }, 150);
+  // Ryuk laugh effect — big emoji floats up
+  const ryuk = document.createElement('div');
+  ryuk.style.cssText = 'position:fixed; bottom:-100px; left:50%; transform:translateX(-50%); font-size:80px; z-index:99992; pointer-events:none; transition:bottom 1s ease, opacity 1s ease;';
+  ryuk.textContent = '😈';
+  document.body.appendChild(ryuk);
+  setTimeout(function() { ryuk.style.bottom = '30%'; }, 100);
+  setTimeout(function() { ryuk.style.opacity = '0'; }, 1500);
+  setTimeout(function() { ryuk.remove(); }, 2000);
+}
+
+function effectGojosat() {
+  const wrap = document.getElementById('easter-canvas-wrap');
+  const canvas = document.getElementById('easter-canvas');
+  canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+  wrap.style.display = 'block';
+  const ctx = canvas.getContext('2d');
+  let radius = 0, alpha = 1;
+  const cx = canvas.width / 2, cy = canvas.height / 2;
+  const interval = setInterval(function() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    // Infinity pulse rings
+    for (let r = radius; r > 0; r -= 60) {
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI*2);
+      ctx.strokeStyle = 'rgba(100,150,255,' + (alpha * (1 - r/radius)) + ')';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+    }
+    ctx.fillStyle = 'rgba(100,150,255,' + (alpha * 0.1) + ')';
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+    radius += 15;
+    if (radius > Math.max(canvas.width, canvas.height)) { alpha -= 0.05; }
+    if (alpha <= 0) { clearInterval(interval); wrap.style.display = 'none'; }
+  }, 16);
+}
+
+function effectEquivalent() {
+  const wrap = document.getElementById('easter-canvas-wrap');
+  const canvas = document.getElementById('easter-canvas');
+  canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+  wrap.style.display = 'block';
+  const ctx = canvas.getContext('2d');
+  const cx = canvas.width/2, cy = canvas.height/2;
+  let angle = 0, alpha = 0, growing = true, maxR = Math.min(canvas.width, canvas.height) * 0.4;
+  const interval = setInterval(function() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.save(); ctx.globalAlpha = alpha;
+    // Gold glow background
+    const grad = ctx.createRadialGradient(cx,cy,0,cx,cy,maxR);
+    grad.addColorStop(0,'rgba(200,134,10,0.3)');
+    grad.addColorStop(1,'rgba(200,134,10,0)');
+    ctx.fillStyle = grad; ctx.fillRect(0,0,canvas.width,canvas.height);
+    // Transmutation circle
+    ctx.strokeStyle = '#c8860a'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(cx,cy,maxR,0,Math.PI*2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx,cy,maxR*0.8,0,Math.PI*2); ctx.stroke();
+    // Rotating lines
+    for (let i = 0; i < 6; i++) {
+      const a = angle + (i * Math.PI / 3);
+      ctx.beginPath();
+      ctx.moveTo(cx + Math.cos(a)*maxR*0.8, cy + Math.sin(a)*maxR*0.8);
+      ctx.lineTo(cx + Math.cos(a+Math.PI)*maxR*0.8, cy + Math.sin(a+Math.PI)*maxR*0.8);
+      ctx.stroke();
+    }
+    // Center symbol
+    ctx.font = '48px serif'; ctx.fillStyle = '#c8860a';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('⚗️', cx, cy);
+    ctx.restore();
+    angle += 0.03;
+    if (growing) { alpha += 0.04; if (alpha >= 0.9) growing = false; }
+    else { alpha -= 0.02; if (alpha <= 0) { clearInterval(interval); wrap.style.display = 'none'; } }
+  }, 16);
+}
+
+function effectPirateking() {
+  const wrap = document.getElementById('easter-canvas-wrap');
+  const canvas = document.getElementById('easter-canvas');
+  canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+  wrap.style.display = 'block';
+  const ctx = canvas.getContext('2d');
+  let waveY = canvas.height + 100, alpha = 1;
+  const interval = setInterval(function() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.save(); ctx.globalAlpha = alpha;
+    // Ocean wave
+    ctx.fillStyle = 'rgba(0,80,180,0.6)';
+    ctx.beginPath();
+    ctx.moveTo(0, waveY);
+    for (let x = 0; x <= canvas.width; x += 20) {
+      ctx.lineTo(x, waveY + Math.sin(x * 0.03 + Date.now()*0.005) * 30);
+    }
+    ctx.lineTo(canvas.width, canvas.height);
+    ctx.lineTo(0, canvas.height);
+    ctx.fill();
+    // Floating emojis
+    ctx.font = '40px serif';
+    ctx.fillText('🏴‍☠️', canvas.width*0.2, waveY - 20);
+    ctx.fillText('⚓', canvas.width*0.5, waveY - 40);
+    ctx.fillText('🌊', canvas.width*0.8, waveY - 20);
+    ctx.restore();
+    waveY -= 8;
+    if (waveY < -200) { alpha -= 0.05; }
+    if (alpha <= 0) { clearInterval(interval); wrap.style.display = 'none'; }
+  }, 16);
+}
+
+function effectItachi() {
+  const wrap = document.getElementById('easter-canvas-wrap');
+  const canvas = document.getElementById('easter-canvas');
+  canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+  wrap.style.display = 'block';
+  const ctx = canvas.getContext('2d');
+  const crows = [];
+  for (let i = 0; i < 40; i++) {
+    crows.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height + canvas.height,
+      vx: (Math.random()-0.5)*6,
+      vy: -(Math.random()*4+3),
+      size: Math.random()*20+16,
+      alpha: 1,
+      rot: Math.random()*Math.PI*2
+    });
+  }
+  const overlay = document.getElementById('easter-overlay');
+  overlay.style.background = 'rgba(10,0,20,0.5)';
+  overlay.style.display = 'block';
+  let frame = 0;
+  const interval = setInterval(function() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    crows.forEach(function(c) {
+      ctx.save(); ctx.globalAlpha = c.alpha;
+      ctx.font = c.size + 'px serif';
+      ctx.translate(c.x, c.y); ctx.rotate(c.rot);
+      ctx.fillText('🐦‍⬛', 0, 0);
+      ctx.restore();
+      c.x += c.vx; c.y += c.vy; c.rot += 0.05;
+      if (frame > 60) c.alpha -= 0.02;
+    });
+    frame++;
+    if (frame > 120) {
+      clearInterval(interval);
+      wrap.style.display = 'none';
+      overlay.style.display = 'none';
+    }
+  }, 16);
+}
+
+function effectSaiyan() {
+  const wrap = document.getElementById('easter-canvas-wrap');
+  const canvas = document.getElementById('easter-canvas');
+  canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+  wrap.style.display = 'block';
+  const ctx = canvas.getContext('2d');
+  const auras = [];
+  for (let i = 0; i < 80; i++) {
+    auras.push({
+      x: canvas.width/2 + (Math.random()-0.5)*300,
+      y: canvas.height,
+      vy: -(Math.random()*8+4),
+      size: Math.random()*30+10,
+      alpha: Math.random(),
+      color: ['#f5c518','#ffee00','#ffffff','#ffe066'][Math.floor(Math.random()*4)]
+    });
+  }
+  let flash = 0;
+  const interval = setInterval(function() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    // Gold flash
+    if (flash < 8) {
+      ctx.fillStyle = 'rgba(245,197,24,' + (0.3 - flash*0.04) + ')';
+      ctx.fillRect(0,0,canvas.width,canvas.height);
+      flash++;
+    }
+    // Aura particles
+    auras.forEach(function(p) {
+      ctx.save(); ctx.globalAlpha = p.alpha;
+      ctx.fillStyle = p.color;
+      ctx.beginPath(); ctx.ellipse(p.x, p.y, p.size*0.3, p.size, 0, 0, Math.PI*2);
+      ctx.fill(); ctx.restore();
+      p.y += p.vy; p.alpha -= 0.01;
+      if (p.y < -50) { p.y = canvas.height; p.alpha = Math.random(); }
+    });
+    // Lightning bolts
+    if (Math.random() > 0.7) {
+      ctx.strokeStyle = 'rgba(255,255,255,0.8)'; ctx.lineWidth = 2;
+      ctx.beginPath();
+      let lx = canvas.width/2, ly = 0;
+      while (ly < canvas.height) {
+        ctx.moveTo(lx, ly);
+        lx += (Math.random()-0.5)*60; ly += 40;
+        ctx.lineTo(lx, ly);
+      }
+      ctx.stroke();
+    }
+  }, 16);
+  setTimeout(function() { clearInterval(interval); wrap.style.display = 'none'; }, 3000);
+}
+
+function effectCursedking() {
+  const overlay = document.getElementById('easter-overlay');
+  overlay.style.display = 'block';
+  const wrap = document.getElementById('easter-canvas-wrap');
+  const canvas = document.getElementById('easter-canvas');
+  canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+  wrap.style.display = 'block';
+  const ctx = canvas.getContext('2d');
+  let alpha = 0, growing = true;
+  const interval = setInterval(function() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    // Dark red spreading effect
+    overlay.style.background = 'rgba(80,0,0,' + alpha*0.5 + ')';
+    // Tattoo-like patterns
+    ctx.save(); ctx.globalAlpha = alpha;
+    ctx.strokeStyle = '#cc0000'; ctx.lineWidth = 2;
+    for (let i = 0; i < 8; i++) {
+      const x = Math.random()*canvas.width, y = Math.random()*canvas.height;
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.bezierCurveTo(x+50, y-50, x+100, y+50, x+150, y);
+      ctx.stroke();
+    }
+    // Sukuna emoji center
+    ctx.font = '80px serif'; ctx.textAlign = 'center';
+    ctx.fillText('👑', canvas.width/2, canvas.height/2);
+    ctx.restore();
+    if (growing) { alpha += 0.05; if (alpha >= 1) growing = false; }
+    else { alpha -= 0.03; if (alpha <= 0) { clearInterval(interval); wrap.style.display = 'none'; overlay.style.display = 'none'; } }
+  }, 16);
+}
+    function effectSlow() { document.body.style.animation = 'slowDown 3s ease forwards'; setTimeout(function() { document.body.style.animation = ''; }, 3000); }
+    function effectStars() {
+      const wrap = document.getElementById('easter-canvas-wrap');
+      const canvas = document.getElementById('easter-canvas');
+      canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+      wrap.style.display = 'block';
+      const ctx = canvas.getContext('2d');
+      const stars = [];
+      for (let i = 0; i < 80; i++) stars.push({ x:Math.random()*canvas.width, y:Math.random()*canvas.height, size:Math.random()*20+10, vx:(Math.random()-0.5)*6, vy:(Math.random()-0.5)*6, alpha:1 });
+      let frame = 0;
+      const interval = setInterval(function() {
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+        stars.forEach(function(s) {
+          ctx.save(); ctx.globalAlpha = s.alpha; ctx.font = s.size + 'px serif'; ctx.fillText('⭐',s.x,s.y); ctx.restore();
+          s.x += s.vx; s.y += s.vy; if (frame > 40) s.alpha -= 0.02;
+        });
+        frame++; if (frame > 100) { clearInterval(interval); wrap.style.display = 'none'; }
+      }, 16);
+    }
+    function effectHype() {
+      const overlay = document.getElementById('easter-overlay');
+      const colors = ['rgba(255,140,0,0.3)','rgba(255,200,0,0.3)','rgba(255,100,0,0.3)'];
+      let i = 0; overlay.style.display = 'block';
+      const interval = setInterval(function() {
+        overlay.style.background = colors[i % colors.length]; i++;
+        if (i > 9) { clearInterval(interval); overlay.style.display = 'none'; }
+      }, 100);
+    }
+
+    // FADE IN
+    const observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.card, .quiz-box, .stat-box').forEach(function(el) {
+      el.classList.add('fade-in');
+      observer.observe(el);
+    });
+
+    restartQuiz();
+  </script>
+
+</body>
+</html>

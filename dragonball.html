@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Dragon Ball — Angela's Fan Page</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background-color: #fff8f0; font-family: 'Nunito', Arial, sans-serif; color: #1a1a1a; }
+    nav { background: #ffffff; border-bottom: 2px solid #ffd6a0; padding: 14px 32px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .nav-logo { color: #e85d04; font-size: 18px; font-weight: 700; flex: 1; }
+    nav a { color: #888; text-decoration: none; font-size: 14px; font-weight: 600; padding: 6px 16px; border-radius: 20px; }
+    nav a.active { color: #e85d04; background: #ffd6a0; }
+    nav a:hover { color: #e85d04; background: #ffd6a0; }
+    .page { max-width: 860px; margin: 0 auto; padding: 40px 24px; }
+    .hero-banner {
+      text-align: center; padding: 48px 24px 32px;
+      background: linear-gradient(135deg, #ff6b00, #ff9a00, #ff6b00);
+      background-size: 200%; animation: shimmer 4s infinite linear;
+      border-radius: 24px; margin-bottom: 32px; position: relative; overflow: hidden;
+    }
+    @keyframes shimmer { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+    .hero-banner h1 { font-size: 38px; color: #ffffff; margin-bottom: 8px; text-shadow: 0 0 30px rgba(255,255,255,0.5); }
+    .hero-banner p { color: #fff3e0; font-size: 14px; margin-top: 8px; font-weight: 600; }
+    .hero-accent { font-size: 28px; letter-spacing: 6px; margin-bottom: 12px; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+    .section-title { font-size: 20px; font-weight: 700; color: #1a1a1a; margin-bottom: 16px; }
+    .divider { border: none; border-top: 2px solid #ffd6a0; margin: 32px 0; }
+    .spoiler-box { background: #3a0000; border: 2px solid #ff0000; border-radius: 12px; padding: 16px 20px; margin-bottom: 32px; }
+    .spoiler-title { color: #ff4444; font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+    .spoiler-text { color: #ffaaaa; font-size: 14px; }
+    .character-card { background: #ffffff; border: 1px solid #ffd6a0; border-radius: 20px; padding: 24px; margin-bottom: 20px; transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s; }
+    .character-card:hover { border-color: #e85d04; transform: translateY(-4px); box-shadow: 0 8px 24px rgba(232,93,4,0.15); }
+    .character-card h3 { color: #e85d04; font-size: 18px; margin-bottom: 8px; }
+    .badge { background: #ffd6a0; color: #e85d04; padding: 4px 12px; border-radius: 20px; font-size: 13px; font-weight: 700; display: inline-block; margin-bottom: 12px; }
+    .character-card p { color: #555; font-size: 14px; line-height: 1.7; margin-bottom: 10px; }
+    .character-card img { width: 200px; height: auto; border-radius: 12px; margin: 8px 0; display: block; }
+    .tag { color: #e85d04; font-size: 13px; font-style: italic; }
+
+    /* SAIYAN LEVEL CHALLENGE */
+    .challenge-box { background: #ffffff; border: 1px solid #ffd6a0; border-radius: 20px; padding: 28px; }
+    .levels-container { display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px; }
+    .level-item {
+      background: #fff8f0; border: 2px solid #ffd6a0; border-radius: 14px;
+      padding: 14px 18px; display: flex; align-items: center; gap: 14px;
+      cursor: grab; user-select: none; transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .level-item:hover { border-color: #e85d04; box-shadow: 0 4px 12px rgba(232,93,4,0.15); }
+    .level-item.dragging { opacity: 0.5; cursor: grabbing; }
+    .level-item.correct { border-color: #4caf50; background: #e6f9ee; }
+    .level-item.wrong { border-color: #e53935; background: #fdecea; }
+    .level-emoji { font-size: 28px; flex-shrink: 0; }
+    .level-name { font-size: 15px; font-weight: 700; color: #1a1a1a; flex: 1; }
+    .level-desc { font-size: 12px; color: #aaa; }
+    .drag-handle { font-size: 18px; color: #ccc; flex-shrink: 0; }
+    .check-btn {
+      background: #e85d04; color: #fff; border: none; border-radius: 12px;
+      padding: 12px 28px; font-size: 15px; font-family: 'Nunito', Arial, sans-serif;
+      font-weight: 700; cursor: pointer; display: block; margin: 0 auto 16px;
+    }
+    .check-btn:hover { background: #c44d03; }
+    .result-msg { text-align: center; padding: 20px; display: none; }
+    .result-score { font-size: 40px; font-weight: 700; color: #e85d04; margin-bottom: 8px; }
+    .result-text { font-size: 15px; color: #555; line-height: 1.6; margin-bottom: 16px; }
+    .retry-btn { background: #e85d04; color: #fff; border: none; border-radius: 12px; padding: 10px 28px; font-size: 14px; font-family: 'Nunito', Arial, sans-serif; font-weight: 700; cursor: pointer; }
+    .retry-btn:hover { background: #c44d03; }
+    .hint-text { font-size: 12px; color: #aaa; text-align: center; margin-bottom: 16px; }
+
+    .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+    .footer { text-align: center; padding: 24px; color: #aaa; font-size: 13px; }
+  </style>
+</head>
+
+<body>
+
+  <button id="top-btn" onclick="window.scrollTo({top:0, behavior:'smooth'})" style="position:fixed; bottom:28px; right:28px; background:#e85d04; color:white; border:none; border-radius:50%; width:48px; height:48px; font-size:20px; cursor:pointer; display:none; box-shadow:0 4px 16px rgba(232,93,4,0.3); z-index:999;">↑</button>
+  <canvas id="fx-canvas" style="position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:9999;"></canvas>
+  <div id="transition-overlay" style="position:fixed; top:0; left:0; width:100%; height:100%; background:#3a1a00; opacity:0; pointer-events:none; z-index:99999; transition:opacity 0.3s ease;"></div>
+
+  <nav>
+    <span class="nav-logo">🌸 Angela's Anime Universe</span>
+    <a href="animeuniverse.html">Home 🏠</a>
+    <a href="ranking.html">Rank the best anime 🏆</a>
+    <a href="watchedlist.html">My Watched List 📺</a>
+    <a href="demonslayer.html">Demon Slayer 🗡️</a>
+    <a href="haikyu.html">Haikyuu!! 🏐</a>
+    <a href="toiletboundhanakokun.html">Toilet-bound Hanako-kun 👻</a>
+    <a href="naruto.html">Naruto 🍥</a>
+    <a href="attackontitans.html">Attack on Titan ⚔️</a>
+    <a href="oshinoko.html">Oshi no Ko ⭐</a>
+    <a href="frieren.html">Frieren 🌿</a>
+    <a href="hunterxhunter.html">Hunter x Hunter 🎴</a>
+    <a href="bluelock.html">Blue Lock ⚽</a>
+    <a href="sololeveling.html">Solo Leveling ⚡</a>
+    <a href="jujutsukaisen.html">Jujutsu Kaisen 💥</a>
+    <a href="spyxfamily.html">Spy x Family 👨‍👩‍👧</a>
+    <a href="deathnote.html">Death Note 📓</a>
+    <a href="fullmetalalchemist.html">Fullmetal Alchemist ⚗️</a>
+     <a href="myheroacademia.html">My Hero Academia 💪</a>
+    <a href="onepiece.html">One Piece 🏴‍☠️</a>
+    <a href="dragonball.html" class="active">Dragon Ball 🐉</a>
+
+
+  </nav>
+
+  <div class="page">
+
+    <div class="hero-banner">
+      <div class="hero-accent">🐉 ⭐ 🐉</div>
+      <h1>Dragon Ball 🐉</h1>
+      <p>It started with a tail and a flying cloud. It never stopped growing.</p>
+    </div>
+
+    <div class="spoiler-box">
+      <p class="spoiler-title">⚠️ SPOILER ALERT</p>
+      <p class="spoiler-text">This page contains spoilers for Dragon Ball. Read at your own risk!</p>
+    </div>
+
+    <hr class="divider">
+    <p class="section-title">Saiyan Transformation Challenge 🐉</p>
+    <p style="font-size:13px; color:#aaa; margin-bottom:8px;">Order the Saiyan transformations from weakest to strongest! Drag and drop them into the right order, then check your answer. 💪</p>
+    <p class="hint-text">👆 Drag to reorder — weakest at the top, strongest at the bottom</p>
+
+    <div class="challenge-box">
+      <div class="levels-container" id="levels-container"></div>
+      <button class="check-btn" onclick="checkOrder()">Check my answer 🐉</button>
+      <div class="result-msg" id="result-msg">
+        <p class="result-score" id="result-score"></p>
+        <p class="result-text" id="result-text"></p>
+        <button class="retry-btn" onclick="resetChallenge()">Try again 💪</button>
+      </div>
+    </div>
+
+    <hr class="divider">
+    <p class="section-title">Character Profiles</p>
+
+    <div class="character-card">
+      <h3>Goku 🌟</h3>
+      <span class="badge">Saiyan — Earth's Protector</span>
+      <p>He was sent to Earth as a baby to destroy it and became its greatest defender instead — because he hit his head and forgot what he was supposed to do. That accident gave the world its most powerful hero. Goku doesn't fight for revenge or duty or ideology. He fights because he loves it, because there's always someone stronger to find, and because the idea of giving up simply doesn't exist for him. The grandfather of all shonen protagonists.</p>
+      <img src="https://images8.alphacoders.com/864/864900.png" alt="Goku">
+      <p class="tag">✦ The strongest warrior alive. Also the most dangerous person to invite to dinner.</p>
+    </div>
+
+    <div class="character-card">
+      <h3>Vegeta 👑</h3>
+      <span class="badge">Saiyan Prince — Z Fighter</span>
+      <p>He came to Earth to destroy it, failed, came back to destroy it again, failed again, and then somehow became one of its most dedicated protectors — all while maintaining that he absolutely does not care about any of these people. Vegeta's pride is both his greatest flaw and his greatest strength. His journey from merciless prince to grudging hero to genuine father is one of the best character arcs in anime history.</p>
+      <img src="https://static1.cbrimages.com/wordpress/wp-content/uploads/2020/04/perfected-super-saiyan-blue-vegeta.jpg" alt="Vegeta">
+      <p class="tag">✦ He will never admit he cares. He cares more than almost anyone.</p>
+    </div>
+
+    <div class="character-card">
+      <h3>Gohan 📚</h3>
+      <span class="badge">Half-Saiyan — Scholar</span>
+      <p>The most naturally gifted fighter in the series — and the one who wanted it least. Gohan's power surpasses his father's when he needs it to, and then he goes home to study. He has always been the what-if question at the heart of Dragon Ball: what if the strongest person alive just didn't want to fight? His choice to live a normal life is treated as both understandable and quietly heartbreaking.</p>
+      <img src="https://vignette.wikia.nocookie.net/dragon-ball-legendary-dbl/images/8/84/Gohan_Definitivo.png/revision/latest/scale-to-width-down/2000?cb=20140825190852&path-prefix=es" alt="Gohan">
+      <p class="tag">✦ The strongest fighter who just wanted to read books. Both things are equally true.</p>
+    </div>
+
+    <div class="character-card">
+      <h3>Piccolo 💚</h3>
+      <span class="badge">Namekian — Gohan's Mentor</span>
+      <p>He was created to kill Goku, failed, tried again, failed again, and then spent thirty years raising his enemy's son as his own. Piccolo is the most quietly emotional character in Dragon Ball — serious, sharp, and carrying more warmth than he would ever admit. His relationship with Gohan is the emotional backbone of an entire era of the series, and his evolution from villain to found family is one of the most complete arcs in the franchise.</p>
+      <img src="https://i.pinimg.com/736x/1a/e1/56/1ae156f22a21933b625beb778bc8a4a1.jpg" alt="Piccolo">
+      <p class="tag">✦ He came to destroy a family. He became part of one instead.</p>
+    </div>
+
+    <div class="character-card">
+      <h3>Frieza ❄️</h3>
+      <span class="badge">Emperor of the Universe</span>
+      <p>The most iconic villain Dragon Ball ever produced — and the only one who never truly became something else. Frieza is pure, uncomplicated evil wrapped in elegance. He destroyed an entire planet because he was bored. He wiped out a species because he was nervous about a prophecy. He came back from the dead specifically to cause more problems. He is magnificent and completely unredeemable and the series is richer for it.</p>
+      <img src="https://www.fightersgeneration.com/nf2/char/dbfz/frieza/golden-frieza.png" alt="Frieza">
+      <p class="tag">✦ He never needed a reason. That's exactly what makes him terrifying.</p>
+    </div>
+
+    <div class="character-card">
+      <h3>Broly 💥</h3>
+      <span class="badge">Legendary Super Saiyan</span>
+      <p>Born with a power level so absurd that the king ordered his execution as an infant. The Legendary Super Saiyan — a transformation that appears once in a thousand years, in a body that was never given a choice about any of it. The DBS version of Broly reframes him completely: not a monster, but someone who never got to decide who he was. His rage is real. So is his loneliness.</p>
+      <img src="https://www.db-z.com/wp-content/uploads/2018/11/Dragon-Ball-Super-Broly-Trailer-3-059-Broly-Super-Saiyan-L%C3%A9gendaire-1920x1080.jpg" alt="Broly">
+      <p class="tag">✦ The strongest Saiyan alive. Also the one who never wanted any of this.</p>
+    </div>
+
+  </div>
+
+  <p class="footer">Made with HTML, CSS and JavaScript by Angela 🌸</p>
+
+  <script>
+    // SAIYAN TRANSFORMATION CHALLENGE
+    const correctOrder = [
+      { id: 'base', emoji: '👦', name: 'Base Form', desc: 'Where every Saiyan starts.' },
+      { id: 'great-ape', emoji: '🦍', name: 'Great Ape (Oozaru)', desc: '10x power boost under a full moon.' },
+      { id: 'ssj', emoji: '⚡', name: 'Super Saiyan', desc: 'The legendary golden transformation.' },
+      { id: 'ssj2', emoji: '⚡⚡', name: 'Super Saiyan 2', desc: 'More intense — lightning crackles around them.' },
+      { id: 'ssj3', emoji: '⚡⚡⚡', name: 'Super Saiyan 3', desc: 'Enormous power, enormous eyebrows, no eyebrows.' },
+      { id: 'ssj4', emoji: '🔴', name: 'Super Saiyan 4', desc: 'Red fur, primal power — GT exclusive.' },
+      { id: 'ssjg', emoji: '🔵', name: 'Super Saiyan God', desc: 'Divine power, calm and precise.' },
+      { id: 'ssjb', emoji: '💠', name: 'Super Saiyan Blue', desc: 'God Ki + Super Saiyan. The pinnacle.' },
+      { id: 'ui', emoji: '⚪', name: 'Ultra Instinct', desc: 'The angels\' technique. Beyond Saiyan entirely.' },
+    ];
+
+    let currentOrder = [];
+    let dragSrcIndex = null;
+
+    function shuffle(arr) { return [...arr].sort(() => Math.random() - 0.5); }
+
+    function initChallenge() {
+      currentOrder = shuffle([...correctOrder]);
+      renderLevels();
+      document.getElementById('result-msg').style.display = 'none';
+    }
+
+    function renderLevels() {
+      const container = document.getElementById('levels-container');
+      container.innerHTML = '';
+      currentOrder.forEach(function(level, index) {
+        const item = document.createElement('div');
+        item.className = 'level-item';
+        item.draggable = true;
+        item.dataset.index = index;
+        item.innerHTML = `
+          <span class="drag-handle">⠿</span>
+          <span class="level-emoji">${level.emoji}</span>
+          <div style="flex:1;">
+            <p class="level-name">${level.name}</p>
+            <p class="level-desc">${level.desc}</p>
+          </div>
+        `;
+        item.addEventListener('dragstart', function() {
+          dragSrcIndex = index;
+          item.classList.add('dragging');
+        });
+        item.addEventListener('dragend', function() {
+          item.classList.remove('dragging');
+        });
+        item.addEventListener('dragover', function(e) {
+          e.preventDefault();
+        });
+        item.addEventListener('drop', function(e) {
+          e.preventDefault();
+          if (dragSrcIndex === null || dragSrcIndex === index) return;
+          const moved = currentOrder.splice(dragSrcIndex, 1)[0];
+          currentOrder.splice(index, 0, moved);
+          dragSrcIndex = null;
+          renderLevels();
+        });
+        container.appendChild(item);
+      });
+    }
+
+    function checkOrder() {
+      let correct = 0;
+      const items = document.querySelectorAll('.level-item');
+      currentOrder.forEach(function(level, index) {
+        const item = items[index];
+        if (level.id === correctOrder[index].id) {
+          correct++;
+          item.classList.add('correct');
+          item.classList.remove('wrong');
+        } else {
+          item.classList.add('wrong');
+          item.classList.remove('correct');
+        }
+      });
+
+      const pct = Math.round((correct / correctOrder.length) * 100);
+      let score, text;
+      if (correct === correctOrder.length) {
+        score = '🐉 Perfect!';
+        text = 'All ' + correctOrder.length + ' transformations in perfect order! You know your power levels. Vegeta would reluctantly acknowledge this.';
+      } else if (correct >= 6) {
+        score = '⚡ ' + correct + '/' + correctOrder.length;
+        text = 'Almost perfect! You know your Saiyan forms. Just a few positions off — try again and push past your limits!';
+      } else if (correct >= 3) {
+        score = '💪 ' + correct + '/' + correctOrder.length;
+        text = 'Not bad! You know the basics but the details escaped you. Train harder — Goku would say that with a smile.';
+      } else {
+        score = '🥚 ' + correct + '/' + correctOrder.length;
+        text = 'You\'re at base form level knowledge. That\'s okay — everyone starts somewhere. Even Goku was a baby once.';
+      }
+
+      document.getElementById('result-score').textContent = score;
+      document.getElementById('result-text').textContent = text;
+      document.getElementById('result-msg').style.display = 'block';
+    }
+
+    function resetChallenge() {
+      document.getElementById('result-msg').style.display = 'none';
+      document.querySelectorAll('.level-item').forEach(function(el) {
+        el.classList.remove('correct', 'wrong');
+      });
+      initChallenge();
+    }
+
+    initChallenge();
+
+    // DECORATIONS
+    window.addEventListener('scroll', function() {
+      document.getElementById('top-btn').style.display = window.scrollY > 300 ? 'block' : 'none';
+    });
+
+    const canvas = document.getElementById('fx-canvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    window.addEventListener('resize', function() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; });
+    let particles = [];
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles = particles.filter(p => p.alpha > 0);
+      particles.forEach(function(p) {
+        ctx.save(); ctx.globalAlpha = p.alpha; ctx.translate(p.x, p.y); ctx.rotate(p.rotation);
+        if (p.type === 'sparkle') { ctx.fillStyle = p.color; ctx.font = p.size + 'px serif'; ctx.fillText('✦', 0, 0); }
+        else { ctx.fillStyle = p.color; ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size); }
+        ctx.restore();
+        p.x += p.vx; p.y += p.vy; p.vy += 0.15; p.rotation += p.vr;
+        p.alpha -= p.type === 'sparkle' ? 0.04 : 0.018;
+      });
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    const sparkleColors = ['#e85d04','#ffd6a0','#ff9a00','#ffffff','#ffcc00','#ff6b00'];
+    document.addEventListener('click', function(e) {
+      if (e.target.closest('a')) return;
+      for (let i = 0; i < 8; i++) {
+        particles.push({ type:'sparkle', x:e.clientX, y:e.clientY, vx:(Math.random()-0.5)*4, vy:(Math.random()-0.5)*4-2, alpha:1, size:Math.random()*14+8, color:sparkleColors[Math.floor(Math.random()*sparkleColors.length)], rotation:Math.random()*Math.PI*2, vr:(Math.random()-0.5)*0.2 });
+      }
+    });
+
+    window.addEventListener('load', function() { document.getElementById('transition-overlay').style.opacity = '0'; });
+    document.querySelectorAll('a').forEach(function(link) {
+      link.addEventListener('click', function(e) {
+        const href = link.getAttribute('href');
+        if (!href || href.startsWith('#') || href.startsWith('http')) return;
+        e.preventDefault();
+        const overlay = document.getElementById('transition-overlay');
+        overlay.style.pointerEvents = 'all'; overlay.style.opacity = '1';
+        setTimeout(function() { window.location.href = href; }, 300);
+      });
+    });
+
+    const observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.character-card, .challenge-box').forEach(function(el) {
+      el.classList.add('fade-in');
+      observer.observe(el);
+    });
+  </script>
+
+</body>
+</html>

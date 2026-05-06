@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Solo Leveling — Angela's Fan Page</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: #0a0a0f;
+      font-family: 'Nunito', Arial, sans-serif;
+      color: #e0e0ff;
+    }
+
+    nav {
+      background: #0f0f1a;
+      border-bottom: 2px solid #3a1a6a;
+      padding: 14px 32px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .nav-logo { color: #9b30d9; font-size: 18px; font-weight: 700; flex: 1; }
+    nav a { color: #666; text-decoration: none; font-size: 14px; font-weight: 600; padding: 6px 16px; border-radius: 20px; }
+    nav a.active { color: #9b30d9; background: #1a0a3a; }
+    nav a:hover { color: #9b30d9; background: #1a0a3a; }
+
+    .page { max-width: 860px; margin: 0 auto; padding: 40px 24px; }
+
+    .hero-banner {
+      text-align: center;
+      padding: 48px 24px 32px;
+      background: linear-gradient(135deg, #0f0f1a, #1a0a3a, #0f0f1a);
+      background-size: 200%;
+      animation: shimmer 4s infinite linear;
+      border-radius: 24px;
+      margin-bottom: 32px;
+      border: 1px solid #3a1a6a;
+      position: relative;
+      overflow: hidden;
+    }
+    @keyframes shimmer { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+    .hero-banner h1 {
+      font-size: 38px;
+      color: #ffffff;
+      margin-bottom: 8px;
+      text-shadow: 0 0 30px rgba(155,48,217,0.8);
+    }
+    .hero-banner p { color: #9b30d9; font-size: 14px; margin-top: 8px; font-weight: 600; }
+    .hero-accent { font-size: 28px; letter-spacing: 6px; margin-bottom: 12px; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+    .section-title { font-size: 20px; font-weight: 700; color: #e0e0ff; margin-bottom: 16px; }
+    .divider { border: none; border-top: 1px solid #3a1a6a; margin: 32px 0; }
+
+    .spoiler-box { background: #1a0000; border: 2px solid #ff0000; border-radius: 12px; padding: 16px 20px; margin-bottom: 32px; }
+    .spoiler-title { color: #ff4444; font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+    .spoiler-text { color: #ffaaaa; font-size: 14px; }
+
+    .character-card {
+      background: #0f0f1a;
+      border: 1px solid #3a1a6a;
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 20px;
+      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+    .character-card:hover {
+      border-color: #9b30d9;
+      transform: translateY(-4px);
+      box-shadow: 0 8px 32px rgba(155,48,217,0.3);
+    }
+    .character-card h3 { color: #9b30d9; font-size: 18px; margin-bottom: 8px; }
+    .badge { background: #1a0a3a; color: #9b30d9; padding: 4px 12px; border-radius: 20px; font-size: 13px; font-weight: 700; display: inline-block; margin-bottom: 12px; border: 1px solid #3a1a6a; }
+    .gold-badge { background: #1a1400; color: #f5c518; border: 1px solid #f5c518; padding: 4px 12px; border-radius: 20px; font-size: 13px; font-weight: 700; display: inline-block; margin-bottom: 12px; margin-left: 6px; }
+    .character-card p { color: #aaaacc; font-size: 14px; line-height: 1.7; margin-bottom: 10px; }
+    .character-card img { width: 200px; height: auto; border-radius: 12px; margin: 8px 0; display: block; border: 1px solid #3a1a6a; }
+    .tag { color: #9b30d9; font-size: 13px; font-style: italic; }
+
+    /* SHADOW EXTRACTION CHALLENGE */
+    .challenge-box {
+      background: #0f0f1a;
+      border: 1px solid #3a1a6a;
+      border-radius: 20px;
+      padding: 28px;
+      text-align: center;
+    }
+    .challenge-title { font-size: 22px; font-weight: 700; color: #9b30d9; margin-bottom: 8px; }
+    .challenge-desc { font-size: 14px; color: #aaaacc; margin-bottom: 24px; line-height: 1.6; }
+
+    #shadow-btn {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #3a1a6a, #1a0a3a);
+      border: 3px solid #9b30d9;
+      color: #ffffff;
+      font-size: 14px;
+      font-family: 'Nunito', Arial, sans-serif;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.1s;
+      box-shadow: 0 0 30px rgba(155,48,217,0.4);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      margin: 0 auto 24px;
+      user-select: none;
+    }
+    #shadow-btn:active { transform: scale(0.95); box-shadow: 0 0 50px rgba(155,48,217,0.8); }
+    #shadow-btn.disabled { opacity: 0.4; cursor: not-allowed; }
+    #shadow-btn .btn-emoji { font-size: 32px; }
+    #shadow-btn .btn-label { font-size: 12px; color: #9b30d9; }
+
+    .stats-row { display: flex; gap: 16px; justify-content: center; margin-bottom: 24px; flex-wrap: wrap; }
+    .stat-box { background: #1a0a3a; border: 1px solid #3a1a6a; border-radius: 12px; padding: 12px 20px; text-align: center; min-width: 80px; }
+    .stat-value { font-size: 28px; font-weight: 700; color: #9b30d9; }
+    .stat-label { font-size: 11px; color: #666; font-weight: 600; letter-spacing: 0.05em; margin-top: 2px; }
+
+    .timer-bar-bg { background: #1a0a3a; border-radius: 99px; height: 8px; margin-bottom: 16px; overflow: hidden; }
+    .timer-bar-fill { background: linear-gradient(90deg, #9b30d9, #cc44aa); height: 8px; border-radius: 99px; transition: width 0.1s linear; }
+
+    .result-panel { background: #1a0a3a; border: 2px solid #9b30d9; border-radius: 16px; padding: 24px; margin-bottom: 24px; display: none; }
+    .result-rank { font-size: 36px; font-weight: 700; color: #9b30d9; margin-bottom: 4px; }
+    .result-msg { font-size: 15px; color: #e0e0ff; margin-bottom: 16px; }
+    .play-again-btn { background: #9b30d9; color: #fff; border: none; border-radius: 12px; padding: 10px 28px; font-size: 14px; font-family: 'Nunito', Arial, sans-serif; font-weight: 700; cursor: pointer; }
+    .play-again-btn:hover { background: #7a20b8; }
+
+    /* LEADERBOARD */
+    .leaderboard-box { background: #0f0f1a; border: 1px solid #3a1a6a; border-radius: 20px; padding: 24px; margin-top: 24px; }
+    .lb-row { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid #1a0a3a; }
+    .lb-row:last-child { border-bottom: none; }
+    .lb-rank { font-size: 16px; font-weight: 700; color: #9b30d9; width: 32px; flex-shrink: 0; }
+    .lb-rank.gold { color: #f5c518; }
+    .lb-rank.silver { color: #aaaaaa; }
+    .lb-rank.bronze { color: #cd7f32; }
+    .lb-name { flex: 1; font-size: 15px; font-weight: 700; color: #e0e0ff; }
+    .lb-score { font-size: 15px; font-weight: 700; color: #9b30d9; }
+    .lb-date { font-size: 11px; color: #444; margin-left: 8px; }
+    .lb-empty { text-align: center; color: #444; font-size: 14px; padding: 20px; }
+    .lb-loading { text-align: center; color: #666; font-size: 13px; padding: 16px; }
+    .my-score-row { background: #1a0a3a; border-radius: 8px; }
+
+    .name-input-section { margin-bottom: 20px; }
+    .name-input { background: #1a0a3a; border: 1px solid #3a1a6a; border-radius: 12px; padding: 10px 16px; font-size:14px; font-family: 'Nunito', Arial, sans-serif; color: #e0e0ff; outline: none; width: 200px; }
+    .name-input::placeholder { color: #444; }
+
+    .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+    .footer { text-align: center; padding: 24px; color: #333; font-size: 13px; }
+    /* PARALLAX */
+.page {
+  position: relative;
+  z-index: 1;
+}
+body::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: radial-gradient(ellipse at 20% 50%, rgba(155,48,217,0.04) 0%, transparent 60%),
+              radial-gradient(ellipse at 80% 20%, rgba(204,68,170,0.04) 0%, transparent 60%);
+  z-index: 0;
+  pointer-events: none;
+}
+  </style>
+</head>
+
+<!-- SECRET EASTER EGGS -->
+<div id="easter-overlay" style="
+  position: fixed; top:0; left:0; width:100%; height:100%;
+  pointer-events: none;
+  z-index: 99990;
+  display: none;
+"></div>
+
+<div id="easter-msg" style="
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0,0,0,0.85);
+  color: white;
+  border-radius: 20px;
+  padding: 24px 32px;
+  text-align: center;
+  z-index: 99991;
+  display: none;
+  font-family: 'Nunito', Arial, sans-serif;
+  max-width: 340px;
+  width: 90%;
+  box-shadow: 0 0 40px rgba(155,48,217,0.5);
+">
+  <p id="easter-emoji" style="font-size:48px; margin-bottom:12px;"></p>
+  <p id="easter-title" style="font-size:20px; font-weight:700; margin-bottom:8px; color:#9b30d9;"></p>
+  <p id="easter-text" style="font-size:14px; color:#aaa; line-height:1.6; margin-bottom:16px;"></p>
+  <p style="font-size:11px; color:#555;">🥚 Secret code unlocked!</p>
+</div>
+
+<div id="easter-canvas-wrap" style="position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:99989; display:none;">
+  <canvas id="easter-canvas"></canvas>
+</div>
+
+<style>
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    10%, 30%, 50%, 70%, 90% { transform: translateX(-8px); }
+    20%, 40%, 60%, 80% { transform: translateX(8px); }
+  }
+  @keyframes mistFade {
+    0% { opacity: 0; }
+    50% { opacity: 0.7; }
+    100% { opacity: 0; }
+  }
+  @keyframes slowDown {
+    0% { filter: blur(0px) brightness(1); }
+    50% { filter: blur(2px) brightness(0.7); }
+    100% { filter: blur(0px) brightness(1); }
+  }
+  @keyframes narutoRun {
+    0% { left: -100px; }
+    100% { left: calc(100% + 100px); }
+  }
+  @keyframes easterSlideIn {
+    from { opacity:0; transform:translate(-50%,-60%); }
+    to { opacity:1; transform:translate(-50%,-50%); }
+  }
+</style>
+
+<script>
+  let typedCode = '';
+  const easterCodes = {
+    'arise': {
+      emoji: '👁️',
+      title: 'ARISE.',
+      text: 'The Shadow Monarch awakens. I alone level up.',
+      effect: 'shadows'
+    },
+    'believeit': {
+      emoji: '🍥',
+      title: 'BELIEVE IT!',
+      text: 'Naruto Uzumaki — the boy who never gave up on his dreams!',
+      effect: 'naruto'
+    },
+    'muichiro': {
+      emoji: '🌫️',
+      title: 'Mist Breathing...',
+      text: 'Tokito Muichiro. A kid that should be honored, trust.',
+      effect: 'mist'
+    },
+    'angela': {
+      emoji: '🌸',
+      title: 'I\'m Angela! 🌸',
+      text: 'i built this entire website from scratch. That\'s genuinely incredible! 🎉',
+      effect: 'confetti'
+    },
+    'titansfall': {
+      emoji: '⚔️',
+      title: 'RUMBLING!',
+      text: 'The walls have fallen. The titans march. Let the battle begin!',
+      effect: 'shake'
+    },
+    'hanakosan': {
+      emoji: '👻',
+      title: 'Hanako-san... are you there?',
+      text: 'He haunts the third floor girls bathroom. Every wish has a price. You\'ve been warned.',
+      effect: 'ghost'
+    },
+    'bluelock': {
+      emoji: '⚽',
+      title: 'BLUE LOCK ACTIVATED',
+      text: 'Ego smiles. Only the most selfish striker survives. Are you worthy?',
+      effect: 'football'
+    },
+    'frieren': {
+      emoji: '🌿',
+      title: 'Beyond Journey\'s End...',
+      text: 'She had a long journey. But it isn\'t over. Time\'s slow for Frieren.',
+      effect: 'slow'
+    },
+    'reborn': {
+      emoji: '⭐',
+      title: 'IDOL!',
+      text: 'The industry is beautiful on stage. Devastating behind it. YOASOBI plays.',
+      effect: 'stars'
+    },
+    'demonslayer': {
+      emoji: '✨',
+      title: 'Kimetsu No Yaiba!!!',
+      text: 'The sun shines bright on the battlefield of the Demon Slayer.',
+      effect: 'hype'
+    },
+  };
+
+  document.addEventListener('keydown', function(e) {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    typedCode += e.key.toLowerCase().replace(/[^a-z]/g, '');
+    if (typedCode.length > 20) typedCode = typedCode.slice(-20);
+
+    Object.keys(easterCodes).forEach(function(code) {
+      if (typedCode.endsWith(code)) {
+        triggerEaster(easterCodes[code]);
+        typedCode = '';
+      }
+    });
+  });
+
+  function triggerEaster(egg) {
+    // Show message
+    const msg = document.getElementById('easter-msg');
+    document.getElementById('easter-emoji').textContent = egg.emoji;
+    document.getElementById('easter-title').textContent = egg.title;
+    document.getElementById('easter-text').textContent = egg.text;
+    msg.style.display = 'block';
+    msg.style.animation = 'easterSlideIn 0.4s ease';
+
+    // Hide message after 4 seconds
+    setTimeout(function() {
+      msg.style.display = 'none';
+    }, 4000);
+
+    // Trigger effect
+    switch(egg.effect) {
+      case 'shadows': effectShadows(); break;
+      case 'naruto': effectNaruto(); break;
+      case 'mist': effectMist(); break;
+      case 'confetti': effectConfetti(); break;
+      case 'shake': effectShake(); break;
+      case 'ghost': effectGhost(); break;
+      case 'football': effectFootball(); break;
+      case 'slow': effectSlow(); break;
+      case 'stars': effectStars(); break;
+      case 'hype': effectHype(); break;
+    }
+  }
+
+  // ---- EFFECTS ----
+
+  function effectShadows() {
+    const wrap = document.getElementById('easter-canvas-wrap');
+    const canvas = document.getElementById('easter-canvas');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    wrap.style.display = 'block';
+    const ctx = canvas.getContext('2d');
+    let alpha = 0;
+    let growing = true;
+    const interval = setInterval(function() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = 'rgba(10,0,30,' + alpha + ')';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      // Draw eyes
+      for (let i = 0; i < 12; i++) {
+        const x = Math.random() * canvas.width;
+        const y = Math.random() * canvas.height;
+        ctx.fillStyle = 'rgba(155,48,217,' + alpha + ')';
+        ctx.beginPath();
+        ctx.ellipse(x, y, 20, 10, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = 'rgba(0,0,0,' + alpha + ')';
+        ctx.beginPath();
+        ctx.ellipse(x, y, 8, 8, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      if (growing) { alpha += 0.04; if (alpha >= 0.6) growing = false; }
+      else { alpha -= 0.02; if (alpha <= 0) { clearInterval(interval); wrap.style.display = 'none'; } }
+    }, 50);
+  }
+
+  function effectNaruto() {
+    const naruto = document.createElement('div');
+    naruto.style.cssText = 'position:fixed; top:50%; left:-100px; font-size:60px; z-index:99992; pointer-events:none; transform:translateY(-50%); animation:narutoRun 2s linear forwards;';
+    naruto.textContent = '🍥';
+    document.body.appendChild(naruto);
+    setTimeout(function() { naruto.remove(); }, 2100);
+  }
+
+  function effectMist() {
+    const overlay = document.getElementById('easter-overlay');
+    overlay.style.background = 'rgba(200,220,255,0.6)';
+    overlay.style.backdropFilter = 'blur(8px)';
+    overlay.style.animation = 'mistFade 3s ease forwards';
+    overlay.style.display = 'block';
+    setTimeout(function() {
+      overlay.style.display = 'none';
+      overlay.style.animation = '';
+      overlay.style.backdropFilter = '';
+    }, 3000);
+  }
+
+  function effectConfetti() {
+    const wrap = document.getElementById('easter-canvas-wrap');
+    const canvas = document.getElementById('easter-canvas');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    wrap.style.display = 'block';
+    const ctx = canvas.getContext('2d');
+    const pieces = [];
+    const colors = ['#9b30d9','#cc44aa','#ff6b9d','#ffd600','#4caf50','#00e5ff','#ff6b00','#ffffff'];
+    for (let i = 0; i < 150; i++) {
+      pieces.push({
+        x: Math.random() * canvas.width,
+        y: -20,
+        vx: (Math.random()-0.5)*4,
+        vy: Math.random()*4+2,
+        size: Math.random()*12+6,
+        color: colors[Math.floor(Math.random()*colors.length)],
+        rot: Math.random()*Math.PI*2,
+        vr: (Math.random()-0.5)*0.2,
+        alpha: 1
+      });
+    }
+    let frame = 0;
+    const interval = setInterval(function() {
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      pieces.forEach(function(p) {
+        ctx.save();
+        ctx.globalAlpha = p.alpha;
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size);
+        ctx.restore();
+        p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+        if (frame > 60) p.alpha -= 0.015;
+      });
+      frame++;
+      if (frame > 160) { clearInterval(interval); wrap.style.display = 'none'; }
+    }, 16);
+  }
+
+  function effectShake() {
+    document.body.style.animation = 'shake 0.8s ease';
+    const overlay = document.getElementById('easter-overlay');
+    overlay.style.background = 'rgba(200,0,0,0.15)';
+    overlay.style.display = 'block';
+    setTimeout(function() {
+      document.body.style.animation = '';
+      overlay.style.display = 'none';
+    }, 1000);
+  }
+
+  function effectGhost() {
+    const overlay = document.getElementById('easter-overlay');
+    overlay.style.background = 'rgba(0,0,0,0.7)';
+    overlay.style.display = 'block';
+    const ghost = document.createElement('div');
+    ghost.style.cssText = 'position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); font-size:120px; z-index:99992; pointer-events:none; animation:pulse 0.3s infinite;';
+    ghost.textContent = '👻';
+    document.body.appendChild(ghost);
+    setTimeout(function() {
+      overlay.style.display = 'none';
+      ghost.remove();
+    }, 1500);
+  }
+
+  function effectFootball() {
+    for (let i = 0; i < 5; i++) {
+      setTimeout(function() {
+        const ball = document.createElement('div');
+        const startY = Math.random() * window.innerHeight;
+        ball.style.cssText = 'position:fixed; top:' + startY + 'px; left:-80px; font-size:40px; z-index:99992; pointer-events:none; animation:narutoRun ' + (1+Math.random()) + 's linear forwards;';
+        ball.textContent = '⚽';
+        document.body.appendChild(ball);
+        setTimeout(function() { ball.remove(); }, 2500);
+      }, i * 200);
+    }
+  }
+
+  function effectSlow() {
+    document.body.style.animation = 'slowDown 3s ease forwards';
+    setTimeout(function() { document.body.style.animation = ''; }, 3000);
+  }
+
+  function effectStars() {
+    const wrap = document.getElementById('easter-canvas-wrap');
+    const canvas = document.getElementById('easter-canvas');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    wrap.style.display = 'block';
+    const ctx = canvas.getContext('2d');
+    const stars = [];
+    for (let i = 0; i < 80; i++) {
+      stars.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        size: Math.random() * 20 + 10,
+        vx: (Math.random()-0.5)*6,
+        vy: (Math.random()-0.5)*6,
+        alpha: 1
+      });
+    }
+    let frame = 0;
+    const interval = setInterval(function() {
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      stars.forEach(function(s) {
+        ctx.save();
+        ctx.globalAlpha = s.alpha;
+        ctx.font = s.size + 'px serif';
+        ctx.fillText('⭐', s.x, s.y);
+        ctx.restore();
+        s.x += s.vx; s.y += s.vy;
+        if (frame > 40) s.alpha -= 0.02;
+      });
+      frame++;
+      if (frame > 100) { clearInterval(interval); wrap.style.display = 'none'; }
+    }, 16);
+  }
+
+  function effectHype() {
+    const overlay = document.getElementById('easter-overlay');
+    const colors = ['rgba(255,140,0,0.3)', 'rgba(255,200,0,0.3)', 'rgba(255,100,0,0.3)'];
+    let i = 0;
+    overlay.style.display = 'block';
+    const interval = setInterval(function() {
+      overlay.style.background = colors[i % colors.length];
+      i++;
+      if (i > 9) {
+        clearInterval(interval);
+        overlay.style.display = 'none';
+      }
+    }, 100);
+  }
+</script>
+
+<script>
+  window.addEventListener('scroll', function() {
+    const scrolled = window.scrollY;
+    document.body.style.backgroundPositionY = -(scrolled * 0.3) + 'px';
+  });
+</script>
+
+
+
+<body>
+
+  <button id="top-btn" onclick="window.scrollTo({top:0, behavior:'smooth'})" style="position:fixed; bottom:28px; right:28px; background:#9b30d9; color:white; border:none; border-radius:50%; width:48px; height:48px; font-size:20px; cursor:pointer; display:none; box-shadow:0 4px 16px rgba(155,48,217,0.4); z-index:999;">↑</button>
+  <canvas id="fx-canvas" style="position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:9999;"></canvas>
+  <div id="transition-overlay" style="position:fixed; top:0; left:0; width:100%; height:100%; background:#0a0a1a; opacity:0; pointer-events:none; z-index:99999; transition:opacity 0.3s ease;"></div>
+
+  <nav>
+    <span class="nav-logo">🌸 Angela's Anime Universe</span>
+    <a href="animeuniverse.html">Home 🏠</a>
+    <a href="ranking.html">Rank the best anime 🏆</a>
+    <a href="watchedlist.html">My Watched List 📺</a>
+    <a href="demonslayer.html">Demon Slayer 🗡️</a>
+    <a href="haikyu.html">Haikyuu!! 🏐</a>
+    <a href="toiletboundhanakokun.html">Toilet-bound Hanako-kun 👻</a>
+    <a href="naruto.html">Naruto 🍥</a>
+    <a href="attackontitans.html">Attack on Titan ⚔️</a>
+    <a href="oshinoko.html">Oshi no Ko ⭐</a>
+     <a href="bluelock.html">Blue Lock ⚽</a>
+    <a href="frieren.html">Frieren 🌿</a>
+      <a href="sololeveling.html" class="active">Solo Leveling ⚡</a>
+    <a href="hunterxhunter.html">Hunter x Hunter 🎴</a>
+<a href="jujutsukaisen.html">Jujutsu Kaisen 💥</a>
+<a href="deathnote.html">Death Note 📓</a>
+<a href="spyxfamily.html">Spy x Family 👨‍👩‍👧</a>
+<a href="fullmetalalchemist.html">Fullmetal Alchemist ⚗️</a>
+ <a href="myheroacademia.html">My Hero Academia 💪</a>
+<a href="onepiece.html">One Piece 🏴‍☠️</a>
+    <a href="dragonball.html">Dragon Ball 🐉</a>
+
+  </nav>
+
+  <div class="page">
+
+    <div class="hero-banner">
+      <div class="hero-accent">👁️ ⚡ 👁️</div>
+      <h1>Solo Leveling ⚡</h1>
+      <p>I alone level up.</p>
+    </div>
+
+    <div class="spoiler-box">
+      <p class="spoiler-title">⚠️ SPOILER ALERT</p>
+      <p class="spoiler-text">This page contains major spoilers for Solo Leveling. Read at your own risk!</p>
+    </div>
+
+
+      <hr class="divider">
+    <p class="section-title">Shadow Extraction Challenge ⚡</p>
+    <p style="font-size:13px; color:#666; margin-bottom:24px;">Click as fast as you can in 10 seconds — extract as many shadows as possible! Your score goes on the global leaderboard. 👁️</p>
+
+    <div class="challenge-box">
+
+      <div class="name-input-section">
+        <p style="font-size:13px; color:#aaaacc; margin-bottom:8px; font-weight:600;">Your name for the leaderboard:</p>
+        <input id="player-name" class="name-input" type="text" placeholder="Enter your name..." maxlength="20"/>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-box">
+          <p class="stat-value" id="click-count">0</p>
+          <p class="stat-label">SHADOWS</p>
+        </div>
+        <div class="stat-box">
+          <p class="stat-value" id="timer-display">10</p>
+          <p class="stat-label">SECONDS</p>
+        </div>
+        <div class="stat-box">
+          <p class="stat-value" id="best-display">0</p>
+          <p class="stat-label">MY BEST</p>
+        </div>
+      </div>
+
+      <div class="timer-bar-bg">
+        <div class="timer-bar-fill" id="timer-bar" style="width:100%"></div>
+      </div>
+
+      <button id="shadow-btn" onclick="handleClick()">
+        <span class="btn-emoji">👁️</span>
+        <span style="font-size:16px; font-weight:700;">ARISE</span>
+        <span class="btn-label" id="btn-sublabel">tap to start</span>
+      </button>
+
+      <div class="result-panel" id="result-panel">
+        <p class="result-rank" id="result-rank"></p>
+        <p class="result-msg" id="result-msg"></p>
+        <button class="play-again-btn" onclick="resetChallenge()">Try again ⚡</button>
+      </div>
+
+      <hr class="divider">
+      <p class="section-title">🏆 Global Leaderboard</p>
+      <p style="font-size:12px; color:#444; margin-bottom:16px;">Top 10 shadow extractors worldwide</p>
+
+      <div class="leaderboard-box">
+        <p class="lb-loading" id="lb-loading">Loading leaderboard... ⚡</p>
+        <div id="leaderboard"></div>
+      </div>
+
+    </div>
+
+  <script>
+    // JSONBIN CONFIG
+    const LB_BIN_ID = '69f9a91936566621a828555d';
+    const LB_API_KEY = '$2a$10$9f6Z7luBht.Ko3cqfWYlOeWUkFxWBib77QMOiLzMIicBtXLjMu1cG';
+    const LB_URL = 'https://api.jsonbin.io/v3/b/' + LB_BIN_ID;
+
+    // CHALLENGE STATE
+    let clickCount = 0;
+    let gameActive = false;
+    let gameStarted = false;
+    let timerInterval = null;
+    let timeLeft = 10;
+    let myBest = parseInt(localStorage.getItem('sl-best') || '0');
+
+    document.getElementById('best-display').textContent = myBest;
+
+    function handleClick() {
+      if (!gameStarted) {
+        startGame();
+        return;
+      }
+      if (!gameActive) return;
+      clickCount++;
+      document.getElementById('click-count').textContent = clickCount;
+
+      // Pulse effect
+      const btn = document.getElementById('shadow-btn');
+      btn.style.boxShadow = '0 0 60px rgba(155,48,217,1)';
+      setTimeout(function() {
+        btn.style.boxShadow = '0 0 30px rgba(155,48,217,0.4)';
+      }, 80);
+    }
+
+    function startGame() {
+      clickCount = 0;
+      timeLeft = 10;
+      gameActive = true;
+      gameStarted = true;
+
+      document.getElementById('click-count').textContent = '0';
+      document.getElementById('result-panel').style.display = 'none';
+      document.getElementById('btn-sublabel').textContent = 'CLICK!';
+      document.getElementById('shadow-btn').style.background = 'radial-gradient(circle, #5a2a9a, #2a0a5a)';
+
+      timerInterval = setInterval(function() {
+        timeLeft -= 0.1;
+        const pct = (timeLeft / 10) * 100;
+        document.getElementById('timer-display').textContent = Math.ceil(timeLeft);
+        document.getElementById('timer-bar').style.width = pct + '%';
+
+        if (timeLeft <= 3) {
+          document.getElementById('timer-bar').style.background = 'linear-gradient(90deg, #e53935, #ff6b00)';
+        }
+
+        if (timeLeft <= 0) {
+          endGame();
+        }
+      }, 100);
+    }
+
+    async function endGame() {
+      clearInterval(timerInterval);
+      gameActive = false;
+      gameStarted = false;
+
+      document.getElementById('timer-display').textContent = '0';
+      document.getElementById('timer-bar').style.width = '0%';
+      document.getElementById('timer-bar').style.background = 'linear-gradient(90deg, #9b30d9, #cc44aa)';
+      document.getElementById('btn-sublabel').textContent = 'tap to start';
+      document.getElementById('shadow-btn').style.background = 'radial-gradient(circle, #3a1a6a, #1a0a3a)';
+
+      // Rank message
+      let rankTitle, rankMsg;
+      if (clickCount >= 120) { rankTitle = '👑 Shadow Monarch'; rankMsg = 'Unbelievable. You extracted ' + clickCount + ' shadows. Jinwoo himself would bow.'; }
+      else if (clickCount >= 90) { rankTitle = '⚡ National Level Hunter'; rankMsg = clickCount + ' shadows. You\'re operating at a level beyond human limits.'; }
+      else if (clickCount >= 70) { rankTitle = '🔵 S-Rank Hunter'; rankMsg = clickCount + ' shadows extracted. Elite level. The system recognizes your strength.'; }
+      else if (clickCount >= 50) { rankTitle = '🟣 A-Rank Hunter'; rankMsg = clickCount + ' shadows. Strong. But there\'s still room to level up.'; }
+      else if (clickCount >= 30) { rankTitle = '🟡 B-Rank Hunter'; rankMsg = clickCount + ' shadows. You survived the gate. Train harder.'; }
+      else { rankTitle = '⬜ E-Rank Hunter'; rankMsg = clickCount + ' shadows. The weakest. But remember — so was Jinwoo once.'; }
+
+      document.getElementById('result-rank').textContent = rankTitle;
+      document.getElementById('result-msg').textContent = rankMsg;
+      document.getElementById('result-panel').style.display = 'block';
+
+      // Update personal best
+      if (clickCount > myBest) {
+        myBest = clickCount;
+        localStorage.setItem('sl-best', myBest);
+        document.getElementById('best-display').textContent = myBest;
+      }
+
+      // Save to leaderboard
+      const name = document.getElementById('player-name').value.trim() || 'Anonymous Hunter';
+      await saveScore(name, clickCount);
+      await loadLeaderboard();
+    }
+
+    function resetChallenge() {
+      clickCount = 0;
+      timeLeft = 10;
+      gameActive = false;
+      gameStarted = false;
+      document.getElementById('click-count').textContent = '0';
+      document.getElementById('timer-display').textContent = '10';
+      document.getElementById('timer-bar').style.width = '100%';
+      document.getElementById('timer-bar').style.background = 'linear-gradient(90deg, #9b30d9, #cc44aa)';
+      document.getElementById('result-panel').style.display = 'none';
+      document.getElementById('btn-sublabel').textContent = 'tap to start';
+    }
+
+    // LEADERBOARD
+    async function loadLeaderboard() {
+      try {
+        const res = await fetch(LB_URL + '/latest', {
+          headers: { 'X-Master-Key': LB_API_KEY }
+        });
+        const data = await res.json();
+        const scores = data.record.scores || [];
+        document.getElementById('lb-loading').style.display = 'none';
+        renderLeaderboard(scores);
+      } catch(e) {
+        document.getElementById('lb-loading').textContent = 'Could not load leaderboard.';
+      }
+    }
+
+    async function saveScore(name, score) {
+      try {
+        const res = await fetch(LB_URL + '/latest', {
+          headers: { 'X-Master-Key': LB_API_KEY }
+        });
+        const data = await res.json();
+        let scores = data.record.scores || [];
+
+        const now = new Date();
+        const date = now.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+
+        // Add new score
+        scores.push({ name, score, date });
+
+        // Sort by score descending
+        scores.sort(function(a, b) { return b.score - a.score; });
+
+        // Keep top 10
+        scores = scores.slice(0, 10);
+
+        await fetch(LB_URL, {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Master-Key': LB_API_KEY
+          },
+          body: JSON.stringify({ scores })
+        });
+      } catch(e) {
+        console.log('Could not save score');
+      }
+    }
+
+    function renderLeaderboard(scores) {
+      const container = document.getElementById('leaderboard');
+      if (!scores || scores.length === 0) {
+        container.innerHTML = '<p class="lb-empty">No scores yet — be the first! ⚡</p>';
+        return;
+      }
+      container.innerHTML = '';
+      const myName = document.getElementById('player-name').value.trim() || 'Anonymous Hunter';
+
+      scores.forEach(function(s, i) {
+        const rank = i + 1;
+        let rankClass = '';
+        let rankDisplay = '#' + rank;
+        if (rank === 1) { rankClass = 'gold'; rankDisplay = '🥇'; }
+        else if (rank === 2) { rankClass = 'silver'; rankDisplay = '🥈'; }
+        else if (rank === 3) { rankClass = 'bronze'; rankDisplay = '🥉'; }
+
+        const isMe = s.name === myName;
+        const row = document.createElement('div');
+        row.className = 'lb-row' + (isMe ? ' my-score-row' : '');
+        row.innerHTML = `
+          <span class="lb-rank ${rankClass}">${rankDisplay}</span>
+          <span class="lb-name">${s.name}${isMe ? ' 👈 you' : ''}</span>
+          <span class="lb-score">${s.score} 👁️</span>
+          <span class="lb-date">${s.date}</span>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    // DECORATIONS
+    window.addEventListener('scroll', function() {
+      document.getElementById('top-btn').style.display = window.scrollY > 300 ? 'block' : 'none';
+    });
+
+    const canvas = document.getElementById('fx-canvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    window.addEventListener('resize', function() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; });
+    let particles = [];
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles = particles.filter(p => p.alpha > 0);
+      particles.forEach(function(p) {
+        ctx.save(); ctx.globalAlpha = p.alpha; ctx.translate(p.x, p.y); ctx.rotate(p.rotation);
+        if (p.type === 'sparkle') { ctx.fillStyle = p.color; ctx.font = p.size + 'px serif'; ctx.fillText('✦', 0, 0); }
+        else { ctx.fillStyle = p.color; ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size); }
+        ctx.restore();
+        p.x += p.vx; p.y += p.vy; p.vy += 0.15; p.rotation += p.vr;
+        p.alpha -= p.type === 'sparkle' ? 0.04 : 0.018;
+      });
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    const sparkleColors = ['#9b30d9','#cc44aa','#3a1a6a','#ffffff','#7a20b8','#4400aa'];
+    document.addEventListener('click', function(e) {
+      if (e.target.closest('a')) return;
+      for (let i = 0; i < 6; i++) {
+        particles.push({ type:'sparkle', x:e.clientX, y:e.clientY, vx:(Math.random()-0.5)*4, vy:(Math.random()-0.5)*4-2, alpha:1, size:Math.random()*14+8, color:sparkleColors[Math.floor(Math.random()*sparkleColors.length)], rotation:Math.random()*Math.PI*2, vr:(Math.random()-0.5)*0.2 });
+      }
+    });
+
+    window.addEventListener('load', function() { document.getElementById('transition-overlay').style.opacity = '0'; });
+    document.querySelectorAll('a').forEach(function(link) {
+      link.addEventListener('click', function(e) {
+        const href = link.getAttribute('href');
+        if (!href || href.startsWith('#') || href.startsWith('http')) return;
+        e.preventDefault();
+        const overlay = document.getElementById('transition-overlay');
+        overlay.style.pointerEvents = 'all';
+        overlay.style.opacity = '1';
+        setTimeout(function() { window.location.href = href; }, 300);
+      });
+    });
+
+    const observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.character-card, .challenge-box').forEach(function(el) {
+      el.classList.add('fade-in');
+      observer.observe(el);
+    });
+
+    // Load leaderboard on page open
+    loadLeaderboard();
+  </script>
+
+</body>
+</html>
+
+<hr class="divider">
+<p class="section-title">Character Profiles</p>
+
+<div class="character-card">
+  <h3>Sung Jinwoo ⚡</h3>
+  <span class="badge">Shadow Monarch</span>
+  <span class="gold-badge">✦ Main Character</span>
+  <p>He started as the weakest hunter alive — E-rank, constantly mocked, barely surviving raids that others walked through. Then a double dungeon changed everything. Jinwoo received a system nobody else could see, and began leveling up alone while the world had no idea what was coming. Watching him go from prey to predator is one of the most satisfying progressions in all of manhwa.</p>
+  <img src="https://static0.srcdn.com/wordpress/wp-content/uploads/2025/05/sung-jinwoo-surrounded-by-blue-aura-in-the-solo-leveling-ost-cover-1.jpg?w=1600&h=900&fit=crop" alt="Sung Jinwoo" style="width:200px; height:auto; border-radius:12px; margin:8px 0; display:block;">
+  <p class="tag">✦ He was never weak. He just hadn't started yet.</p>
+</div>
+
+<div class="character-card">
+  <h3>Cha Hae-in 🌸</h3>
+  <span class="badge">S-Rank Hunter — Sword Fighter</span>
+  <p>The only person who can sense Jinwoo's true power before anyone else does — because she can smell the mana of other hunters, and his is unlike anything she's ever encountered. Cha Hae-in is one of the strongest hunters in Korea, calm and precise in combat, and quietly one of the most important people in Jinwoo's life.</p>
+  <img src="https://staticg.sportskeeda.com/editor/2024/01/a5efd-17049979158987-1920.jpg" alt="Cha Hae-in" style="width:200px; height:auto; border-radius:12px; margin:8px 0; display:block;">
+  <p class="tag">✦ She sensed what nobody else could see.</p>
+</div>
+
+<div class="character-card">
+  <h3>Igris 🛡️</h3>
+  <span class="badge">Shadow Knight — Jinwoo's First</span>
+  <p>The first truly powerful shadow Jinwoo ever extracted — and the one who set the standard for everything that followed. Igris was a terrifying red knight boss who Jinwoo defeated alone at great cost. In death he became Jinwoo's most loyal and powerful soldier. Silent, imposing, and completely devoted.</p>
+  <img src="https://images5.alphacoders.com/135/thumb-1920-1357474.png" alt="Igris" style="width:200px; height:auto; border-radius:12px; margin:8px 0; display:block;">
+  <p class="tag">✦ The first shadow. The standard everything else was measured against.</p>
+</div>
+
+<div class="character-card">
+  <h3>Go Gunhee 👴</h3>
+  <span class="badge">Chairman — Hunters Association</span>
+  <p>The most powerful S-rank hunter of his generation — now old, but carrying more weight than anyone younger around him. Go Gunhee sees potential in Jinwoo before almost anyone else does, and his relationship with him is one of the most quietly moving in the series. He represents what hunters were supposed to be.</p>
+  <img src="https://techwiser.com/wp-content/uploads/2025/01/Go-Gunhee-in-Solo-Leveling-_-Credits_-A-1-Pictures-3-1024x614.webp" alt="Go Gunhee" style="width:200px; height:auto; border-radius:12px; margin:8px 0; display:block;">
+  <p class="tag">✦ He recognized greatness before it had a name.</p>
+</div>
+
+<div class="character-card">
+  <h3>Thomas Andre 💪</h3>
+  <span class="badge">National Level Hunter — USA</span>
+  <p>One of the five National Level Hunters — the most powerful humans alive. Thomas Andre is arrogant, overwhelming, and used to winning. His encounter with Jinwoo is one of the most brutal and one-sided fights in the series — just not in the direction anyone expected.</p>
+  <img src="https://tse2.mm.bing.net/th/id/OIP.mBpjvLGzvjRveKzxjn0QVQHaMS?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Thomas Andre" style="width:200px; height:auto; border-radius:12px; margin:8px 0; display:block;">
+  <p class="tag">✦ He was the strongest. Until he wasn't.</p>
+</div>
+
+<div class="character-card">
+  <h3>Yoo Jinho 🤝</h3>
+  <span class="badge">D-Rank Hunter — Jinwoo's Partner</span>
+  <p>Technically weak, genuinely loyal, and completely aware of both. Jinho is the son of a guild master who chose to follow Jinwoo instead of taking the easy path his family offered. He's not a fighter — he's a friend. In a story full of power and shadows, that matters more than most people realize.</p>
+  <img src="https://criticalhits.com.br/wp-content/uploads/2024/01/67712-645261507.webp" alt="Yoo Jinho" style="width:200px; height:auto; border-radius:12px; margin:8px 0; display:block;">
+  <p class="tag">✦ Not the strongest. The most loyal. That's enough.</p>
+</div>
+
+    </div>
+
+      </div>
+
+  <p class="footer">Made with HTML, CSS and JavaScript by Angela 🌸</p>

@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>One Piece — Angela's Fan Page</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background-color: #f0f8ff; font-family: 'Nunito', Arial, sans-serif; color: #0a1a2e; }
+    nav { background: #ffffff; border-bottom: 2px solid #a0d4ff; padding: 14px 32px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .nav-logo { color: #0066cc; font-size: 18px; font-weight: 700; flex: 1; }
+    nav a { color: #888; text-decoration: none; font-size: 14px; font-weight: 600; padding: 6px 16px; border-radius: 20px; }
+    nav a.active { color: #0066cc; background: #a0d4ff; }
+    nav a:hover { color: #0066cc; background: #a0d4ff; }
+    .page { max-width: 860px; margin: 0 auto; padding: 40px 24px; }
+    .hero-banner {
+      text-align: center; padding: 48px 24px 32px;
+      background: linear-gradient(135deg, #0044aa, #0088ff, #0044aa);
+      background-size: 200%; animation: shimmer 4s infinite linear;
+      border-radius: 24px; margin-bottom: 32px; position: relative; overflow: hidden;
+    }
+    @keyframes shimmer { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+    .hero-banner h1 { font-size: 38px; color: #ffffff; margin-bottom: 8px; text-shadow: 0 0 30px rgba(255,255,255,0.4); }
+    .hero-banner p { color: #a0d4ff; font-size: 14px; margin-top: 8px; font-weight: 600; }
+    .hero-accent { font-size: 28px; letter-spacing: 6px; margin-bottom: 12px; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+    .section-title { font-size: 20px; font-weight: 700; color: #0a1a2e; margin-bottom: 16px; }
+    .divider { border: none; border-top: 2px solid #a0d4ff; margin: 32px 0; }
+    .spoiler-box { background: #3a0000; border: 2px solid #ff0000; border-radius: 12px; padding: 16px 20px; margin-bottom: 32px; }
+    .spoiler-title { color: #ff4444; font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+    .spoiler-text { color: #ffaaaa; font-size: 14px; }
+    .character-card { background: #ffffff; border: 1px solid #a0d4ff; border-radius: 20px; padding: 24px; margin-bottom: 20px; transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s; }
+    .character-card:hover { border-color: #0066cc; transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,102,204,0.15); }
+    .character-card h3 { color: #0066cc; font-size: 18px; margin-bottom: 8px; }
+    .badge { background: #a0d4ff; color: #0066cc; padding: 4px 12px; border-radius: 20px; font-size: 13px; font-weight: 700; display: inline-block; margin-bottom: 12px; }
+    .red-badge { background: #ffe0e0; color: #cc0000; border: 1px solid #cc0000; padding: 4px 12px; border-radius: 20px; font-size: 13px; font-weight: 700; display: inline-block; margin-bottom: 12px; margin-left: 6px; }
+    .character-card p { color: #555; font-size: 14px; line-height: 1.7; margin-bottom: 10px; }
+    .character-card img { width: 200px; height: auto; border-radius: 12px; margin: 8px 0; display: block; }
+    .tag { color: #0066cc; font-size: 13px; font-style: italic; }
+
+    /* CREW BUILDER */
+    .crew-box { background: #ffffff; border: 1px solid #a0d4ff; border-radius: 20px; padding: 28px; }
+    .roles-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 24px; }
+    .role-card {
+      background: #f0f8ff; border: 2px solid #a0d4ff; border-radius: 14px;
+      padding: 16px; cursor: pointer; text-align: center;
+      transition: border-color 0.2s, transform 0.15s, box-shadow 0.2s;
+    }
+    .role-card:hover { border-color: #0066cc; transform: translateY(-3px); box-shadow: 0 6px 16px rgba(0,102,204,0.15); }
+    .role-card.selected { border-color: #0066cc; background: #e0f0ff; }
+    .role-emoji { font-size: 32px; margin-bottom: 8px; }
+    .role-name { font-size: 15px; font-weight: 700; color: #0a1a2e; margin-bottom: 4px; }
+    .role-desc { font-size: 12px; color: #888; line-height: 1.4; }
+    .crew-result { background: linear-gradient(135deg, #0044aa, #0088ff); border-radius: 16px; padding: 28px; text-align: center; display: none; color: #ffffff; }
+    .crew-ship { font-size: 28px; font-weight: 700; color: #f5c518; margin-bottom: 8px; }
+    .crew-role { font-size: 14px; color: #a0d4ff; margin-bottom: 12px; font-weight: 600; }
+    .crew-desc { font-size: 14px; color: #d0e8ff; line-height: 1.7; margin-bottom: 16px; }
+    .crew-crew { font-size: 13px; color: #f5c518; font-style: italic; margin-bottom: 20px; }
+    .retry-btn { background: #f5c518; color: #0a1a2e; border: none; border-radius: 12px; padding: 10px 28px; font-size: 14px; font-family: 'Nunito', Arial, sans-serif; font-weight: 700; cursor: pointer; }
+    .retry-btn:hover { background: #d4a800; }
+    .progress-text { font-size: 13px; color: #aaa; margin-bottom: 20px; }
+    .progress-bar-bg { background: #a0d4ff; border-radius: 99px; height: 6px; margin-bottom: 16px; }
+    .progress-bar-fill { background: #0066cc; height: 6px; border-radius: 99px; transition: width 0.3s; }
+
+    .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+    .footer { text-align: center; padding: 24px; color: #aaa; font-size: 13px; }
+  </style>
+</head>
+
+<body>
+
+  <button id="top-btn" onclick="window.scrollTo({top:0, behavior:'smooth'})" style="position:fixed; bottom:28px; right:28px; background:#0066cc; color:white; border:none; border-radius:50%; width:48px; height:48px; font-size:20px; cursor:pointer; display:none; box-shadow:0 4px 16px rgba(0,102,204,0.3); z-index:999;">↑</button>
+  <canvas id="fx-canvas" style="position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:9999;"></canvas>
+  <div id="transition-overlay" style="position:fixed; top:0; left:0; width:100%; height:100%; background:#001a4a; opacity:0; pointer-events:none; z-index:99999; transition:opacity 0.3s ease;"></div>
+
+  <nav>
+    <span class="nav-logo">🌸 Angela's Anime Universe</span>
+    <a href="animeuniverse.html">Home 🏠</a>
+    <a href="ranking.html">Rank the best anime 🏆</a>
+    <a href="watchedlist.html">My Watched List 📺</a>
+    <a href="demonslayer.html">Demon Slayer 🗡️</a>
+    <a href="haikyu.html">Haikyuu!! 🏐</a>
+    <a href="toiletboundhanakokun.html">Toilet-bound Hanako-kun 👻</a>
+    <a href="naruto.html">Naruto 🍥</a>
+    <a href="attackontitans.html">Attack on Titan ⚔️</a>
+    <a href="oshinoko.html">Oshi no Ko ⭐</a>
+    <a href="frieren.html">Frieren 🌿</a>
+    <a href="hunterxhunter.html">Hunter x Hunter 🎴</a>
+    <a href="bluelock.html">Blue Lock ⚽</a>
+    <a href="sololeveling.html">Solo Leveling ⚡</a>
+    <a href="jujutsukaisen.html">Jujutsu Kaisen 💥</a>
+    <a href="spyxfamily.html">Spy x Family 👨‍👩‍👧</a>
+    <a href="deathnote.html">Death Note 📓</a>
+    <a href="fullmetalalchemist.html">Fullmetal Alchemist ⚗️</a>
+     <a href="myheroacademia.html">My Hero Academia 💪</a>
+     <a href="onepiece.html" class="active">One Piece 🏴‍☠️</a>
+    <a href="dragonball.html">Dragon Ball 🐉</a>
+
+  </nav>
+
+  <div class="page">
+
+    <div class="hero-banner">
+      <div class="hero-accent">🏴‍☠️ ⚓ 🏴‍☠️</div>
+      <h1>One Piece 🏴‍☠️</h1>
+      <p>One treasure. Infinite ocean. Zero giving up.</p>
+    </div>
+
+    <div class="spoiler-box">
+      <p class="spoiler-title">⚠️ SPOILER ALERT</p>
+      <p class="spoiler-text">This page contains major spoilers for One Piece. Read at your own risk!</p>
+    </div>
+
+    <hr class="divider">
+    <p class="section-title">Build Your Pirate Crew ⚓</p>
+    <p style="font-size:13px; color:#aaa; margin-bottom:20px;">Pick your role on a pirate ship and find out which legendary crew you belong on! 🏴‍☠️</p>
+
+    <div class="crew-box">
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="crew-bar" style="width:0%"></div>
+      </div>
+      <p class="progress-text" id="crew-progress">Step 1 of 3 — Pick your role</p>
+      <p class="section-title" id="crew-question" style="font-size:17px;"></p>
+      <div class="roles-grid" id="roles-grid"></div>
+      <div class="crew-result" id="crew-result">
+        <p class="crew-ship" id="crew-ship"></p>
+        <p class="crew-role" id="crew-role"></p>
+        <p class="crew-desc" id="crew-desc"></p>
+        <p class="crew-crew" id="crew-crew"></p>
+        <button class="retry-btn" onclick="resetCrew()">Try again ⚓</button>
+      </div>
+    </div>
+
+    <hr class="divider">
+    <p class="section-title">Character Profiles</p>
+
+    <div class="character-card">
+      <h3>Monkey D. Luffy 🎩</h3>
+      <span class="badge">Captain — Straw Hats</span>
+      <span class="red-badge">⚓ Future Pirate King</span>
+      <p>He ate a rubber Devil Fruit as a child, can't swim, and decided he would become King of the Pirates anyway. Luffy doesn't lead by strategy or charisma in any conventional sense — he leads by being so completely, unshakeably himself that people just end up following. He doesn't want treasure or power. He wants freedom and adventure and to eat meat with his friends. Somehow that's enough to change the world.</p>
+      <img src="https://static0.gamerantimages.com/wordpress/wp-content/uploads/2022/07/One-Piece-2.jpg" alt="Luffy">
+      <p class="tag">✦ He doesn't fight to win. He fights because giving up isn't something he knows how to do.</p>
+    </div>
+
+    <div class="character-card">
+      <h3>Roronoa Zoro ⚔️</h3>
+      <span class="badge">Swordsman — Straw Hats</span>
+      <p>Three swords, one goal, and absolutely no sense of direction. Zoro made a promise to a dead friend to become the world's greatest swordsman, and he has spent every moment since working toward it. He never complains. He never makes excuses. He gets lost constantly and acts like it didn't happen. His loyalty to Luffy is absolute, and his willingness to take on any pain for his crew is one of the most quietly devastating things in the series.</p>
+      <img src="https://static0.gamerantimages.com/wordpress/wp-content/uploads/2022/10/One-Piece-(3).jpg" alt="Zoro">
+      <p class="tag">✦ Nothing happened. — Zoro, after absorbing all of Luffy's pain and nearly dying.</p>
+    </div>
+
+    <div class="character-card">
+      <h3>Nami 🗺️</h3>
+      <span class="badge">Navigator — Straw Hats</span>
+      <p>She spent years stealing treasure from pirates to buy back her village — alone, without asking for help, believing she had no choice. Nami is brilliant, precise and the only reason the Straw Hats haven't sailed off the edge of the world. Her backstory is one of the most emotionally devastating in the early series, and her trust in Luffy — once she finally extends it — is one of the most earned relationships in the whole show.</p>
+      <img src="https://tse1.mm.bing.net/th/id/OIP.88Z6iVh1o5Un74m_09Qi6AHaHa?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Nami">
+      <p class="tag">✦ She drew every sea in the world. She just needed someone to sail it with her.</p>
+    </div>
+
+    <div class="character-card">
+      <h3>Sanji 🍳</h3>
+      <span class="badge">Cook — Straw Hats</span>
+      <p>A chef who fights exclusively with his legs to protect his hands for cooking, comes from a family of assassins, and falls dramatically in love with every woman he meets. Sanji is one of the most layered characters in One Piece — funny and ridiculous on the surface, carrying a genuinely painful history underneath it. His commitment to feeding people, regardless of who they are, is the moral core of his entire character.</p>
+      <img src="https://static0.gamerantimages.com/wordpress/wp-content/uploads/2022/10/One-Piece-2.jpg" alt="Sanji">
+      <p class="tag">✦ He will never refuse food to someone who is hungry. Not ever. Not once.</p>
+    </div>
+
+    <div class="character-card">
+      <h3>Nico Robin 📖</h3>
+      <span class="badge">Archaeologist — Straw Hats</span>
+      <p>The only person alive who can read the Poneglyphs — the stones that hold the true history of the world. Robin has spent her entire life being hunted for that knowledge, surviving alone, trusting no one. Her journey from someone who expected to die to someone who finally said "I want to live" is the emotional peak of the entire series. She is quiet, precise, and carries more weight than almost anyone around her.</p>
+      <img src="https://wallpapercave.com/wp/wp3853220.jpg" alt="Robin">
+      <p class="tag">✦ She waited her whole life for someone to fight for her. Then Luffy declared war on the world government.</p>
+    </div>
+
+    <div class="character-card">
+      <h3>Portgas D. Ace 🔥</h3>
+      <span class="badge">Fire Fist — Whitebeard Pirates</span>
+      <p>Luffy's older brother and the son of the Pirate King — a fact he spent years trying to outrun. Ace is warmth and fire in equal measure, the person who made Luffy feel like he belonged before he had a crew to belong to. His death is one of the most impactful moments in anime history — not because of what it does to the plot, but because of what it does to everyone watching.</p>
+      <img src="https://tse4.mm.bing.net/th/id/OIP.w0Pjg0g6EBivO3bLo6LD5AHaFj?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Ace">
+      <p class="tag">✦ He spent his life asking if he deserved to exist. He did. He always did.</p>
+    </div>
+
+  </div>
+
+  <p class="footer">Made with HTML, CSS and JavaScript by Angela 🌸</p>
+
+  <script>
+    // CREW BUILDER
+    const steps = [
+      {
+        question: "What's your role on the ship?",
+        progress: 'Step 1 of 3 — Pick your role',
+        bar: 33,
+        options: [
+          { emoji: '⚔️', name: 'Fighter', desc: 'You protect the crew with strength and skill.', value: 'fighter' },
+          { emoji: '🗺️', name: 'Navigator', desc: 'You find the way through any storm.', value: 'navigator' },
+          { emoji: '🍳', name: 'Cook', desc: 'You keep everyone fed and spirits high.', value: 'cook' },
+          { emoji: '📖', name: 'Scholar', desc: 'You uncover secrets and ancient knowledge.', value: 'scholar' },
+          { emoji: '⚙️', name: 'Engineer', desc: 'You build and fix everything on board.', value: 'engineer' },
+          { emoji: '🎩', name: 'Captain', desc: 'You lead from the front, always.', value: 'captain' },
+        ]
+      },
+      {
+        question: "What drives you forward?",
+        progress: 'Step 2 of 3 — Your motivation',
+        bar: 66,
+        options: [
+          { emoji: '🏆', name: 'A dream', desc: 'You have one goal and nothing will stop you.', value: 'dream' },
+          { emoji: '👥', name: 'Your crew', desc: 'You go anywhere to protect the people you love.', value: 'crew' },
+          { emoji: '🌊', name: 'Adventure', desc: 'The sea calls to you — you just want to explore.', value: 'adventure' },
+          { emoji: '💰', name: 'Treasure', desc: 'Riches and glory — let\'s be honest.', value: 'treasure' },
+          { emoji: '📜', name: 'The truth', desc: 'You want to understand the world as it really is.', value: 'truth' },
+          { emoji: '🕊️', name: 'Freedom', desc: 'No rules, no cages, no one telling you what to do.', value: 'freedom' },
+        ]
+      },
+      {
+        question: "Your ship is caught in a storm. You:",
+        progress: 'Step 3 of 3 — Your moment',
+        bar: 100,
+        options: [
+          { emoji: '💪', name: 'Fight the sea itself', desc: 'Punch the waves until they apologize.', value: 'fight' },
+          { emoji: '🧭', name: 'Navigate through it', desc: 'Read the storm and find the safe path.', value: 'navigate' },
+          { emoji: '🍲', name: 'Cook everyone a meal', desc: 'Keep spirits up while others handle it.', value: 'feed' },
+          { emoji: '🔧', name: 'Reinforce the ship', desc: 'Keep it together so it doesn\'t fall apart.', value: 'fix' },
+          { emoji: '😴', name: 'Sleep through it', desc: 'You trust your crew completely.', value: 'sleep' },
+          { emoji: '📣', name: 'Rally everyone', desc: 'Your voice carries louder than the thunder.', value: 'rally' },
+        ]
+      },
+    ];
+
+    const ships = [
+      {
+        ship: '🏴‍☠️ Thousand Sunny — Straw Hat Pirates',
+        role: 'You belong with Luffy\'s crew.',
+        desc: 'The Straw Hats don\'t have a plan. They don\'t have a system. They just have Luffy, and each other, and an unshakeable belief that they\'ll figure it out. This is your crew. Chaotic, loyal, and absolutely unstoppable.',
+        crew: 'Your nakama: Luffy, Zoro, Nami, Sanji, Robin, Usopp, Chopper, Franky, Brook'
+      },
+      {
+        ship: '🌊 Moby Dick — Whitebeard Pirates',
+        role: 'You belong with Whitebeard\'s crew.',
+        desc: 'The strongest crew on the seas. Whitebeard called every member his son, and meant it. This is a family that fights like a force of nature — and you are part of it.',
+        crew: 'Your nakama: Ace, Marco, Jozu, Vista'
+      },
+      {
+        ship: '⚓ Red Force — Red Hair Pirates',
+        role: 'You belong with Shanks\'s crew.',
+        desc: 'Relaxed, terrifyingly powerful, and respected everywhere they go. Shanks\'s crew doesn\'t need to prove anything to anyone — and neither do you.',
+        crew: 'Your nakama: Shanks, Benn Beckman, Lucky Roux, Yasopp'
+      },
+      {
+        ship: '🌑 Polar Tang — Heart Pirates',
+        role: 'You belong with Law\'s crew.',
+        desc: 'Strategic, precise, and operating three steps ahead of everyone else. The Heart Pirates don\'t rush in — they plan, they position, and then they act. You\'d fit right in.',
+        crew: 'Your nakama: Trafalgar Law, Bepo, Shachi, Penguin'
+      },
+      {
+        ship: '🦁 Victoria Punk — Kid Pirates',
+        role: 'You belong with Kid\'s crew.',
+        desc: 'Reckless, powerful and absolutely unwilling to back down from anything. The Kid Pirates don\'t plan — they charge. If that sounds right to you, this is your ship.',
+        crew: 'Your nakama: Eustass Kid, Killer, Heat, Wire'
+      },
+    ];
+
+    let stepCurrent = 0;
+    let answers = [];
+
+    function renderStep() {
+      const step = steps[stepCurrent];
+      document.getElementById('crew-bar').style.width = (stepCurrent === 0 ? 0 : steps[stepCurrent-1].bar) + '%';
+      document.getElementById('crew-progress').textContent = step.progress;
+      document.getElementById('crew-question').textContent = step.question;
+      const grid = document.getElementById('roles-grid');
+      grid.innerHTML = '';
+      step.options.forEach(function(opt) {
+        const card = document.createElement('div');
+        card.className = 'role-card';
+        card.innerHTML = `<div class="role-emoji">${opt.emoji}</div><p class="role-name">${opt.name}</p><p class="role-desc">${opt.desc}</p>`;
+        card.onclick = function() {
+          answers.push(opt.value);
+          stepCurrent++;
+          if (stepCurrent >= steps.length) { showCrewResult(); } else { renderStep(); }
+        };
+        grid.appendChild(card);
+      });
+    }
+
+    function showCrewResult() {
+      document.getElementById('crew-bar').style.width = '100%';
+      document.getElementById('crew-progress').textContent = 'Your crew awaits!';
+      document.getElementById('crew-question').textContent = '';
+      document.getElementById('roles-grid').innerHTML = '';
+      const ship = ships[Math.floor(Math.random() * ships.length)];
+      document.getElementById('crew-ship').textContent = ship.ship;
+      document.getElementById('crew-role').textContent = ship.role;
+      document.getElementById('crew-desc').textContent = ship.desc;
+      document.getElementById('crew-crew').textContent = ship.crew;
+      document.getElementById('crew-result').style.display = 'block';
+    }
+
+    function resetCrew() {
+      stepCurrent = 0;
+      answers = [];
+      document.getElementById('crew-result').style.display = 'none';
+      renderStep();
+    }
+
+    renderStep();
+
+    // DECORATIONS
+    window.addEventListener('scroll', function() {
+      document.getElementById('top-btn').style.display = window.scrollY > 300 ? 'block' : 'none';
+    });
+
+    const canvas = document.getElementById('fx-canvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    window.addEventListener('resize', function() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; });
+    let particles = [];
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles = particles.filter(p => p.alpha > 0);
+      particles.forEach(function(p) {
+        ctx.save(); ctx.globalAlpha = p.alpha; ctx.translate(p.x, p.y); ctx.rotate(p.rotation);
+        if (p.type === 'sparkle') { ctx.fillStyle = p.color; ctx.font = p.size + 'px serif'; ctx.fillText('✦', 0, 0); }
+        else { ctx.fillStyle = p.color; ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size); }
+        ctx.restore();
+        p.x += p.vx; p.y += p.vy; p.vy += 0.15; p.rotation += p.vr;
+        p.alpha -= p.type === 'sparkle' ? 0.04 : 0.018;
+      });
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    const sparkleColors = ['#0066cc','#a0d4ff','#f5c518','#ffffff','#0088ff','#00ccff'];
+    document.addEventListener('click', function(e) {
+      if (e.target.closest('a')) return;
+      for (let i = 0; i < 8; i++) {
+        particles.push({ type:'sparkle', x:e.clientX, y:e.clientY, vx:(Math.random()-0.5)*4, vy:(Math.random()-0.5)*4-2, alpha:1, size:Math.random()*14+8, color:sparkleColors[Math.floor(Math.random()*sparkleColors.length)], rotation:Math.random()*Math.PI*2, vr:(Math.random()-0.5)*0.2 });
+      }
+    });
+
+    window.addEventListener('load', function() { document.getElementById('transition-overlay').style.opacity = '0'; });
+    document.querySelectorAll('a').forEach(function(link) {
+      link.addEventListener('click', function(e) {
+        const href = link.getAttribute('href');
+        if (!href || href.startsWith('#') || href.startsWith('http')) return;
+        e.preventDefault();
+        const overlay = document.getElementById('transition-overlay');
+        overlay.style.pointerEvents = 'all'; overlay.style.opacity = '1';
+        setTimeout(function() { window.location.href = href; }, 300);
+      });
+    });
+
+    const observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.character-card, .crew-box').forEach(function(el) {
+      el.classList.add('fade-in');
+      observer.observe(el);
+    });
+  </script>
+
+</body>
+</html>
